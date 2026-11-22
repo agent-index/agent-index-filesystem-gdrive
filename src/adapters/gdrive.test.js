@@ -1012,3 +1012,46 @@ test('lock busy (bug c1a2 review): a credential-lock timeout names the credentia
     assert.equal(calls, 0, 'no refresh without the lock');
   } finally { await _rm(dir, { recursive: true, force: true }); }
 });
+
+// ─── Round 1 C02 fix (bug c1a2): a refresh Google rejects inside a data operation ───
+
+import { isRefreshRejection, refreshRejectedError } from './gdrive.js';
+import { FileNotFoundError as _FNF } from '@agent-index/filesystem/errors';
+
+function googleRefreshRejection() {
+  // What google-auth-library throws when the token endpoint rejects the refresh token.
+  const e = new Error('invalid_grant');
+  e.response = { status: 400, statusText: 'Bad Request', config: { url: 'https://oauth2.googleapis.com/token' },
+    data: { error: 'invalid_grant', error_description: 'Token has been expired or revoked.' } };
+  return e;
+}
+
+test('C02 (bug c1a2): read, list and stat with a silently refreshed, rejected sign-in report NOT_AUTHENTICATED / expired with the plain message', async () => {
+  const dir = await gdStore({ access_token: 'a1', refresh_token: 'r1', expiry_date: 1 });
+  try {
+    const a = await gdAdapter(dir);
+    let attempts = 0;
+    // The silent refresh inside the API call (not _refreshToken) is the path the round-1 test hit.
+    a.oauth2Client.refreshTokenNoCache = async () => { attempts++; throw googleRefreshRejection(); };
+    for (const [op, arg] of [['list', 'id:abc123'], ['read', 'id:abc123/x.md'], ['stat', '/shared']]) {
+      await assert.rejects(() => a[op](arg), (e) => e.code === 'NOT_AUTHENTICATED' && e.details.reason === 'expired'
+        && e.details.refresh_reason === 'expired' && e.details.needs_auth === true
+        && /Sign in again on this computer/.test(e.message) && /Never copy your sign-in/.test(e.message)
+        && /Google: invalid_grant/.test(e.details.refresh_detail), `${op} should report an expired sign-in`);
+    }
+    assert.ok(attempts >= 3, 'each operation tried the silent refresh');
+  } finally { await _rm(dir, { recursive: true, force: true }); }
+});
+
+test('C02 (bug c1a2): only a rejected refresh is mapped; other errors are unchanged', () => {
+  assert.equal(isRefreshRejection(googleRefreshRejection()), true);
+  assert.equal(isRefreshRejection(new Error('socket hang up')), false);
+  const notFound = new _FNF('/x');
+  assert.equal(isRefreshRejection(notFound), false);
+  const a = new GoogleDriveAdapter();
+  assert.throws(() => a._handleDriveError({ code: 404, message: 'File not found' }, '/x'), (e) => e.code === 'FILE_NOT_FOUND');
+  assert.throws(() => a._handleDriveError({ code: 400, message: 'Invalid Value' }, '/x'), (e) => e.code === 'BACKEND_ERROR');
+  assert.throws(() => a._handleDriveError(googleRefreshRejection(), '/x'), (e) => e.code === 'NOT_AUTHENTICATED' && e.details.reason === 'expired');
+  const wrapped = refreshRejectedError(googleRefreshRejection());
+  assert.equal(wrapped.details.needs_auth, true);
+});

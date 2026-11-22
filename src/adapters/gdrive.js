@@ -2251,6 +2251,9 @@ export class GoogleDriveAdapter {
    * Translate Google Drive API errors to AIFS errors.
    */
   _handleDriveError(err, path) {
+    // A refresh Google rejected (400 invalid_grant from the token endpoint) is an expired sign-in,
+    // not a Drive API error (bug c1a2, round 1 C02).
+    if (isRefreshRejection(err)) throw refreshRejectedError(err);
     const status = err.code || err.response?.status;
 
     switch (status) {
@@ -2964,4 +2967,58 @@ export class GoogleDriveAdapter {
         );
     }
   }
+}
+
+// ─── Rejected sign-in inside a data operation (bug c1a2, round 1 test C02) ──────────────
+//
+// Data operations don't refresh through _refreshToken(): google-auth-library refreshes the access
+// token silently inside the API call. When Google rejects that refresh (revoked app access, a
+// replaced or expired refresh token), the error is an HTTP 400 `invalid_grant` from the token
+// endpoint. It bypassed the c1a2 classification: _withAutoRefresh only acts on 401, some paths
+// (id-anchor resolution) don't go through _handleDriveError, and the executor printed it as a
+// generic BACKEND_ERROR "invalid_grant". Every data operation now turns it into the same
+// NOT_AUTHENTICATED / expired error, with the same plain message, that aifs_auth_status reports.
+// Other errors (404, 403, network, real 400s from the Drive API) are unchanged.
+
+/** True when err is Google rejecting a token refresh (invalid_grant), not an agent-index error. */
+export function isRefreshRejection(err) {
+  if (!err) return false;
+  if (err instanceof AifsError) {
+    // A generic BACKEND_ERROR that wrapped Google's rejection (e.g. _handleDriveError's default
+    // branch) still counts; every other agent-index error is left alone.
+    return err.code === 'BACKEND_ERROR'
+      && /\binvalid_grant\b/.test(String((err.details && err.details.originalMessage) || ''));
+  }
+  const data = err.response && err.response.data;
+  if (data && typeof data === 'object' && data.error === 'invalid_grant') return true;
+  return /\binvalid_grant\b/.test(String(err.message || ''));
+}
+
+/** The NOT_AUTHENTICATED / expired error for a rejected refresh, matching getAuthStatus. */
+export function refreshRejectedError(err) {
+  const e = new NotAuthenticatedError('expired');
+  e.message = 'Not authenticated: expired. Google rejected your saved agent-index sign-in '
+    + '(revoked, expired or replaced, for example by a copy used somewhere else). '
+    + 'Sign in again on this computer with @ai:member-bootstrap. Never copy your sign-in to another machine.';
+  e.details.refresh_reason = 'expired';
+  e.details.refresh_detail = `${e.message} (Google: ${err && err.message ? err.message : String(err)})`;
+  e.details.needs_auth = true;
+  return e;
+}
+
+const DATA_OPERATIONS = [
+  'read', 'write', 'writeBatch', 'statBatch', 'list', 'exists', 'stat', 'delete', 'copy',
+  'share', 'unshare', 'getPermissions', 'search', 'transferOwnership',
+];
+for (const name of DATA_OPERATIONS) {
+  const original = GoogleDriveAdapter.prototype[name];
+  if (typeof original !== 'function') continue;
+  GoogleDriveAdapter.prototype[name] = async function (...args) {
+    try {
+      return await original.apply(this, args);
+    } catch (err) {
+      if (isRefreshRejection(err)) throw refreshRejectedError(err);
+      throw err;
+    }
+  };
 }
