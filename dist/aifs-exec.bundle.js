@@ -61606,6 +61606,8 @@ var GoogleDriveAdapter = class {
    * Translate Google Drive API errors to AIFS errors.
    */
   _handleDriveError(err, path) {
+    if (isRefreshRejection(err))
+      throw refreshRejectedError(err);
     const status = err.code || err.response?.status;
     switch (status) {
       case 401:
@@ -62186,6 +62188,55 @@ var GoogleDriveAdapter = class {
     }
   }
 };
+function isRefreshRejection(err) {
+  if (!err)
+    return false;
+  if (err instanceof AifsError) {
+    return err.code === "BACKEND_ERROR" && /\binvalid_grant\b/.test(String(err.details && err.details.originalMessage || ""));
+  }
+  const data = err.response && err.response.data;
+  if (data && typeof data === "object" && data.error === "invalid_grant")
+    return true;
+  return /\binvalid_grant\b/.test(String(err.message || ""));
+}
+function refreshRejectedError(err) {
+  const e = new NotAuthenticatedError("expired");
+  e.message = "Not authenticated: expired. Google rejected your saved agent-index sign-in (revoked, expired or replaced, for example by a copy used somewhere else). Sign in again on this computer with @ai:member-bootstrap. Never copy your sign-in to another machine.";
+  e.details.refresh_reason = "expired";
+  e.details.refresh_detail = `${e.message} (Google: ${err && err.message ? err.message : String(err)})`;
+  e.details.needs_auth = true;
+  return e;
+}
+var DATA_OPERATIONS = [
+  "read",
+  "write",
+  "writeBatch",
+  "statBatch",
+  "list",
+  "exists",
+  "stat",
+  "delete",
+  "copy",
+  "share",
+  "unshare",
+  "getPermissions",
+  "search",
+  "transferOwnership"
+];
+for (const name of DATA_OPERATIONS) {
+  const original = GoogleDriveAdapter.prototype[name];
+  if (typeof original !== "function")
+    continue;
+  GoogleDriveAdapter.prototype[name] = async function(...args) {
+    try {
+      return await original.apply(this, args);
+    } catch (err) {
+      if (isRefreshRejection(err))
+        throw refreshRejectedError(err);
+      throw err;
+    }
+  };
+}
 
 // src/exec.mjs
 import { readFile as readFile3, writeFile as writeFile2, mkdir as mkdir2 } from "node:fs/promises";
