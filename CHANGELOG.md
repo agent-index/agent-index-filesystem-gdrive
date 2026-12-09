@@ -1,5 +1,40 @@
 # agent-index-filesystem-gdrive — Changelog
 
+## [2.13.0] — <RELEASE_DATE> — sign-in reliability (c1a2), guarded writes checked afterwards, unknown arguments refused
+
+Bundles shared library `@agent-index/filesystem` 2.4.0. Pairs with core 4.3.0; works with core 4.2.0 and 4.3.0: deploy the adapter, then publish 4.3.0 straight away.
+
+### Added
+- **Credential-store lock around token refresh and credential writes (bug c1a2; Kallista Salak, `ea0c56b`, `e380c17`, `0d98251`).** Several sessions renewing at once stay signed in; a lock that stays busy is `credential_lock_busy` with `needs_auth: false`, never `expired`; a sign-in Google rejected gives one plain "sign in again on this computer" message on every operation, including a silent renewal inside a data call.
+- **PKCE (S256) and `state` on every sign-in link**, through the shared library's sign-in hooks (`createSignIn`, `signInSecrets`, `exchangeCode`, `clearSignInSecrets`, `withCredentialLock`). The redirect is unchanged, so the org's Google Cloud client needs no change.
+- **No-paste sign-in outside Cowork.** `aifs_authenticate start` also starts a local listener on port 3939 (the executor with `--aifs-auth-listener`) that picks up the browser's reply; `complete` with no `auth_code` waits up to 20 s for it. Cowork keeps the paste flow. Diagnostics, without secrets, in `.agent-index/auth-listener.log`.
+- **`aifs_auth_status`** reports `needs_auth` on every not-signed-in answer and adds `auth_reason` and `saved_identity` (shared library `authStatusResponse`).
+- **Guarded writes are checked afterwards** (finding 135 item 1): the revision history is read straight after the upload; a version that landed between the check and the upload is pinned and put back (`REVISION_CONFLICT` `stage: after_write`, `restored` true / false / `"uncertain"`, `our_write_current`); `guard_check: "unconfirmed"` when the history can't be read.
+- **`DUPLICATE_FILE`** when a create ends with two same-named files; `duplicates` on a write into a folder that already held same-named files.
+- **Permission listing version 2** (`aifs_get_permissions`): `visible`, `reason`, `subject_type`, `backend_role`, `backend_role_name`, `inherited` (true, false or null), `inherited_from_id`, `inherited_via`, `item_id`, `drive_id`, `parent`, `caller_can_edit`.
+- **`AIFS_VERBOSE`** traces path resolution (cache hits, Drive list calls with timings), folders, the after-write check, lock waits, org-map prefixes and a summary line; with it a renewal prints whether Google returned a new refresh token (never the token).
+- `adapter.json` feature flags: `permissions_listing_version`, `rejects_unknown_args`, `write_if_revision_after_check`, `read_supports_encoding_base64`.
+
+### Changed
+- **Refresh failures are classified by the shared library**: a 5xx or 429 from the token endpoint is `network_error`; `NOT_AUTHENTICATED` from a failed refresh carries the classified `reason` (it used to carry the message text).
+- **`aifs_authenticate complete` accepts only the whole redirected address** (with `code` and `state`); a bare code is refused (`whole_url_required`); a stale or foreign address is refused (`state_mismatch`) and the waiting sign-in is kept. Responses carry `member_message`. The in-process 5-minute callback server is gone; `startAuth()` / `completeAuth()` now throw `INVALID_ARGS`.
+- **An argument a tool doesn't take is refused** with `INVALID_ARGS` (was a warning), before any configuration or network call; `src/tool-args.mjs` replaces `src/arg-warnings.mjs`.
+- **Lookups take the oldest of two same-named items** (`orderBy: createdTime`), with a warning, so every computer converges on one.
+- **The path cache** (shared library) is saved only when it changed, is scoped to the drive, and expires 30 minutes after its first save.
+- A lock file caught mid-rewrite (empty or half-written) is read again on the next poll before it is treated as breakable.
+
+### Fixed
+- **Trashed files** (finding 135 item 2): a cached id in the trash is dropped and never updated; a guarded write to it is `REVISION_CONFLICT` `reason: file_missing`; a create under a trashed cached parent re-creates the parent.
+- **A missed lookup no longer creates a second file** (finding 135 item 3): new files are created under a lock on their path after a fresh look, in one call with their content, the lock kept fresh during a slow upload; the released lock names the file created, so the next writer adopts it by id for 5 minutes.
+- **Rewrites after a failed size or end-marker check are guarded** (finding 135 item 4): only while the head is ours; a later save on top of a complete upload is success with `superseded_by`; a torn one is `REVISION_CONFLICT` `stage: verify` (guarded) or `AIFS_WRITE_VERIFY_FAILED` `superseded_before_retry` (unguarded).
+- **Overwriting a file with 0 bytes** now sends an empty upload (finding 144; it was a metadata-only request and the file kept its bytes).
+- **A refused create** of a file or folder is `ACCESS_DENIED` "You don't have permission to create files in {folder}." (`action: "create"`); a rate-limit or quota 403 is `BACKEND_ERROR` with its reason, everywhere; `aifs_write_batch` failure entries carry the error's fields (C2 #18).
+
+### Known limitations
+- Between a guarded write's upload and the restore (a second or two) readers see our version; a process killed in that gap doesn't report the overwrite (the other version stays in the history).
+- Two computers creating the same new file within Drive's listing lag can still make two files; on one computer, so can a write after the 5-minute marker window while Drive still doesn't list the file, or a create that failed ambiguously (a timeout or 5xx after Drive made the file). The write that sees both reports `DUPLICATE_FILE` (decision 43).
+- Unverified live, confirmed in stage 4: that Drive accepts a zero-length simple media upload (T-E6), how quickly the revision list shows a new revision, and Google's renewal returning no new refresh token (SI-05).
+
 ## [2.12.0] — 2026-11-20 — org locations by plain path (CI-025)
 
 Requires shared library `@agent-index/filesystem` 2.3.0 (bundled). Pairs with core 4.2.0.
