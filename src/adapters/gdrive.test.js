@@ -49,7 +49,12 @@ function mockAdapter({ getImpls = [], updateImpl, createImpl } = {}) {
   adapter.connection = {}; // My Drive shape — no drive_id branches
   adapter._ensureAuth = () => {};
   adapter._resolvePathToId = async () => 'file-1';
+  // 2.13.0: write() resolves through _resolvePathToIdEx; a freshly queried id (not from the
+  // cache) needs no pre-write state check, so the call counts below are as in 2.12.0 except
+  // where the new head checks are noted.
+  adapter._resolvePathToIdEx = async () => ({ id: 'file-1', fromCache: false });
   adapter._ensureParentDirs = async () => 'parent-1';
+  adapter._sleep = async () => {};
   const calls = { get: 0, update: 0, create: 0 };
   adapter.drive = {
     files: {
@@ -201,34 +206,41 @@ test('write: stamped content, sentinel survives -> M2 pass + one sentinel verify
   const { adapter, calls } = mockAdapter({
     getImpls: [
       () => meta(STAMPED_BYTES), // M2 committedSize: matches
+      () => meta(STAMPED_BYTES), // 2.13.0: head check before the sentinel read-back
       () => media(STAMPED),      // sentinel verify: intact
     ],
   });
   const res = await adapter.write('/doc.md', STAMPED);
   assert.equal(res.revision, 'rev-1');
   assert.equal(calls.update, 1); // existingId path (resolve returns file-1)
-  assert.equal(calls.get, 2);    // committedSize + sentinel verify
+  assert.equal(calls.get, 3);    // committedSize + head check + sentinel verify
 });
 
 test('write: sentinel lost once -> rewrite heals', async () => {
   const { adapter, calls } = mockAdapter({
     getImpls: [
       () => meta(STAMPED_BYTES),         // M2 committedSize: matches
+      () => meta(STAMPED_BYTES),         // 2.13.0: head check (still ours)
       () => media(STAMPED.slice(0, 12)), // sentinel verify #1: tail-truncated read-back
+      () => meta(STAMPED_BYTES),         // 2.13.0: guarded rewrite's head check (still ours)
+      () => meta(STAMPED_BYTES),         // 2.13.0: head check before verify #2
       () => media(STAMPED),              // sentinel verify #2 (after rewrite): intact
     ],
   });
   const res = await adapter.write('/doc.md', STAMPED);
   assert.equal(res.revision, 'rev-1');
   assert.equal(calls.update, 2); // original + healing rewrite
-  assert.equal(calls.get, 3);    // committedSize + two sentinel verifies
+  assert.equal(calls.get, 6);    // committedSize + two (head check + sentinel verify) + the rewrite's head check
 });
 
 test('write: sentinel never survives -> AIFS_WRITE_VERIFY_FAILED', async () => {
   const { adapter, calls } = mockAdapter({
     getImpls: [
       () => meta(STAMPED_BYTES),       // M2 committedSize: matches (isolate the sentinel path)
+      () => meta(STAMPED_BYTES),       // 2.13.0: head check
       () => media('truncated garbag'), // sentinel verify #1: fails
+      () => meta(STAMPED_BYTES),       // 2.13.0: guarded rewrite's head check
+      () => meta(STAMPED_BYTES),       // 2.13.0: head check
       () => media('truncated garbag'), // sentinel verify #2: fails
     ],
   });
@@ -269,19 +281,21 @@ test('write: M2 committed size mismatches once -> rewrite heals', async () => {
   const { adapter, calls } = mockAdapter({
     getImpls: [
       () => meta(JSON_BYTES - 5), // committedSize #1: torn (short)
+      () => meta(JSON_BYTES - 5), // 2.13.0: guarded rewrite's head check (still ours)
       () => meta(JSON_BYTES),     // committedSize #2 (after rewrite): correct
     ],
   });
   const res = await adapter.write('/collection.json', JSON_DOC);
   assert.equal(res.revision, 'rev-1');
   assert.equal(calls.update, 2); // original + healing rewrite
-  assert.equal(calls.get, 2);
+  assert.equal(calls.get, 3);
 });
 
 test('write: M2 committed size persistently wrong -> AIFS_WRITE_VERIFY_FAILED', async () => {
   const { adapter, calls } = mockAdapter({
     getImpls: [
       () => meta(JSON_BYTES - 5),
+      () => meta(JSON_BYTES - 5), // 2.13.0: guarded rewrite's head check
       () => meta(JSON_BYTES - 5),
     ],
   });
@@ -444,6 +458,10 @@ function permsAdapter(permissions, connection = {}) {
   adapter._resolvePathToId = async () => 'file-1';
   adapter._lastPermsFields = null;
   adapter.drive = {
+    // 2.13.0 (listing v2): the caller's capabilities come first; an editor sees the listing.
+    files: {
+      get: async () => ({ data: { id: 'file-1', driveId: connection.drive_id || undefined, mimeType: 'text/plain', parents: ['PARENT-1'], capabilities: { canEdit: true } } }),
+    },
     permissions: {
       list: async (params) => {
         adapter._lastPermsFields = params?.fields ?? null;
@@ -536,19 +554,26 @@ test('getPermissions: includeInherited:false keeps the direct grant of a mixed p
   assert.equal(permissions[0].inherited_from, null);
 });
 
-test('getPermissions: purely inherited permission → one inherited entry (unchanged)', async () => {
+test('getPermissions: purely inherited permissions → inherited entries; include_inherited:false removes them (still visible)', async () => {
+  // 2.13.0: a listing with no owner or editor is incomplete_listing (part E §6.3), so this case
+  // carries the drive manager (inherited through Shared Drive membership) as well.
   const adapter = permsAdapter(
     [{
       id: 'g1', emailAddress: 'all@x', type: 'group', role: 'reader',
       permissionDetails: [{ permissionType: 'file', role: 'reader', inherited: true, inheritedFrom: 'SHARED-ID' }],
+    }, {
+      id: 'u1', emailAddress: 'mgr@x', type: 'user', role: 'organizer',
+      permissionDetails: [{ permissionType: 'member', role: 'organizer', inherited: true, inheritedFrom: 'DRIVE1' }],
     }],
     { drive_id: 'DRIVE1' }
   );
-  const { permissions } = await adapter.getPermissions('/x/');
-  assert.equal(permissions.length, 1);
+  const { permissions, visible } = await adapter.getPermissions('/x/');
+  assert.equal(visible, true);
+  assert.equal(permissions.length, 2);
   assert.equal(permissions[0].role, 'reader');
   assert.ok(permissions[0].inherited_from);
   const none = await adapter.getPermissions('/x/', { includeInherited: false });
+  assert.equal(none.visible, true);
   assert.equal(none.permissions.length, 0);
 });
 
@@ -714,7 +739,17 @@ test('getPermissions: a 403 names the read, not "share" (permsverb)', async () =
   adapter._ensureAuth = () => {};
   adapter._withAutoRefresh = (fn) => fn();
   adapter._resolvePathToId = async () => 'F';
-  adapter.drive = { permissions: { list: async () => { const e = new Error('denied'); e.code = 403; throw e; } } };
+  adapter.drive = {
+    files: { get: async () => ({ data: { id: 'F', capabilities: { canEdit: true } } }) },
+    permissions: { list: async () => { const e = new Error('denied'); e.code = 403; throw e; } },
+  };
+  // 2.13.0 (listing v2, E5): a refused listing is visible:false / backend_refused, not an error.
+  const r = await adapter.getPermissions('id:F');
+  assert.equal(r.visible, false);
+  assert.equal(r.reason, 'backend_refused');
+  assert.deepEqual(r.permissions, []);
+  // Other refusals still name the read (permsverb).
+  adapter.drive.files.get = async () => { const e = new Error('denied'); e.code = 403; throw e; };
   await assert.rejects(() => adapter.getPermissions('id:F'), (e) => e.code === 'ACCESS_DENIED' && /read permissions of/.test(e.message));
 });
 
@@ -828,6 +863,25 @@ test('delete: 403 on delete AND on trash → ACCESS_DENIED with organizer/conten
     (e) => e.code === 'ACCESS_DENIED' && /delete or trash/.test(e.message) && /contentManager/.test(e.message));
 });
 
+test('delete (review round 1, finding 2): a rate-limit or quota 403 on delete is BACKEND_ERROR with its reason, never a trash', async () => {
+  for (const reason of ['userRateLimitExceeded', 'storageQuotaExceeded']) {
+    const { adapter, calls } = deleteAdapter({ deleteStatus: 403 });
+    adapter.drive.files.delete = async () => { calls.delete++; throw Object.assign(errWith({ message: 'limited', code: 403 }), { errors: [{ reason }] }); };
+    await assert.rejects(() => adapter.delete('/shared/x.txt'),
+      (e) => e.code === 'BACKEND_ERROR' && e.details?.reason === reason);
+    assert.equal(calls.update.length, 0, `${reason}: no trash attempt`);
+  }
+});
+
+test('delete (finding 2): a rate-limit 403 on the trash fallback is BACKEND_ERROR, not ACCESS_DENIED', async () => {
+  const { adapter } = deleteAdapter({
+    deleteStatus: 403,
+    trashImpl: () => { throw Object.assign(errWith({ message: 'limited', code: 403 }), { errors: [{ reason: 'rateLimitExceeded' }] }); },
+  });
+  await assert.rejects(() => adapter.delete('/shared/x.txt'),
+    (e) => e.code === 'BACKEND_ERROR' && e.details?.reason === 'rateLimitExceeded');
+});
+
 test('delete: 404 on delete still trashes (unchanged)', async () => {
   const { adapter, calls } = deleteAdapter({ deleteStatus: 404 });
   await adapter.delete('/shared/x.txt');
@@ -839,6 +893,7 @@ test('delete: 404 on delete still trashes (unchanged)', async () => {
 test('read: 404 on a cached id drops the entry, re-resolves, retries once', async () => {
   const { adapter } = mockAdapter({});
   delete adapter._resolvePathToId; // use the real resolver; stub the walk below
+  delete adapter._resolvePathToIdEx;
   adapter.pathCache.set('/doc.md', { id: 'STALE', mimeType: 'text/plain' });
   let walks = 0;
   adapter._getRootId = async () => 'ROOT';
@@ -1054,4 +1109,88 @@ test('C02 (bug c1a2): only a rejected refresh is mapped; other errors are unchan
   assert.throws(() => a._handleDriveError(googleRefreshRejection(), '/x'), (e) => e.code === 'NOT_AUTHENTICATED' && e.details.reason === 'expired');
   const wrapped = refreshRejectedError(googleRefreshRejection());
   assert.equal(wrapped.details.needs_auth, true);
+});
+
+// ─── 2.13.0 (core 4.3.0 part A §3.2, G1): needs_auth on every not-signed-in answer ───
+
+test('G1: getAuthStatus with no credential → needs_auth true', async () => {
+  const a = new GoogleDriveAdapter();
+  const s = await a.getAuthStatus();
+  assert.equal(s.authenticated, false);
+  assert.equal(s.reason, 'no_credential');
+  assert.equal(s.needs_auth, true);
+});
+
+test('G1: an expired token with no refresh token → reason expired, needs_auth true', async () => {
+  const a = authAdapter(async () => { throw new Error('unused'); });
+  delete a.tokens.refresh_token;
+  const s = await a.getAuthStatus();
+  assert.equal(s.reason, 'expired');
+  assert.equal(s.needs_auth, true);
+});
+
+test('G1: a network failure during renewal → network_error, needs_auth false', async () => {
+  const s = await authAdapter(async () => { throw errWith({ message: 'getaddrinfo ENOTFOUND', code: 'ENOTFOUND' }); }).getAuthStatus();
+  assert.equal(s.reason, 'network_error');
+  assert.equal(s.needs_auth, false);
+});
+
+test('G1: invalid_grant during renewal → expired, needs_auth true', async () => {
+  const s = await authAdapter(async () => {
+    throw errWith({ message: 'invalid_grant', response: { status: 400, data: { error: 'invalid_grant' } } });
+  }).getAuthStatus();
+  assert.equal(s.reason, 'expired');
+  assert.equal(s.needs_auth, true);
+});
+
+test('G1 (A2): a 503 from the token endpoint → network_error, needs_auth false', async () => {
+  const s = await authAdapter(async () => {
+    throw errWith({ message: 'Service Unavailable', response: { status: 503, data: {} } });
+  }).getAuthStatus();
+  assert.equal(s.reason, 'network_error');
+  assert.equal(s.needs_auth, false);
+});
+
+test('G1: NOT_AUTHENTICATED from _refreshToken carries the classified reason, not the message', async () => {
+  const a = authAdapter(async () => { throw errWith({ message: 'socket hang up', code: 'ECONNRESET' }); });
+  await assert.rejects(() => a._refreshToken(), (e) => e.code === 'NOT_AUTHENTICATED'
+    && e.details.reason === 'network_error' && e.details.refresh_reason === 'network_error'
+    && e.details.needs_auth === false && /Token refresh failed \(network_error\): socket hang up/.test(e.message));
+});
+
+// ─── Review round 1, finding 6: the Q6 verbose line and the classifyRefreshError re-export ───
+
+import * as _fsLib from '@agent-index/filesystem';
+import { classifyRefreshError as _reexported } from './gdrive.js';
+
+test('classifyRefreshError (finding 6): the adapter re-exports the shared library function itself', () => {
+  assert.equal(_reexported, _fsLib.classifyRefreshError);
+});
+
+async function refreshWithVerbose(credentials) {
+  const dir = await gdStore({ access_token: 'a1', refresh_token: 'SECRET-R1', expiry_date: Date.now() - 1000 });
+  const prevEnv = process.env.AIFS_VERBOSE;
+  const realWrite = process.stderr.write;
+  let err = '';
+  try {
+    const a = await gdAdapter(dir);
+    a.oauth2Client.refreshAccessToken = async () => ({ credentials });
+    process.env.AIFS_VERBOSE = '1';
+    process.stderr.write = (chunk) => { err += String(chunk); return true; };
+    try { await a._refreshToken(); } finally { process.stderr.write = realWrite; }
+    return err;
+  } finally {
+    process.stderr.write = realWrite;
+    if (prevEnv === undefined) delete process.env.AIFS_VERBOSE; else process.env.AIFS_VERBOSE = prevEnv;
+    await _rm(dir, { recursive: true, force: true });
+  }
+}
+
+test('_refreshToken (finding 6): AIFS_VERBOSE=1 prints whether a refresh token came back, never the token', async () => {
+  const no = await refreshWithVerbose({ access_token: 'SECRET-A2', expiry_date: Date.now() + 3600_000 });
+  assert.match(no, /aifs: refresh: refresh_token returned: no/);
+  assert.doesNotMatch(no, /SECRET-/);
+  const yes = await refreshWithVerbose({ access_token: 'SECRET-A3', refresh_token: 'SECRET-R2', expiry_date: Date.now() + 3600_000 });
+  assert.match(yes, /aifs: refresh: refresh_token returned: yes/);
+  assert.doesNotMatch(yes, /SECRET-/);
 });
