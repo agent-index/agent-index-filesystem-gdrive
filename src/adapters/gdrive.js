@@ -1,10 +1,11 @@
-import { readFile, writeFile, mkdir, open, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, open, readdir, rename, stat, access, unlink } from 'node:fs/promises';
 import {
   writeFileSync as fsWriteFileSync,
   readFileSync as fsReadFileSync,
   readdirSync as fsReaddirSync,
+  constants as fsConstants,
 } from 'node:fs';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomUUID, randomBytes } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { dirname, join } from 'node:path';
 
@@ -275,6 +276,72 @@ export class CredentialLockBusyError extends BackendError {
     super(`Timed out waiting for the credential-store lock (${lockFile}). Another agent-index process `
       + 'on this computer is refreshing your sign-in. Try again in a moment; you do not need to sign in again.');
     this.details = { ...(this.details || {}), reason: 'credential_lock_busy', needs_auth: false };
+  }
+}
+
+// ─── Atomic credential write (cp-05, bug 20261229-8d20ea22-233425-bd56) ───
+// The saved sign-in is replaced atomically: a temporary file in the same folder, then a
+// rename, so another process reads the old file or the new one, never part of one, and a
+// write cut off part-way leaves the old file usable. The same helper is in the gdrive and
+// onedrive adapters (03g D3); keep the two copies identical.
+
+/** Windows only: rename retries after these waits (ms) on EPERM / EBUSY / EACCES. */
+export const ATOMIC_RENAME_RETRY_MS = [20, 40, 80, 160, 320];
+const ATOMIC_RENAME_RETRY_CODES = new Set(['EPERM', 'EBUSY', 'EACCES']);
+// Some mounts can't fsync or chmod; that never fails the write.
+const ATOMIC_IGNORABLE_CODES = new Set(['EINVAL', 'ENOTSUP', 'EPERM', 'ENOSYS']);
+
+/**
+ * Replace `path` with `text` atomically. `hooks` ({ rename, open, platform, retryDelaysMs })
+ * is for tests only; the adapter never passes it.
+ */
+export async function writeFileAtomic(path, text, hooks = {}) {
+  const renameFn = hooks.rename || rename;
+  const openFn = hooks.open || open;
+  const platform = hooks.platform || process.platform;
+  const retryDelays = hooks.retryDelaysMs || ATOMIC_RENAME_RETRY_MS;
+
+  await mkdir(dirname(path), { recursive: true });
+
+  // An existing file keeps its mode, and a read-only one fails here (a rename would
+  // otherwise replace a read-only file on POSIX): credential_write_failed as before.
+  let keptMode = null;
+  try {
+    keptMode = (await stat(path)).mode & 0o777;
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+  if (keptMode !== null) await access(path, fsConstants.W_OK);
+
+  const tmp = `${path}.${process.pid}.${randomBytes(3).toString('hex')}.tmp`;
+  let tmpCreated = false;
+  try {
+    const fh = await openFn(tmp, 'wx', 0o600);
+    tmpCreated = true;
+    try {
+      // open's mode is cut by the umask; keep the old file's mode, as an in-place write did.
+      if (keptMode !== null) {
+        try { await fh.chmod(keptMode); } catch (err) { if (!ATOMIC_IGNORABLE_CODES.has(err.code)) throw err; }
+      }
+      await fh.writeFile(text, 'utf-8');
+      try { await fh.sync(); } catch (err) { if (!ATOMIC_IGNORABLE_CODES.has(err.code)) throw err; }
+    } finally {
+      await fh.close();
+    }
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await renameFn(tmp, path);
+        return;
+      } catch (err) {
+        const retry = platform === 'win32' && ATOMIC_RENAME_RETRY_CODES.has(err.code) && attempt < retryDelays.length;
+        if (!retry) throw err;
+        await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+      }
+    }
+  } catch (err) {
+    // Best effort: a mount may refuse; a leftover *.tmp is never read.
+    if (tmpCreated) { try { await unlink(tmp); } catch { /* left behind */ } }
+    throw err;
   }
 }
 
@@ -2786,9 +2853,8 @@ export class GoogleDriveAdapter {
   }
 
   async _writeCredentialUnlocked(tokens) {
-    const dir = dirname(this.credentialPath);
-    await mkdir(dir, { recursive: true });
-    await writeFile(this.credentialPath, JSON.stringify(tokens, null, 2), 'utf-8');
+    // Atomic replace (cp-05); writeFileAtomic creates the folder.
+    await writeFileAtomic(this.credentialPath, JSON.stringify(tokens, null, 2));
   }
 
   /**

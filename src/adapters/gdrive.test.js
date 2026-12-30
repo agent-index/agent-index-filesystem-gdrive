@@ -1194,3 +1194,161 @@ test('_refreshToken (finding 6): AIFS_VERBOSE=1 prints whether a refresh token c
   assert.match(yes, /aifs: refresh: refresh_token returned: yes/);
   assert.doesNotMatch(yes, /SECRET-/);
 });
+
+// ─── writeFileAtomic: the credential file is replaced atomically (cp-05, bug 20261229-8d20ea22-233425-bd56) ───
+// AW-1..AW-7 are the same in the gdrive and onedrive adapters (03g §2.3).
+
+import { writeFileAtomic as _wfa, ATOMIC_RENAME_RETRY_MS as _AW_RETRY_MS } from './gdrive.js';
+import * as _awFs from 'node:fs/promises';
+import { spawn as _awSpawn } from 'node:child_process';
+import _awPath from 'node:path';
+import _awOs from 'node:os';
+
+const _AW_IS_ROOT = typeof process.getuid === 'function' && process.getuid() === 0;
+const _awTmpLeft = async (dir) => (await _awFs.readdir(dir)).filter((n) => n.endsWith('.tmp'));
+const _awErr = (code) => Object.assign(new Error(`${code}: rename`), { code });
+async function _awDir() { return _awFs.mkdtemp(_awPath.join(_awOs.tmpdir(), 'aw-')); }
+
+test('AW-1 writeFileAtomic: writes the text, creates the parent folder, leaves no *.tmp', async () => {
+  const root = await _awDir();
+  try {
+    const dir = _awPath.join(root, 'a', 'b');
+    const target = _awPath.join(dir, 'cred.json');
+    await _wfa(target, '{"x":1}');
+    assert.equal(await _awFs.readFile(target, 'utf-8'), '{"x":1}');
+    assert.deepEqual(await _awTmpLeft(dir), []);
+  } finally { await _awFs.rm(root, { recursive: true, force: true }); }
+});
+
+test('AW-2 writeFileAtomic: replaces an existing file and keeps its mode', { skip: process.platform === 'win32' && 'POSIX modes only' }, async () => {
+  const dir = await _awDir();
+  try {
+    const target = _awPath.join(dir, 'cred.json');
+    await _awFs.writeFile(target, 'old');
+    await _awFs.chmod(target, 0o640);
+    await _wfa(target, 'new');
+    assert.equal(await _awFs.readFile(target, 'utf-8'), 'new');
+    assert.equal((await _awFs.stat(target)).mode & 0o777, 0o640);
+    assert.deepEqual(await _awTmpLeft(dir), []);
+  } finally { await _awFs.rm(dir, { recursive: true, force: true }); }
+});
+
+const _AW_READER = `
+const fs = require('node:fs');
+const [target, stop] = process.argv.slice(1);
+let reads = 0, empty = 0, bad = 0, firstBad = null;
+process.stdout.write('ready\\n');
+while (!fs.existsSync(stop)) {
+  let t;
+  try { t = fs.readFileSync(target, 'utf-8'); } catch (e) { bad++; firstBad = firstBad || e.code; continue; }
+  reads++;
+  if (t.length === 0) { empty++; continue; }
+  try { JSON.parse(t); } catch { bad++; firstBad = firstBad || t.length; }
+}
+process.stdout.write(JSON.stringify({ reads, empty, bad, firstBad }) + '\\n');
+`;
+
+test('AW-3 writeFileAtomic: a reader in another process never sees an empty or half-written file over 300 writes', { skip: process.platform === 'win32' && 'Windows: a reader can make the rename fail (risk 3); covered by AW-4 / AW-5' }, async () => {
+  const dir = await _awDir();
+  try {
+    const target = _awPath.join(dir, 'cred.json');
+    const stop = _awPath.join(dir, 'stop');
+    await _awFs.writeFile(target, JSON.stringify({ n: -1 }));
+    const child = _awSpawn(process.execPath, ['-e', _AW_READER, target, stop], { stdio: ['ignore', 'pipe', 'inherit'] });
+    let out = '';
+    child.stdout.on('data', (d) => { out += d; });
+    const done = new Promise((resolve) => child.on('close', resolve));
+    while (!out.includes('ready')) await new Promise((r) => setTimeout(r, 10));
+    for (let i = 0; i < 300; i++) {
+      const size = 100 + Math.floor(Math.random() * (64 * 1024 - 100));
+      await _wfa(target, JSON.stringify({ n: i, pad: 'x'.repeat(size) }));
+    }
+    await _awFs.writeFile(stop, '');
+    await done;
+    const r = JSON.parse(out.trim().split('\n').pop());
+    assert.ok(r.reads > 0, 'the reader read the file');
+    assert.equal(r.empty, 0, `empty reads: ${JSON.stringify(r)}`);
+    assert.equal(r.bad, 0, `unparseable reads: ${JSON.stringify(r)}`);
+    assert.equal(JSON.parse(await _awFs.readFile(target, 'utf-8')).n, 299);
+    assert.deepEqual(await _awTmpLeft(dir), []);
+  } finally { await _awFs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('AW-4 writeFileAtomic (win32): a rename failing EPERM twice is retried and the file is written (3 calls)', async () => {
+  const dir = await _awDir();
+  try {
+    const target = _awPath.join(dir, 'cred.json');
+    await _awFs.writeFile(target, 'old');
+    let calls = 0;
+    const renameHook = async (from, to) => { calls++; if (calls <= 2) throw _awErr('EPERM'); return _awFs.rename(from, to); };
+    await _wfa(target, 'new', { rename: renameHook, platform: 'win32' });
+    assert.equal(calls, 3);
+    assert.equal(await _awFs.readFile(target, 'utf-8'), 'new');
+    assert.deepEqual(await _awTmpLeft(dir), []);
+  } finally { await _awFs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('AW-5 writeFileAtomic (win32): a rename always EBUSY throws EBUSY after 6 calls, target unchanged, tmp removed', async () => {
+  const dir = await _awDir();
+  try {
+    const target = _awPath.join(dir, 'cred.json');
+    await _awFs.writeFile(target, 'old');
+    let calls = 0;
+    const renameHook = async () => { calls++; throw _awErr('EBUSY'); };
+    const t0 = Date.now();
+    await assert.rejects(() => _wfa(target, 'new', { rename: renameHook, platform: 'win32' }), (e) => e.code === 'EBUSY');
+    assert.equal(calls, 6);
+    assert.equal(_AW_RETRY_MS.length, 5);
+    assert.ok(Date.now() - t0 >= 550, 'waited through the retries');
+    assert.equal(await _awFs.readFile(target, 'utf-8'), 'old');
+    assert.deepEqual(await _awTmpLeft(dir), [], 'the tmp file was unlinked');
+  } finally { await _awFs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('AW-6 writeFileAtomic: a read-only target in a writable folder fails EACCES / EPERM and is unchanged', { skip: _AW_IS_ROOT && 'root ignores file modes' }, async () => {
+  const dir = await _awDir();
+  const target = _awPath.join(dir, 'cred.json');
+  try {
+    await _awFs.writeFile(target, 'old');
+    await _awFs.chmod(target, 0o444); // on Windows: the read-only attribute
+    await assert.rejects(() => _wfa(target, 'new'), (e) => e.code === 'EACCES' || e.code === 'EPERM');
+    assert.equal(await _awFs.readFile(target, 'utf-8'), 'old');
+    assert.deepEqual(await _awTmpLeft(dir), []);
+  } finally { await _awFs.chmod(target, 0o644).catch(() => {}); await _awFs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('AW-7 writeFileAtomic (linux): a failed rename is not retried and leaves the old file byte-identical', async () => {
+  const dir = await _awDir();
+  try {
+    const target = _awPath.join(dir, 'cred.json');
+    const old = Buffer.from('{"access_token":"old","refresh_token":"r"}\n');
+    await _awFs.writeFile(target, old);
+    let calls = 0;
+    const renameHook = async () => { calls++; throw _awErr('EPERM'); };
+    await assert.rejects(() => _wfa(target, '{"access_token":"new"}', { rename: renameHook, platform: 'linux' }), (e) => e.code === 'EPERM');
+    assert.equal(calls, 1);
+    assert.ok((await _awFs.readFile(target)).equals(old));
+    assert.deepEqual(await _awTmpLeft(dir), []);
+  } finally { await _awFs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('GC-1 (cp-05): after a refresh and after a fresh sign-in, gdrive.json parses, holds the new token, and no gdrive.json.*.tmp remains', async () => {
+  const dir = await gdStore({ access_token: 'a1', refresh_token: 'r1', expiry_date: Date.now() - 1000 });
+  const tmpLeft = async () => (await _awFs.readdir(dir)).filter((n) => /^gdrive\.json\..*\.tmp$/.test(n));
+  try {
+    const a = await gdAdapter(dir);
+    a.oauth2Client.refreshAccessToken = async () => ({ credentials: { access_token: 'a2', expiry_date: Date.now() + 3600_000 } });
+    await a._refreshToken();
+    let disk = JSON.parse(await _readFile(_path.join(dir, 'gdrive.json'), 'utf-8'));
+    assert.equal(disk.access_token, 'a2'); assert.equal(disk.refresh_token, 'r1');
+    assert.deepEqual(await tmpLeft(), []);
+
+    const b = await gdAdapter(dir);
+    b.oauth2Client.getToken = async () => ({ tokens: { access_token: 'a3', refresh_token: 'r3', expiry_date: Date.now() + 3600_000 } });
+    b._getUserEmail = async () => 'me@example.com';
+    await b.withCredentialLock(() => b.exchangeCode({ code: '4/abc', code_verifier: 'V' }));
+    disk = JSON.parse(await _readFile(_path.join(dir, 'gdrive.json'), 'utf-8'));
+    assert.equal(disk.access_token, 'a3'); assert.equal(disk.refresh_token, 'r3');
+    assert.deepEqual(await tmpLeft(), []);
+  } finally { await _rm(dir, { recursive: true, force: true }); }
+});

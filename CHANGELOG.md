@@ -29,6 +29,7 @@ Bundles shared library `@agent-index/filesystem` 2.4.0. Pairs with core 4.3.0; w
 - **Rewrites after a failed size or end-marker check are guarded** (finding 135 item 4): only while the head is ours; a later save on top of a complete upload is success with `superseded_by`; a torn one is `REVISION_CONFLICT` `stage: verify` (guarded) or `AIFS_WRITE_VERIFY_FAILED` `superseded_before_retry` (unguarded).
 - **Overwriting a file with 0 bytes** now sends an empty upload (finding 144; it was a metadata-only request and the file kept its bytes).
 - **A refused create** of a file or folder is `ACCESS_DENIED` "You don't have permission to create files in {folder}." (`action: "create"`); a rate-limit or quota 403 is `BACKEND_ERROR` with its reason, everywhere; `aifs_write_batch` failure entries carry the error's fields (C2 #18).
+- **The saved sign-in is replaced atomically** (temporary file, then rename), so another process never reads a half-written credential file and a write cut off part-way leaves the old one usable; a read-only credential file still reports `credential_write_failed`. New: a credential folder the adapter can't create files in now fails too (a refresh with `credential_write_failed`, a sign-in with an error naming the file) (cp-05, found by CodePath's build review; bug `20261229-8d20ea22-233425-bd56`). In 2.12.0 too.
 
 ### Known limitations
 - Between a guarded write's upload and the restore (a second or two) readers see our version; a process killed in that gap doesn't report the overwrite (the other version stays in the history).
