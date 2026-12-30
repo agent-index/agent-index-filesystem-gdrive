@@ -78,8 +78,8 @@ if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ] || [ -z "${1:-}" ]; then
   cat <<'HELP'
 Usage: aifs-exec.sh <tool_name> [json_args]
 
-Tools and their JSON arguments (? = optional). An unknown argument is
-ignored, but a warning naming it is printed on stderr.
+Tools and their JSON arguments (? = optional). An argument a tool doesn't
+take is refused (INVALID_ARGS); the error names it and suggests the right one.
 
   aifs_read                Read file content
                              {path, encoding?: "base64"}
@@ -119,12 +119,22 @@ aifs_write content — give exactly one:
                    the OS argument limit (about 128 KiB).
   content_file     Path to a local file the executor reads directly. No size limit.
   content_stdin    true: read the payload from stdin. No size limit.
-  If more than one is given: content, then content_file, then content_stdin wins.
-  encoding         "base64": a content_file/content_stdin payload is taken as raw
-                   bytes (use for binary files; otherwise it is read as UTF-8
-                   text). An inline content string must itself be base64.
+  If more than one is given: content, then content_file, then content_stdin wins
+  (a warning on stderr names the ignored ones).
+  encoding         "base64": a content_file/content_stdin payload is the raw
+                   bytes themselves (use for binary files); the executor
+                   encodes them. Don't put base64 text in the file: it would
+                   be stored as that text. Without it the payload is read as
+                   UTF-8 text. An inline content string must itself be base64.
   if_revision      Revision from aifs_stat; the write fails with
-                   REVISION_CONFLICT if the file has changed since.
+                   REVISION_CONFLICT if the file has changed since. Google
+                   Drive also checks afterwards and puts back a version that
+                   landed in between (README "Guarded writes").
+
+aifs_read encoding "base64": always the base64: form, printed as is.
+aifs_get_permissions returns listing_version 2: visible false means you can't
+see the item's sharing, not that nobody has access.
+AIFS_VERBOSE=1: path-resolution steps and timings on stderr.
 
 aifs_search: without name_contains nothing is filtered — you get an arbitrary,
 unordered page of up to max_results (default 100, max 1000) items under scope.
@@ -133,10 +143,16 @@ Org locations: use plain paths on every backend — /org-config.json,
 /members-registry.json, /shared/..., /{collection}/... The executor finds them
 from org-config. id: addresses still work and pass through unchanged.
 
-aifs_authenticate start returns the sign-in already in progress (under 10
-minutes old); pass force:true to start over. aifs_auth_status reports
-bootstrap (ready | needs_auth | needs_setup) and member_hash from local state;
-needs_setup means no member workspace on this install. If the signed-in
+aifs_authenticate start: in Cowork, returns a link and expects the whole
+redirected address back; elsewhere, also starts a sign-in listener on this
+computer (status awaiting_callback) so nothing needs pasting. A second start
+within 10 minutes returns the same link; force:true starts over. complete:
+auth_code must be the whole address from the browser's address bar (it
+carries code and state); a bare code is refused. With no auth_code it waits
+up to 20 s for the listener. aifs_auth_status reports bootstrap (ready |
+needs_auth | needs_setup) and member_hash from local state, auth_reason (a
+busy or unreachable sign-in: not a reason to sign in again) and
+saved_identity; needs_setup means no member workspace on this install. If the signed-in
 account isn't the agent-index email, identity_match is false and member_hash
 is the install's only workspace (null if several: use the agent-index email).
 aifs_delete refuses an org root itself (PROTECTED_ORG_PATH).

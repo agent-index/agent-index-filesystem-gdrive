@@ -1860,9 +1860,9 @@ var require_dispatcher_base = __commonJS({
       }
       close(callback) {
         if (callback === void 0) {
-          return new Promise((resolve2, reject) => {
+          return new Promise((resolve3, reject) => {
             this.close((err, data) => {
-              return err ? reject(err) : resolve2(data);
+              return err ? reject(err) : resolve3(data);
             });
           });
         }
@@ -1900,12 +1900,12 @@ var require_dispatcher_base = __commonJS({
           err = null;
         }
         if (callback === void 0) {
-          return new Promise((resolve2, reject) => {
+          return new Promise((resolve3, reject) => {
             this.destroy(err, (err2, data) => {
               return err2 ? (
                 /* istanbul ignore next: should never error */
                 reject(err2)
-              ) : resolve2(data);
+              ) : resolve3(data);
             });
           });
         }
@@ -3783,7 +3783,7 @@ var require_util2 = __commonJS({
     var { redirectStatusSet, referrerPolicySet: referrerPolicyTokens, badPortsSet } = require_constants3();
     var { getGlobalOrigin } = require_global();
     var { collectASequenceOfCodePoints, collectAnHTTPQuotedString, removeChars, parseMIMEType } = require_data_url();
-    var { performance: performance2 } = __require("node:perf_hooks");
+    var { performance: performance3 } = __require("node:perf_hooks");
     var { isBlobLike, ReadableStreamFrom, isValidHTTPToken, normalizedMethodRecordsBase } = require_util();
     var assert2 = __require("node:assert");
     var { isUint8Array } = __require("node:util/types");
@@ -3884,10 +3884,10 @@ var require_util2 = __commonJS({
     function TAOCheck() {
       return "success";
     }
-    function appendFetchMetadata(httpRequest) {
+    function appendFetchMetadata(httpRequest2) {
       let header = null;
-      header = httpRequest.mode;
-      httpRequest.headersList.set("sec-fetch-mode", header, true);
+      header = httpRequest2.mode;
+      httpRequest2.headersList.set("sec-fetch-mode", header, true);
     }
     function appendRequestOriginHeader(request) {
       let serializedOrigin = request.origin;
@@ -3942,7 +3942,7 @@ var require_util2 = __commonJS({
       };
     }
     function coarsenedSharedCurrentTime(crossOriginIsolatedCapability) {
-      return coarsenTime(performance2.now(), crossOriginIsolatedCapability);
+      return coarsenTime(performance3.now(), crossOriginIsolatedCapability);
     }
     function createOpaqueTimingInfo(timingInfo) {
       return {
@@ -4163,8 +4163,8 @@ var require_util2 = __commonJS({
     function createDeferredPromise() {
       let res;
       let rej;
-      const promise2 = new Promise((resolve2, reject) => {
-        res = resolve2;
+      const promise2 = new Promise((resolve3, reject) => {
+        res = resolve3;
         rej = reject;
       });
       return { promise: promise2, resolve: res, reject: rej };
@@ -6345,12 +6345,12 @@ upgrade: ${upgrade}\r
           cb();
         }
       }
-      const waitForDrain = () => new Promise((resolve2, reject) => {
+      const waitForDrain = () => new Promise((resolve3, reject) => {
         assert2(callback === null);
         if (socket[kError]) {
           reject(socket[kError]);
         } else {
-          callback = resolve2;
+          callback = resolve3;
         }
       });
       socket.on("close", onDrain).on("drain", onDrain);
@@ -6988,12 +6988,12 @@ var require_client_h2 = __commonJS({
           cb();
         }
       }
-      const waitForDrain = () => new Promise((resolve2, reject) => {
+      const waitForDrain = () => new Promise((resolve3, reject) => {
         assert2(callback === null);
         if (socket[kError]) {
           reject(socket[kError]);
         } else {
-          callback = resolve2;
+          callback = resolve3;
         }
       });
       h2stream.on("close", onDrain).on("drain", onDrain);
@@ -7471,16 +7471,16 @@ var require_client = __commonJS({
         return this[kNeedDrain] < 2;
       }
       async [kClose]() {
-        return new Promise((resolve2) => {
+        return new Promise((resolve3) => {
           if (this[kSize]) {
-            this[kClosedResolve] = resolve2;
+            this[kClosedResolve] = resolve3;
           } else {
-            resolve2(null);
+            resolve3(null);
           }
         });
       }
       async [kDestroy](err) {
-        return new Promise((resolve2) => {
+        return new Promise((resolve3) => {
           const requests = this[kQueue].splice(this[kPendingIdx]);
           for (let i = 0; i < requests.length; i++) {
             const request = requests[i];
@@ -7491,7 +7491,7 @@ var require_client = __commonJS({
               this[kClosedResolve]();
               this[kClosedResolve] = null;
             }
-            resolve2(null);
+            resolve3(null);
           };
           if (this[kHTTPContext]) {
             this[kHTTPContext].destroy(err, callback);
@@ -7542,7 +7542,7 @@ var require_client = __commonJS({
         });
       }
       try {
-        const socket = await new Promise((resolve2, reject) => {
+        const socket = await new Promise((resolve3, reject) => {
           client[kConnector]({
             host,
             hostname: hostname3,
@@ -7554,7 +7554,7 @@ var require_client = __commonJS({
             if (err) {
               reject(err);
             } else {
-              resolve2(socket2);
+              resolve3(socket2);
             }
           });
         });
@@ -7890,8 +7890,8 @@ var require_pool_base = __commonJS({
         if (this[kQueue].isEmpty()) {
           await Promise.all(this[kClients].map((c) => c.close()));
         } else {
-          await new Promise((resolve2) => {
-            this[kClosedResolve] = resolve2;
+          await new Promise((resolve3) => {
+            this[kClosedResolve] = resolve3;
           });
         }
       }
@@ -8288,7 +8288,7 @@ var require_proxy_agent = __commonJS({
   "../agent-index-filesystem/node_modules/undici/lib/dispatcher/proxy-agent.js"(exports, module) {
     "use strict";
     var { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = require_symbols();
-    var { URL: URL4 } = __require("node:url");
+    var { URL: URL3 } = __require("node:url");
     var Agent = require_agent();
     var Pool = require_pool();
     var DispatcherBase = require_dispatcher_base();
@@ -8349,7 +8349,7 @@ var require_proxy_agent = __commonJS({
         } = opts;
         opts.path = origin + path;
         if (!("host" in headers) && !("Host" in headers)) {
-          const { host } = new URL4(origin);
+          const { host } = new URL3(origin);
           headers.host = host;
         }
         opts.headers = { ...this[kProxyHeaders], ...headers };
@@ -8365,7 +8365,7 @@ var require_proxy_agent = __commonJS({
     var ProxyAgent = class extends DispatcherBase {
       constructor(opts) {
         super();
-        if (!opts || typeof opts === "object" && !(opts instanceof URL4) && !opts.uri) {
+        if (!opts || typeof opts === "object" && !(opts instanceof URL3) && !opts.uri) {
           throw new InvalidArgumentError("Proxy uri is mandatory");
         }
         const { clientFactory = defaultFactory } = opts;
@@ -8394,7 +8394,7 @@ var require_proxy_agent = __commonJS({
         this[kConnectEndpoint] = buildConnector({ ...opts.requestTls });
         const agentFactory = opts.factory || defaultAgentFactory;
         const factory = (origin2, options) => {
-          const { protocol: protocol2 } = new URL4(origin2);
+          const { protocol: protocol2 } = new URL3(origin2);
           if (!this[kTunnelProxy] && protocol2 === "http:" && this[kProxy].protocol === "http:") {
             return new Http1ProxyWrapper(this[kProxy].uri, {
               headers: this[kProxyHeaders],
@@ -8454,7 +8454,7 @@ var require_proxy_agent = __commonJS({
         const headers = buildHeaders(opts.headers);
         throwIfProxyAuthIsSent(headers);
         if (headers && !("host" in headers) && !("Host" in headers)) {
-          const { host } = new URL4(opts.origin);
+          const { host } = new URL3(opts.origin);
           headers.host = host;
         }
         return this[kAgent].dispatch(
@@ -8471,11 +8471,11 @@ var require_proxy_agent = __commonJS({
        */
       #getUrl(opts) {
         if (typeof opts === "string") {
-          return new URL4(opts);
-        } else if (opts instanceof URL4) {
+          return new URL3(opts);
+        } else if (opts instanceof URL3) {
           return opts;
         } else {
-          return new URL4(opts.uri);
+          return new URL3(opts.uri);
         }
       }
       async [kClose]() {
@@ -9109,7 +9109,7 @@ var require_readable = __commonJS({
         if (this._readableState.closeEmitted) {
           return null;
         }
-        return await new Promise((resolve2, reject) => {
+        return await new Promise((resolve3, reject) => {
           if (this[kContentLength] > limit) {
             this.destroy(new AbortError());
           }
@@ -9122,7 +9122,7 @@ var require_readable = __commonJS({
             if (signal?.aborted) {
               reject(signal.reason ?? new AbortError());
             } else {
-              resolve2(null);
+              resolve3(null);
             }
           }).on("error", noop).on("data", function(chunk) {
             limit -= chunk.length;
@@ -9141,7 +9141,7 @@ var require_readable = __commonJS({
     }
     async function consume(stream, type) {
       assert2(!stream[kConsume]);
-      return new Promise((resolve2, reject) => {
+      return new Promise((resolve3, reject) => {
         if (isUnusable(stream)) {
           const rState = stream._readableState;
           if (rState.destroyed && rState.closeEmitted === false) {
@@ -9158,7 +9158,7 @@ var require_readable = __commonJS({
             stream[kConsume] = {
               type,
               stream,
-              resolve: resolve2,
+              resolve: resolve3,
               reject,
               length: 0,
               body: []
@@ -9228,18 +9228,18 @@ var require_readable = __commonJS({
       return buffer;
     }
     function consumeEnd(consume2) {
-      const { type, body, resolve: resolve2, stream, length } = consume2;
+      const { type, body, resolve: resolve3, stream, length } = consume2;
       try {
         if (type === "text") {
-          resolve2(chunksDecode(body, length));
+          resolve3(chunksDecode(body, length));
         } else if (type === "json") {
-          resolve2(JSON.parse(chunksDecode(body, length)));
+          resolve3(JSON.parse(chunksDecode(body, length)));
         } else if (type === "arrayBuffer") {
-          resolve2(chunksConcat(body, length).buffer);
+          resolve3(chunksConcat(body, length).buffer);
         } else if (type === "blob") {
-          resolve2(new Blob(body, { type: stream[kContentType] }));
+          resolve3(new Blob(body, { type: stream[kContentType] }));
         } else if (type === "bytes") {
-          resolve2(chunksConcat(body, length));
+          resolve3(chunksConcat(body, length));
         }
         consumeFinish(consume2);
       } catch (err) {
@@ -9496,9 +9496,9 @@ var require_api_request = __commonJS({
     };
     function request(opts, callback) {
       if (callback === void 0) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           request.call(this, opts, (err, data) => {
-            return err ? reject(err) : resolve2(data);
+            return err ? reject(err) : resolve3(data);
           });
         });
       }
@@ -9721,9 +9721,9 @@ var require_api_stream = __commonJS({
     };
     function stream(opts, factory, callback) {
       if (callback === void 0) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           stream.call(this, opts, factory, (err, data) => {
-            return err ? reject(err) : resolve2(data);
+            return err ? reject(err) : resolve3(data);
           });
         });
       }
@@ -10008,9 +10008,9 @@ var require_api_upgrade = __commonJS({
     };
     function upgrade(opts, callback) {
       if (callback === void 0) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           upgrade.call(this, opts, (err, data) => {
-            return err ? reject(err) : resolve2(data);
+            return err ? reject(err) : resolve3(data);
           });
         });
       }
@@ -10102,9 +10102,9 @@ var require_api_connect = __commonJS({
     };
     function connect(opts, callback) {
       if (callback === void 0) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           connect.call(this, opts, (err, data) => {
-            return err ? reject(err) : resolve2(data);
+            return err ? reject(err) : resolve3(data);
           });
         });
       }
@@ -13683,74 +13683,74 @@ var require_fetch = __commonJS({
     async function httpNetworkOrCacheFetch(fetchParams, isAuthenticationFetch = false, isNewConnectionFetch = false) {
       const request = fetchParams.request;
       let httpFetchParams = null;
-      let httpRequest = null;
+      let httpRequest2 = null;
       let response = null;
       const httpCache = null;
       const revalidatingFlag = false;
       if (request.window === "no-window" && request.redirect === "error") {
         httpFetchParams = fetchParams;
-        httpRequest = request;
+        httpRequest2 = request;
       } else {
-        httpRequest = cloneRequest(request);
+        httpRequest2 = cloneRequest(request);
         httpFetchParams = { ...fetchParams };
-        httpFetchParams.request = httpRequest;
+        httpFetchParams.request = httpRequest2;
       }
       const includeCredentials = request.credentials === "include" || request.credentials === "same-origin" && request.responseTainting === "basic";
-      const contentLength = httpRequest.body ? httpRequest.body.length : null;
+      const contentLength = httpRequest2.body ? httpRequest2.body.length : null;
       let contentLengthHeaderValue = null;
-      if (httpRequest.body == null && ["POST", "PUT"].includes(httpRequest.method)) {
+      if (httpRequest2.body == null && ["POST", "PUT"].includes(httpRequest2.method)) {
         contentLengthHeaderValue = "0";
       }
       if (contentLength != null) {
         contentLengthHeaderValue = isomorphicEncode(`${contentLength}`);
       }
       if (contentLengthHeaderValue != null) {
-        httpRequest.headersList.append("content-length", contentLengthHeaderValue, true);
+        httpRequest2.headersList.append("content-length", contentLengthHeaderValue, true);
       }
-      if (contentLength != null && httpRequest.keepalive) {
+      if (contentLength != null && httpRequest2.keepalive) {
       }
-      if (httpRequest.referrer instanceof URL) {
-        httpRequest.headersList.append("referer", isomorphicEncode(httpRequest.referrer.href), true);
+      if (httpRequest2.referrer instanceof URL) {
+        httpRequest2.headersList.append("referer", isomorphicEncode(httpRequest2.referrer.href), true);
       }
-      appendRequestOriginHeader(httpRequest);
-      appendFetchMetadata(httpRequest);
-      if (!httpRequest.headersList.contains("user-agent", true)) {
-        httpRequest.headersList.append("user-agent", defaultUserAgent);
+      appendRequestOriginHeader(httpRequest2);
+      appendFetchMetadata(httpRequest2);
+      if (!httpRequest2.headersList.contains("user-agent", true)) {
+        httpRequest2.headersList.append("user-agent", defaultUserAgent);
       }
-      if (httpRequest.cache === "default" && (httpRequest.headersList.contains("if-modified-since", true) || httpRequest.headersList.contains("if-none-match", true) || httpRequest.headersList.contains("if-unmodified-since", true) || httpRequest.headersList.contains("if-match", true) || httpRequest.headersList.contains("if-range", true))) {
-        httpRequest.cache = "no-store";
+      if (httpRequest2.cache === "default" && (httpRequest2.headersList.contains("if-modified-since", true) || httpRequest2.headersList.contains("if-none-match", true) || httpRequest2.headersList.contains("if-unmodified-since", true) || httpRequest2.headersList.contains("if-match", true) || httpRequest2.headersList.contains("if-range", true))) {
+        httpRequest2.cache = "no-store";
       }
-      if (httpRequest.cache === "no-cache" && !httpRequest.preventNoCacheCacheControlHeaderModification && !httpRequest.headersList.contains("cache-control", true)) {
-        httpRequest.headersList.append("cache-control", "max-age=0", true);
+      if (httpRequest2.cache === "no-cache" && !httpRequest2.preventNoCacheCacheControlHeaderModification && !httpRequest2.headersList.contains("cache-control", true)) {
+        httpRequest2.headersList.append("cache-control", "max-age=0", true);
       }
-      if (httpRequest.cache === "no-store" || httpRequest.cache === "reload") {
-        if (!httpRequest.headersList.contains("pragma", true)) {
-          httpRequest.headersList.append("pragma", "no-cache", true);
+      if (httpRequest2.cache === "no-store" || httpRequest2.cache === "reload") {
+        if (!httpRequest2.headersList.contains("pragma", true)) {
+          httpRequest2.headersList.append("pragma", "no-cache", true);
         }
-        if (!httpRequest.headersList.contains("cache-control", true)) {
-          httpRequest.headersList.append("cache-control", "no-cache", true);
+        if (!httpRequest2.headersList.contains("cache-control", true)) {
+          httpRequest2.headersList.append("cache-control", "no-cache", true);
         }
       }
-      if (httpRequest.headersList.contains("range", true)) {
-        httpRequest.headersList.append("accept-encoding", "identity", true);
+      if (httpRequest2.headersList.contains("range", true)) {
+        httpRequest2.headersList.append("accept-encoding", "identity", true);
       }
-      if (!httpRequest.headersList.contains("accept-encoding", true)) {
-        if (urlHasHttpsScheme(requestCurrentURL(httpRequest))) {
-          httpRequest.headersList.append("accept-encoding", "br, gzip, deflate", true);
+      if (!httpRequest2.headersList.contains("accept-encoding", true)) {
+        if (urlHasHttpsScheme(requestCurrentURL(httpRequest2))) {
+          httpRequest2.headersList.append("accept-encoding", "br, gzip, deflate", true);
         } else {
-          httpRequest.headersList.append("accept-encoding", "gzip, deflate", true);
+          httpRequest2.headersList.append("accept-encoding", "gzip, deflate", true);
         }
       }
-      httpRequest.headersList.delete("host", true);
+      httpRequest2.headersList.delete("host", true);
       if (includeCredentials) {
       }
       if (httpCache == null) {
-        httpRequest.cache = "no-store";
+        httpRequest2.cache = "no-store";
       }
-      if (httpRequest.cache !== "no-store" && httpRequest.cache !== "reload") {
+      if (httpRequest2.cache !== "no-store" && httpRequest2.cache !== "reload") {
       }
       if (response == null) {
-        if (httpRequest.cache === "only-if-cached") {
+        if (httpRequest2.cache === "only-if-cached") {
           return makeNetworkError("only if cached");
         }
         const forwardResponse = await httpNetworkFetch(
@@ -13758,7 +13758,7 @@ var require_fetch = __commonJS({
           includeCredentials,
           isNewConnectionFetch
         );
-        if (!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {
+        if (!safeMethodsSet.has(httpRequest2.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {
         }
         if (revalidatingFlag && forwardResponse.status === 304) {
         }
@@ -13766,8 +13766,8 @@ var require_fetch = __commonJS({
           response = forwardResponse;
         }
       }
-      response.urlList = [...httpRequest.urlList];
-      if (httpRequest.headersList.contains("range", true)) {
+      response.urlList = [...httpRequest2.urlList];
+      if (httpRequest2.headersList.contains("range", true)) {
         response.rangeRequested = true;
       }
       response.requestIncludesCredentials = includeCredentials;
@@ -13968,7 +13968,7 @@ var require_fetch = __commonJS({
       function dispatch({ body }) {
         const url2 = requestCurrentURL(request);
         const agent = fetchParams.controller.dispatcher;
-        return new Promise((resolve2, reject) => agent.dispatch(
+        return new Promise((resolve3, reject) => agent.dispatch(
           {
             path: url2.pathname + url2.search,
             origin: url2.origin,
@@ -14044,7 +14044,7 @@ var require_fetch = __commonJS({
                 }
               }
               const onError = this.onError.bind(this);
-              resolve2({
+              resolve3({
                 status,
                 statusText,
                 headersList,
@@ -14090,7 +14090,7 @@ var require_fetch = __commonJS({
               for (let i = 0; i < rawHeaders.length; i += 2) {
                 headersList.append(bufferToLowerCasedHeaderName(rawHeaders[i]), rawHeaders[i + 1].toString("latin1"), true);
               }
-              resolve2({
+              resolve3({
                 status,
                 statusText: STATUS_CODES[status],
                 headersList,
@@ -17770,8 +17770,8 @@ var require_util8 = __commonJS({
       return true;
     }
     function delay(ms) {
-      return new Promise((resolve2) => {
-        setTimeout(resolve2, ms).unref();
+      return new Promise((resolve3) => {
+        setTimeout(resolve3, ms).unref();
       });
     }
     module.exports = {
@@ -21416,7 +21416,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve2.call(this, root, ref);
+      let _sch = resolve3.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a2 = root.localRefs) === null || _a2 === void 0 ? void 0 : _a2[ref];
         const { schemaId } = this.opts;
@@ -21443,7 +21443,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve2(root, ref) {
+    function resolve3(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -22019,16 +22019,16 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve2(baseURI, relativeURI, options) {
+    function resolve3(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const resolved = resolveComponent(parse4(baseURI, schemelessOptions), parse4(relativeURI, schemelessOptions), schemelessOptions, true);
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative, options, skipNormalization) {
+    function resolveComponent(base2, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base = parse4(serialize(base, options), options);
+        base2 = parse4(serialize(base2, options), options);
         relative = parse4(serialize(relative, options), options);
       }
       options = options || {};
@@ -22048,32 +22048,32 @@ var require_fast_uri = __commonJS({
           target.query = relative.query;
         } else {
           if (!relative.path) {
-            target.path = base.path;
+            target.path = base2.path;
             if (relative.query !== void 0) {
               target.query = relative.query;
             } else {
-              target.query = base.query;
+              target.query = base2.query;
             }
           } else {
             if (relative.path[0] === "/") {
               target.path = removeDotSegments(relative.path);
             } else {
-              if ((base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0) && !base.path) {
+              if ((base2.userinfo !== void 0 || base2.host !== void 0 || base2.port !== void 0) && !base2.path) {
                 target.path = "/" + relative.path;
-              } else if (!base.path) {
+              } else if (!base2.path) {
                 target.path = relative.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
+                target.path = base2.path.slice(0, base2.path.lastIndexOf("/") + 1) + relative.path;
               }
               target.path = removeDotSegments(target.path);
             }
             target.query = relative.query;
           }
-          target.userinfo = base.userinfo;
-          target.host = base.host;
-          target.port = base.port;
+          target.userinfo = base2.userinfo;
+          target.host = base2.host;
+          target.port = base2.port;
         }
-        target.scheme = base.scheme;
+        target.scheme = base2.scheme;
       }
       target.fragment = relative.fragment;
       return target;
@@ -22247,7 +22247,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve2,
+      resolve: resolve3,
       resolveComponent,
       equal,
       serialize,
@@ -26082,10 +26082,10 @@ var require_url_state_machine = __commonJS({
     function isNormalizedWindowsDriveLetter(string3) {
       return /^[A-Za-z]:$/.test(string3);
     }
-    function URLStateMachine(input, base, encodingOverride, url2, stateOverride) {
+    function URLStateMachine(input, base2, encodingOverride, url2, stateOverride) {
       this.pointer = 0;
       this.input = input;
-      this.base = base || null;
+      this.base = base2 || null;
       this.encodingOverride = encodingOverride || "utf-8";
       this.stateOverride = stateOverride;
       this.url = url2;
@@ -26754,10 +26754,10 @@ var require_URL_impl = __commonJS({
     exports.implementation = class URLImpl {
       constructor(constructorArgs) {
         const url2 = constructorArgs[0];
-        const base = constructorArgs[1];
+        const base2 = constructorArgs[1];
         let parsedBase = null;
-        if (base !== void 0) {
-          parsedBase = usm.basicURLParse(base);
+        if (base2 !== void 0) {
+          parsedBase = usm.basicURLParse(base2);
           if (parsedBase === "failure") {
             throw new TypeError("Invalid base URL");
           }
@@ -26911,8 +26911,8 @@ var require_URL = __commonJS({
     var utils = require_utils3();
     var Impl = require_URL_impl();
     var impl = utils.implSymbol;
-    function URL4(url2) {
-      if (!this || this[impl] || !(this instanceof URL4)) {
+    function URL3(url2) {
+      if (!this || this[impl] || !(this instanceof URL3)) {
         throw new TypeError("Failed to construct 'URL': Please use the 'new' operator, this DOM object constructor cannot be called as a function.");
       }
       if (arguments.length < 1) {
@@ -26928,7 +26928,7 @@ var require_URL = __commonJS({
       }
       module.exports.setup(this, args);
     }
-    URL4.prototype.toJSON = function toJSON() {
+    URL3.prototype.toJSON = function toJSON() {
       if (!this || !module.exports.is(this)) {
         throw new TypeError("Illegal invocation");
       }
@@ -26938,7 +26938,7 @@ var require_URL = __commonJS({
       }
       return this[impl].toJSON.apply(this[impl], args);
     };
-    Object.defineProperty(URL4.prototype, "href", {
+    Object.defineProperty(URL3.prototype, "href", {
       get() {
         return this[impl].href;
       },
@@ -26949,20 +26949,20 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    URL4.prototype.toString = function() {
+    URL3.prototype.toString = function() {
       if (!this || !module.exports.is(this)) {
         throw new TypeError("Illegal invocation");
       }
       return this.href;
     };
-    Object.defineProperty(URL4.prototype, "origin", {
+    Object.defineProperty(URL3.prototype, "origin", {
       get() {
         return this[impl].origin;
       },
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "protocol", {
+    Object.defineProperty(URL3.prototype, "protocol", {
       get() {
         return this[impl].protocol;
       },
@@ -26973,7 +26973,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "username", {
+    Object.defineProperty(URL3.prototype, "username", {
       get() {
         return this[impl].username;
       },
@@ -26984,7 +26984,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "password", {
+    Object.defineProperty(URL3.prototype, "password", {
       get() {
         return this[impl].password;
       },
@@ -26995,7 +26995,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "host", {
+    Object.defineProperty(URL3.prototype, "host", {
       get() {
         return this[impl].host;
       },
@@ -27006,7 +27006,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "hostname", {
+    Object.defineProperty(URL3.prototype, "hostname", {
       get() {
         return this[impl].hostname;
       },
@@ -27017,7 +27017,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "port", {
+    Object.defineProperty(URL3.prototype, "port", {
       get() {
         return this[impl].port;
       },
@@ -27028,7 +27028,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "pathname", {
+    Object.defineProperty(URL3.prototype, "pathname", {
       get() {
         return this[impl].pathname;
       },
@@ -27039,7 +27039,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "search", {
+    Object.defineProperty(URL3.prototype, "search", {
       get() {
         return this[impl].search;
       },
@@ -27050,7 +27050,7 @@ var require_URL = __commonJS({
       enumerable: true,
       configurable: true
     });
-    Object.defineProperty(URL4.prototype, "hash", {
+    Object.defineProperty(URL3.prototype, "hash", {
       get() {
         return this[impl].hash;
       },
@@ -27066,7 +27066,7 @@ var require_URL = __commonJS({
         return !!obj && obj[impl] instanceof Impl.implementation;
       },
       create(constructorArgs, privateData) {
-        let obj = Object.create(URL4.prototype);
+        let obj = Object.create(URL3.prototype);
         this.setup(obj, constructorArgs, privateData);
         return obj;
       },
@@ -27077,10 +27077,10 @@ var require_URL = __commonJS({
         obj[impl] = new Impl.implementation(constructorArgs, privateData);
         obj[impl][utils.wrapperSymbol] = obj;
       },
-      interface: URL4,
+      interface: URL3,
       expose: {
-        Window: { URL: URL4 },
-        Worker: { URL: URL4 }
+        Window: { URL: URL3 },
+        Worker: { URL: URL3 }
       }
     };
   }
@@ -27395,7 +27395,7 @@ var require_lib2 = __commonJS({
       let accum = [];
       let accumBytes = 0;
       let abort = false;
-      return new Body.Promise(function(resolve2, reject) {
+      return new Body.Promise(function(resolve3, reject) {
         let resTimeout;
         if (_this4.timeout) {
           resTimeout = setTimeout(function() {
@@ -27429,7 +27429,7 @@ var require_lib2 = __commonJS({
           }
           clearTimeout(resTimeout);
           try {
-            resolve2(Buffer.concat(accum, accumBytes));
+            resolve3(Buffer.concat(accum, accumBytes));
           } catch (err) {
             reject(new FetchError(`Could not create Buffer from response body for ${_this4.url}: ${err.message}`, "system", err));
           }
@@ -27931,12 +27931,12 @@ var require_lib2 = __commonJS({
       configurable: true
     });
     var INTERNALS$2 = Symbol("Request internals");
-    var URL4 = Url.URL || whatwgUrl.URL;
+    var URL3 = Url.URL || whatwgUrl.URL;
     var parse_url = Url.parse;
     var format_url = Url.format;
     function parseURL(urlStr) {
       if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/.exec(urlStr)) {
-        urlStr = new URL4(urlStr).toString();
+        urlStr = new URL3(urlStr).toString();
       }
       return parse_url(urlStr);
     }
@@ -28106,7 +28106,7 @@ var require_lib2 = __commonJS({
         throw new Error("native promise missing, set fetch.Promise to your favorite alternative");
       }
       Body.Promise = fetch.Promise;
-      return new fetch.Promise(function(resolve2, reject) {
+      return new fetch.Promise(function(resolve3, reject) {
         const request = new Request(url2, opts);
         const options = getNodeRequestOptions(request);
         const send = (options.protocol === "https:" ? https : http).request;
@@ -28241,7 +28241,7 @@ var require_lib2 = __commonJS({
                   requestOpts.body = void 0;
                   requestOpts.headers.delete("content-length");
                 }
-                resolve2(fetch(new Request(locationURL, requestOpts)));
+                resolve3(fetch(new Request(locationURL, requestOpts)));
                 finalize2();
                 return;
             }
@@ -28263,7 +28263,7 @@ var require_lib2 = __commonJS({
           const codings = headers.get("Content-Encoding");
           if (!request.compress || request.method === "HEAD" || codings === null || res.statusCode === 204 || res.statusCode === 304) {
             response = new Response(body, response_options);
-            resolve2(response);
+            resolve3(response);
             return;
           }
           const zlibOptions = {
@@ -28273,7 +28273,7 @@ var require_lib2 = __commonJS({
           if (codings == "gzip" || codings == "x-gzip") {
             body = body.pipe(zlib.createGunzip(zlibOptions));
             response = new Response(body, response_options);
-            resolve2(response);
+            resolve3(response);
             return;
           }
           if (codings == "deflate" || codings == "x-deflate") {
@@ -28285,12 +28285,12 @@ var require_lib2 = __commonJS({
                 body = body.pipe(zlib.createInflateRaw());
               }
               response = new Response(body, response_options);
-              resolve2(response);
+              resolve3(response);
             });
             raw.on("end", function() {
               if (!response) {
                 response = new Response(body, response_options);
-                resolve2(response);
+                resolve3(response);
               }
             });
             return;
@@ -28298,11 +28298,11 @@ var require_lib2 = __commonJS({
           if (codings == "br" && typeof zlib.createBrotliDecompress === "function") {
             body = body.pipe(zlib.createBrotliDecompress());
             response = new Response(body, response_options);
-            resolve2(response);
+            resolve3(response);
             return;
           }
           response = new Response(body, response_options);
-          resolve2(response);
+          resolve3(response);
         });
         writeToStream(req, request);
       });
@@ -28661,8 +28661,8 @@ var require_retry2 = __commonJS({
       }
       const delay = getNextRetryDelay(config2);
       err.config.retryConfig.currentRetryAttempt += 1;
-      const backoff = config2.retryBackoff ? config2.retryBackoff(err, delay) : new Promise((resolve2) => {
-        setTimeout(resolve2, delay);
+      const backoff = config2.retryBackoff ? config2.retryBackoff(err, delay) : new Promise((resolve3) => {
+        setTimeout(resolve3, delay);
       });
       if (config2.onRetryAttempt) {
         config2.onRetryAttempt(err);
@@ -29797,8 +29797,8 @@ var require_helpers = __commonJS({
     function req(url2, opts = {}) {
       const href = typeof url2 === "string" ? url2 : url2.href;
       const req2 = (href.startsWith("https:") ? https : http).request(url2, opts);
-      const promise2 = new Promise((resolve2, reject) => {
-        req2.once("response", resolve2).once("error", reject).end();
+      const promise2 = new Promise((resolve3, reject) => {
+        req2.once("response", resolve3).once("error", reject).end();
       });
       req2.then = promise2.then.bind(promise2);
       return req2;
@@ -29982,7 +29982,7 @@ var require_parse_proxy_response = __commonJS({
     var debug_1 = __importDefault(require_src());
     var debug = (0, debug_1.default)("https-proxy-agent:parse-proxy-response");
     function parseProxyResponse(socket) {
-      return new Promise((resolve2, reject) => {
+      return new Promise((resolve3, reject) => {
         let buffersLength = 0;
         const buffers = [];
         function read() {
@@ -30048,7 +30048,7 @@ var require_parse_proxy_response = __commonJS({
           }
           debug("got proxy server response: %o %o", firstLine, headers);
           cleanup();
-          resolve2({
+          resolve3({
             connect: {
               statusCode,
               statusText,
@@ -30364,11 +30364,11 @@ var require_gaxios = __commonJS({
           if (!opts.validateStatus(translatedResponse.status)) {
             if (opts.responseType === "stream") {
               let response = "";
-              await new Promise((resolve2) => {
+              await new Promise((resolve3) => {
                 (translatedResponse === null || translatedResponse === void 0 ? void 0 : translatedResponse.data).on("data", (chunk) => {
                   response += chunk;
                 });
-                (translatedResponse === null || translatedResponse === void 0 ? void 0 : translatedResponse.data).on("end", resolve2);
+                (translatedResponse === null || translatedResponse === void 0 ? void 0 : translatedResponse.data).on("end", resolve3);
               });
               translatedResponse.data = response;
             }
@@ -31157,15 +31157,15 @@ var require_bignumber = __commonJS({
           };
         }();
         div = /* @__PURE__ */ function() {
-          function multiply(x, k, base) {
+          function multiply(x, k, base2) {
             var m, temp, xlo, xhi, carry = 0, i = x.length, klo = k % SQRT_BASE, khi = k / SQRT_BASE | 0;
             for (x = x.slice(); i--; ) {
               xlo = x[i] % SQRT_BASE;
               xhi = x[i] / SQRT_BASE | 0;
               m = khi * xlo + xhi * klo;
               temp = klo * xlo + m % SQRT_BASE * SQRT_BASE + carry;
-              carry = (temp / base | 0) + (m / SQRT_BASE | 0) + khi * xhi;
-              x[i] = temp % base;
+              carry = (temp / base2 | 0) + (m / SQRT_BASE | 0) + khi * xhi;
+              x[i] = temp % base2;
             }
             if (carry)
               x = [carry].concat(x);
@@ -31185,17 +31185,17 @@ var require_bignumber = __commonJS({
             }
             return cmp;
           }
-          function subtract(a, b, aL, base) {
+          function subtract(a, b, aL, base2) {
             var i = 0;
             for (; aL--; ) {
               a[aL] -= i;
               i = a[aL] < b[aL] ? 1 : 0;
-              a[aL] = i * base + a[aL] - b[aL];
+              a[aL] = i * base2 + a[aL] - b[aL];
             }
             for (; !a[0] && a.length > 1; a.splice(0, 1))
               ;
           }
-          return function(x, y, dp, rm, base) {
+          return function(x, y, dp, rm, base2) {
             var cmp, e, i, more, n, prod, prodL, q, qc, rem, remL, rem0, xi, xL, yc0, yL, yz, s = x.s == y.s ? 1 : -1, xc = x.c, yc = y.c;
             if (!xc || !xc[0] || !yc || !yc[0]) {
               return new BigNumber2(
@@ -31210,8 +31210,8 @@ var require_bignumber = __commonJS({
             qc = q.c = [];
             e = x.e - y.e;
             s = dp + e + 1;
-            if (!base) {
-              base = BASE;
+            if (!base2) {
+              base2 = BASE;
               e = bitFloor(x.e / LOG_BASE) - bitFloor(y.e / LOG_BASE);
               s = s / LOG_BASE | 0;
             }
@@ -31227,10 +31227,10 @@ var require_bignumber = __commonJS({
               yL = yc.length;
               i = 0;
               s += 2;
-              n = mathfloor(base / (yc[0] + 1));
+              n = mathfloor(base2 / (yc[0] + 1));
               if (n > 1) {
-                yc = multiply(yc, n, base);
-                xc = multiply(xc, n, base);
+                yc = multiply(yc, n, base2);
+                xc = multiply(xc, n, base2);
                 yL = yc.length;
                 xL = xc.length;
               }
@@ -31242,7 +31242,7 @@ var require_bignumber = __commonJS({
               yz = yc.slice();
               yz = [0].concat(yz);
               yc0 = yc[0];
-              if (yc[1] >= base / 2)
+              if (yc[1] >= base2 / 2)
                 yc0++;
               do {
                 n = 0;
@@ -31250,17 +31250,17 @@ var require_bignumber = __commonJS({
                 if (cmp < 0) {
                   rem0 = rem[0];
                   if (yL != remL)
-                    rem0 = rem0 * base + (rem[1] || 0);
+                    rem0 = rem0 * base2 + (rem[1] || 0);
                   n = mathfloor(rem0 / yc0);
                   if (n > 1) {
-                    if (n >= base)
-                      n = base - 1;
-                    prod = multiply(yc, n, base);
+                    if (n >= base2)
+                      n = base2 - 1;
+                    prod = multiply(yc, n, base2);
                     prodL = prod.length;
                     remL = rem.length;
                     while (compare2(prod, rem, prodL, remL) == 1) {
                       n--;
-                      subtract(prod, yL < prodL ? yz : yc, prodL, base);
+                      subtract(prod, yL < prodL ? yz : yc, prodL, base2);
                       prodL = prod.length;
                       cmp = 1;
                     }
@@ -31273,12 +31273,12 @@ var require_bignumber = __commonJS({
                   }
                   if (prodL < remL)
                     prod = [0].concat(prod);
-                  subtract(rem, prod, remL, base);
+                  subtract(rem, prod, remL, base2);
                   remL = rem.length;
                   if (cmp == -1) {
                     while (compare2(yc, rem, yL, remL) < 1) {
                       n++;
-                      subtract(rem, yL < remL ? yz : yc, remL, base);
+                      subtract(rem, yL < remL ? yz : yc, remL, base2);
                       remL = rem.length;
                     }
                   }
@@ -31298,7 +31298,7 @@ var require_bignumber = __commonJS({
               if (!qc[0])
                 qc.splice(0, 1);
             }
-            if (base == BASE) {
+            if (base2 == BASE) {
               for (i = 1, s = qc[0]; s >= 10; s /= 10, i++)
                 ;
               round(q, dp + (q.e = i + e * LOG_BASE - 1) + 1, rm, more);
@@ -31380,21 +31380,21 @@ var require_bignumber = __commonJS({
         parseNumeric = /* @__PURE__ */ function() {
           var basePrefix = /^(-?)0([xbo])(?=\w[\w.]*$)/i, dotAfter = /^([^.]+)\.$/, dotBefore = /^\.([^.]+)$/, isInfinityOrNaN = /^-?(Infinity|NaN)$/, whitespaceOrPlus = /^\s*\+(?=[\w.])|^\s+|\s+$/g;
           return function(x, str, isNum, b) {
-            var base, s = isNum ? str : str.replace(whitespaceOrPlus, "");
+            var base2, s = isNum ? str : str.replace(whitespaceOrPlus, "");
             if (isInfinityOrNaN.test(s)) {
               x.s = isNaN(s) ? null : s < 0 ? -1 : 1;
             } else {
               if (!isNum) {
                 s = s.replace(basePrefix, function(m, p1, p2) {
-                  base = (p2 = p2.toLowerCase()) == "x" ? 16 : p2 == "b" ? 2 : 8;
-                  return !b || b == base ? p1 : m;
+                  base2 = (p2 = p2.toLowerCase()) == "x" ? 16 : p2 == "b" ? 2 : 8;
+                  return !b || b == base2 ? p1 : m;
                 });
                 if (b) {
-                  base = b;
+                  base2 = b;
                   s = s.replace(dotAfter, "$1").replace(dotBefore, "0.$1");
                 }
                 if (str != s)
-                  return new BigNumber2(s, base);
+                  return new BigNumber2(s, base2);
               }
               if (BigNumber2.DEBUG) {
                 throw Error(bignumberError + "Not a" + (b ? " base " + b : "") + " number: " + str);
@@ -31760,7 +31760,7 @@ var require_bignumber = __commonJS({
           return y;
         };
         P.multipliedBy = P.times = function(y, b) {
-          var c, e, i, j, k, m, xcL, xlo, xhi, ycL, ylo, yhi, zc, base, sqrtBase, x = this, xc = x.c, yc = (y = new BigNumber2(y, b)).c;
+          var c, e, i, j, k, m, xcL, xlo, xhi, ycL, ylo, yhi, zc, base2, sqrtBase, x = this, xc = x.c, yc = (y = new BigNumber2(y, b)).c;
           if (!xc || !yc || !xc[0] || !yc[0]) {
             if (!x.s || !y.s || xc && !xc[0] && !yc || yc && !yc[0] && !xc) {
               y.c = y.e = y.s = null;
@@ -31789,7 +31789,7 @@ var require_bignumber = __commonJS({
           }
           for (i = xcL + ycL, zc = []; i--; zc.push(0))
             ;
-          base = BASE;
+          base2 = BASE;
           sqrtBase = SQRT_BASE;
           for (i = ycL; --i >= 0; ) {
             c = 0;
@@ -31800,8 +31800,8 @@ var require_bignumber = __commonJS({
               xhi = xc[k] / sqrtBase | 0;
               m = yhi * xlo + xhi * ylo;
               xlo = ylo * xlo + m % sqrtBase * sqrtBase + zc[j] + c;
-              c = (xlo / base | 0) + (m / sqrtBase | 0) + yhi * xhi;
-              zc[j--] = xlo % base;
+              c = (xlo / base2 | 0) + (m / sqrtBase | 0) + yhi * xhi;
+              zc[j--] = xlo % base2;
             }
             zc[j] = c;
           }
@@ -34216,11 +34216,11 @@ var require_oauth2client = __commonJS({
     var crypto_1 = require_crypto3();
     var authclient_1 = require_authclient();
     var loginticket_1 = require_loginticket();
-    var CodeChallengeMethod;
-    (function(CodeChallengeMethod2) {
-      CodeChallengeMethod2["Plain"] = "plain";
-      CodeChallengeMethod2["S256"] = "S256";
-    })(CodeChallengeMethod || (exports.CodeChallengeMethod = CodeChallengeMethod = {}));
+    var CodeChallengeMethod2;
+    (function(CodeChallengeMethod3) {
+      CodeChallengeMethod3["Plain"] = "plain";
+      CodeChallengeMethod3["S256"] = "S256";
+    })(CodeChallengeMethod2 || (exports.CodeChallengeMethod = CodeChallengeMethod2 = {}));
     var CertificateFormat;
     (function(CertificateFormat2) {
       CertificateFormat2["PEM"] = "PEM";
@@ -35249,12 +35249,12 @@ var require_jwa = __commonJS({
       };
     }
     var bufferEqual;
-    var timingSafeEqual = "timingSafeEqual" in crypto6 ? function timingSafeEqual2(a, b) {
+    var timingSafeEqual2 = "timingSafeEqual" in crypto6 ? function timingSafeEqual3(a, b) {
       if (a.byteLength !== b.byteLength) {
         return false;
       }
       return crypto6.timingSafeEqual(a, b);
-    } : function timingSafeEqual2(a, b) {
+    } : function timingSafeEqual3(a, b) {
       if (!bufferEqual) {
         bufferEqual = require_buffer_equal_constant_time();
       }
@@ -35263,7 +35263,7 @@ var require_jwa = __commonJS({
     function createHmacVerifier(bits) {
       return function verify(thing, signature, secret) {
         var computedSig = createHmacSigner(bits)(thing, secret);
-        return timingSafeEqual(Buffer2.from(signature), Buffer2.from(computedSig));
+        return timingSafeEqual2(Buffer2.from(signature), Buffer2.from(computedSig));
       };
     }
     function createKeySigner(bits) {
@@ -35638,7 +35638,7 @@ var require_src5 = __commonJS({
     var jws = require_jws();
     var path = __require("path");
     var util_1 = __require("util");
-    var readFile6 = fs.readFile ? (0, util_1.promisify)(fs.readFile) : async () => {
+    var readFile7 = fs.readFile ? (0, util_1.promisify)(fs.readFile) : async () => {
       throw new ErrorWithCode("use key rather than keyFile.", "MISSING_CREDENTIALS");
     };
     var GOOGLE_TOKEN_URL = "https://www.googleapis.com/oauth2/v4/token";
@@ -35727,7 +35727,7 @@ var require_src5 = __commonJS({
         const ext = path.extname(keyFile);
         switch (ext) {
           case ".json": {
-            const key = await readFile6(keyFile, "utf8");
+            const key = await readFile7(keyFile, "utf8");
             const body = JSON.parse(key);
             const privateKey = body.private_key;
             const clientEmail = body.client_email;
@@ -35739,7 +35739,7 @@ var require_src5 = __commonJS({
           case ".der":
           case ".crt":
           case ".pem": {
-            const privateKey = await readFile6(keyFile, "utf8");
+            const privateKey = await readFile7(keyFile, "utf8");
             return { privateKey };
           }
           case ".p12":
@@ -36016,7 +36016,7 @@ var require_jwtaccess = __commonJS({
         }
       }
       fromStreamAsync(inputStream) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           if (!inputStream) {
             reject(new Error("Must pass in a stream containing the service account auth settings."));
           }
@@ -36025,7 +36025,7 @@ var require_jwtaccess = __commonJS({
             try {
               const data = JSON.parse(s);
               this.fromJSON(data);
-              resolve2();
+              resolve3();
             } catch (err) {
               reject(err);
             }
@@ -36244,7 +36244,7 @@ var require_jwtclient = __commonJS({
         }
       }
       fromStreamAsync(inputStream) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           if (!inputStream) {
             throw new Error("Must pass in a stream containing the service account auth settings.");
           }
@@ -36253,7 +36253,7 @@ var require_jwtclient = __commonJS({
             try {
               const data = JSON.parse(s);
               this.fromJSON(data);
-              resolve2();
+              resolve3();
             } catch (e) {
               reject(e);
             }
@@ -36373,7 +36373,7 @@ var require_refreshclient = __commonJS({
         }
       }
       async fromStreamAsync(inputStream) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           if (!inputStream) {
             return reject(new Error("Must pass in a stream containing the user refresh token."));
           }
@@ -36382,7 +36382,7 @@ var require_refreshclient = __commonJS({
             try {
               const data = JSON.parse(s);
               this.fromJSON(data);
-              return resolve2();
+              return resolve3();
             } catch (err) {
               return reject(err);
             }
@@ -37201,7 +37201,7 @@ var require_filesubjecttokensupplier = __commonJS({
     exports.FileSubjectTokenSupplier = void 0;
     var util_1 = __require("util");
     var fs = __require("fs");
-    var readFile6 = (0, util_1.promisify)((_a2 = fs.readFile) !== null && _a2 !== void 0 ? _a2 : () => {
+    var readFile7 = (0, util_1.promisify)((_a2 = fs.readFile) !== null && _a2 !== void 0 ? _a2 : () => {
     });
     var realpath = (0, util_1.promisify)((_b = fs.realpath) !== null && _b !== void 0 ? _b : () => {
     });
@@ -37238,7 +37238,7 @@ var require_filesubjecttokensupplier = __commonJS({
           throw err;
         }
         let subjectToken;
-        const rawText = await readFile6(parsedFilePath, { encoding: "utf8" });
+        const rawText = await readFile7(parsedFilePath, { encoding: "utf8" });
         if (this.formatType === "text") {
           subjectToken = rawText;
         } else if (this.formatType === "json" && this.subjectTokenFieldName) {
@@ -37952,7 +37952,7 @@ var require_pluggable_auth_handler = __commonJS({
        * @return A promise that resolves with the executable response.
        */
       retrieveResponseFromExecutable(envMap) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           const child = childProcess.spawn(this.commandComponents[0], this.commandComponents.slice(1), {
             env: { ...process.env, ...Object.fromEntries(envMap) }
           });
@@ -37974,7 +37974,7 @@ var require_pluggable_auth_handler = __commonJS({
               try {
                 const responseJson = JSON.parse(output);
                 const response = new executable_response_1.ExecutableResponse(responseJson);
-                return resolve2(response);
+                return resolve3(response);
               } catch (error2) {
                 if (error2 instanceof executable_response_1.ExecutableResponseError) {
                   return reject(error2);
@@ -38829,7 +38829,7 @@ var require_googleauth = __commonJS({
         }
       }
       fromStreamAsync(inputStream, options) {
-        return new Promise((resolve2, reject) => {
+        return new Promise((resolve3, reject) => {
           if (!inputStream) {
             throw new Error("Must pass in a stream containing the Google auth settings.");
           }
@@ -38839,7 +38839,7 @@ var require_googleauth = __commonJS({
               try {
                 const data = JSON.parse(chunks.join(""));
                 const r = this._cacheClientFromJSON(data, options);
-                return resolve2(r);
+                return resolve3(r);
               } catch (err) {
                 if (!this.keyFilename)
                   throw err;
@@ -38849,7 +38849,7 @@ var require_googleauth = __commonJS({
                 });
                 this.cachedCredential = client;
                 this.setGapicJWTValues(client);
-                return resolve2(client);
+                return resolve3(client);
               }
             } catch (err) {
               return reject(err);
@@ -38885,17 +38885,17 @@ var require_googleauth = __commonJS({
        * Run the Google Cloud SDK command that prints the default project ID
        */
       async getDefaultServiceProjectId() {
-        return new Promise((resolve2) => {
+        return new Promise((resolve3) => {
           (0, child_process_1.exec)("gcloud config config-helper --format json", (err, stdout) => {
             if (!err && stdout) {
               try {
                 const projectId = JSON.parse(stdout).configuration.properties.core.project;
-                resolve2(projectId);
+                resolve3(projectId);
                 return;
               } catch (e) {
               }
             }
-            resolve2(null);
+            resolve3(null);
           });
         });
       }
@@ -42251,7 +42251,7 @@ var require_http2 = __commonJS({
       const chunks = [];
       const session = sessionData.session;
       let req;
-      return new Promise((resolve2, reject) => {
+      return new Promise((resolve3, reject) => {
         try {
           req = session.request(headers).on("response", (headers2) => {
             res.headers = headers2;
@@ -42262,7 +42262,7 @@ var require_http2 = __commonJS({
             }
             if (opts.responseType === "stream") {
               res.data = stream;
-              resolve2(res);
+              resolve3(res);
               return;
             }
             stream.on("data", (d) => {
@@ -42296,7 +42296,7 @@ var require_http2 = __commonJS({
                 }
                 reject(new common_1.GaxiosError(message, opts, res));
               }
-              resolve2(res);
+              resolve3(res);
               return;
             });
           }).on("error", (e) => {
@@ -42895,11 +42895,11 @@ var require_discovery = __commonJS({
     exports.Discovery = void 0;
     var fs = __require("fs");
     var google_auth_library_1 = require_src6();
-    var resolve2 = __require("url");
+    var resolve3 = __require("url");
     var util2 = __require("util");
     var apirequest_1 = require_apirequest();
     var endpoint_1 = require_endpoint();
-    var readFile6 = util2.promisify(fs.readFile);
+    var readFile7 = util2.promisify(fs.readFile);
     var Discovery = class {
       /**
        * Discovery for discovering API endpoints
@@ -42983,10 +42983,10 @@ var require_discovery = __commonJS({
        */
       async discoverAPI(apiDiscoveryUrl) {
         if (typeof apiDiscoveryUrl === "string") {
-          const parts = resolve2.parse(apiDiscoveryUrl);
+          const parts = resolve3.parse(apiDiscoveryUrl);
           if (apiDiscoveryUrl && !parts.protocol) {
             this.log("Reading from file " + apiDiscoveryUrl);
-            const file2 = await readFile6(apiDiscoveryUrl, { encoding: "utf8" });
+            const file2 = await readFile7(apiDiscoveryUrl, { encoding: "utf8" });
             return this.makeEndpoint(JSON.parse(file2));
           } else {
             this.log("Requesting " + apiDiscoveryUrl);
@@ -47490,6 +47490,20 @@ var KNOWN_CA_PATHS = [
   "/etc/pki/ca-trust/source/anchors/mitm-proxy-ca.crt"
 ];
 var _initialized = false;
+function isSandboxedEnv(env = process.env, cwd = process.cwd()) {
+  const explicit = env.AIFS_SANDBOXED;
+  if (explicit === "1" || /^true$/i.test(explicit || ""))
+    return true;
+  if (explicit === "0" || /^false$/i.test(explicit || ""))
+    return false;
+  if (env.COWORK === "1" || env.COWORK_SESSION)
+    return true;
+  if (env.CI === "true" || env.CI === "1")
+    return true;
+  if (typeof cwd === "string" && cwd.startsWith("/sessions/"))
+    return true;
+  return false;
+}
 function initEnvironment() {
   if (_initialized)
     return;
@@ -51139,23 +51153,23 @@ var ZodEffects = class extends ZodType {
     }
     if (effect.type === "transform") {
       if (ctx.common.async === false) {
-        const base = this._def.schema._parseSync({
+        const base2 = this._def.schema._parseSync({
           data: ctx.data,
           path: ctx.path,
           parent: ctx
         });
-        if (!isValid(base))
+        if (!isValid(base2))
           return INVALID;
-        const result = effect.transform(base.value, checkCtx);
+        const result = effect.transform(base2.value, checkCtx);
         if (result instanceof Promise) {
           throw new Error(`Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.`);
         }
         return { status: status.value, value: result };
       } else {
-        return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base) => {
-          if (!isValid(base))
+        return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base2) => {
+          if (!isValid(base2))
             return INVALID;
-          return Promise.resolve(effect.transform(base.value, checkCtx)).then((result) => ({
+          return Promise.resolve(effect.transform(base2.value, checkCtx)).then((result) => ({
             status: status.value,
             value: result
           }));
@@ -59823,21 +59837,90 @@ var AuthFailedError = class extends AifsError {
   }
 };
 var BackendError = class extends AifsError {
-  constructor(message, originalError) {
+  /**
+   * @param details (2.4.0) merged into the response after originalMessage, so a
+   *   `reason` (rate limit, quota, file limit) reaches the caller.
+   */
+  constructor(message, originalError, details = {}) {
     super("BACKEND_ERROR", message, {
-      originalMessage: originalError?.message
+      originalMessage: originalError?.message,
+      ...details || {}
     });
   }
 };
 var RevisionConflictError = class extends AifsError {
-  constructor(path, expectedRevision, actualRevision) {
+  /**
+   * @param extra (2.4.0) merged into details after the three existing fields:
+   *   stage ('before_write' | 'after_write' | 'verify'), reason, and the restore
+   *   fields of the gdrive after-write check. extra.message, when given, replaces
+   *   the default message and is not copied into details.
+   */
+  constructor(path, expectedRevision, actualRevision, extra = {}) {
+    const { message, ...rest } = extra || {};
     super(
       "REVISION_CONFLICT",
-      `Revision mismatch at path: ${path}. Re-read, re-apply changes, and retry.`,
-      { path, expected_revision: expectedRevision, actual_revision: actualRevision }
+      message || `Revision mismatch at path: ${path}. Re-read, re-apply changes, and retry.`,
+      { path, expected_revision: expectedRevision, actual_revision: actualRevision, ...rest }
     );
   }
 };
+var CreateDeniedError = class extends AccessDeniedError {
+  constructor(folder, path) {
+    super(path, "create");
+    this.message = `You don't have permission to create files in ${folder}.`;
+    this.details = { path, folder, action: "create" };
+  }
+};
+var DuplicateFileError = class extends AifsError {
+  constructor({ path, folder, name, ours, others = [] } = {}) {
+    const list = Array.isArray(others) ? others : [others];
+    super(
+      "DUPLICATE_FILE",
+      `Another file named ${name} was created in ${folder} at the same moment as yours, so the folder now holds ${1 + list.length}. Yours is ${ours}; the other${list.length > 1 ? "s are" : " is"} ${list.join(", ")}. Read them and merge them into one.`,
+      { path, folder, name, ours, others: list }
+    );
+  }
+};
+var RATE_LIMIT_403 = /* @__PURE__ */ new Set([
+  "rateLimitExceeded",
+  "userRateLimitExceeded",
+  "activityRateLimitExceeded",
+  "sharingRateLimitExceeded"
+]);
+var QUOTA_403 = /* @__PURE__ */ new Set([
+  "storageQuotaExceeded",
+  "teamDriveFileLimitExceeded",
+  "numChildrenInNonRootLimitExceeded",
+  "dailyLimitExceeded",
+  "quotaLimitReached"
+]);
+function errorReason(err) {
+  const str = (v) => typeof v === "string" && v ? v : void 0;
+  return str(err?.errors?.[0]?.reason) ?? str(err?.response?.data?.error?.errors?.[0]?.reason) ?? str(err?.body?.error?.code) ?? str(err?.response?.data?.error?.code);
+}
+function classify403(err) {
+  const reason = errorReason(err);
+  if (reason && RATE_LIMIT_403.has(reason))
+    return "rate_limit";
+  if (reason && QUOTA_403.has(reason))
+    return "quota";
+  return "permission";
+}
+function responseForUnknownError(err, attemptedPath) {
+  const message = err?.message ?? String(err);
+  const status = err?.status ?? err?.response?.status ?? (Number.isInteger(err?.code) ? err.code : void 0);
+  const withPath = attemptedPath ? { path: attemptedPath } : {};
+  if (status === 403) {
+    if (classify403(err) === "permission") {
+      return { error: "ACCESS_DENIED", message: `Permission denied: ${message}`, ...withPath };
+    }
+    return { error: "BACKEND_ERROR", message, reason: errorReason(err) ?? null, ...withPath };
+  }
+  if (status === 401) {
+    return { error: "NOT_AUTHENTICATED", reason: "expired", needs_auth: true, message };
+  }
+  return { error: "BACKEND_ERROR", message, ...withPath };
+}
 var InvalidSubjectError = class extends AifsError {
   constructor(subject, reason = "unknown") {
     super(
@@ -59884,9 +59967,1432 @@ var NotImplementedError = class extends AifsError {
   }
 };
 
-// ../agent-index-filesystem/src/org-map.js
-import { readFile as readFile2, writeFile, rename, mkdir } from "node:fs/promises";
+// ../agent-index-filesystem/src/sign-in.js
+import { createServer, request as httpRequest } from "node:http";
+import { spawn } from "node:child_process";
+import { randomBytes, createHash as createHash2 } from "node:crypto";
+import { resolve as resolve2, dirname as dirname3, join as join2 } from "node:path";
+import { writeFileSync, appendFileSync, mkdirSync } from "node:fs";
+
+// ../agent-index-filesystem/src/states-match.js
+import { timingSafeEqual } from "node:crypto";
+function statesMatch(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !a || !b)
+    return false;
+  const x = Buffer.from(a, "utf8");
+  const y = Buffer.from(b, "utf8");
+  if (x.length !== y.length)
+    return false;
+  return timingSafeEqual(x, y);
+}
+
+// ../agent-index-filesystem/src/session-state.js
+import { readFile as readFile2, writeFile, rename, mkdir, unlink } from "node:fs/promises";
+import { existsSync as existsSync2, readFileSync as readFileSync2, readdirSync } from "node:fs";
 import { join, dirname as dirname2 } from "node:path";
+import { createHash } from "node:crypto";
+var PENDING_AUTH_FILENAME = "pending-auth.json";
+var IDENTITY_FILENAME = "identity.json";
+var PENDING_AUTH_MAX_AGE_MS = 10 * 60 * 1e3;
+var PENDING_AUTH_SCHEMA = 2;
+async function writeAtomicResult(path, data) {
+  const tmp = `${path}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  try {
+    await mkdir(dirname2(path), { recursive: true });
+    await writeFile(tmp, JSON.stringify(data), "utf-8");
+    await rename(tmp, path);
+    return { ok: true, error: null };
+  } catch (error2) {
+    try {
+      await unlink(tmp);
+    } catch {
+    }
+    return { ok: false, error: error2 };
+  }
+}
+async function writeAtomic(path, data) {
+  return (await writeAtomicResult(path, data)).ok;
+}
+async function readJson(path) {
+  try {
+    return JSON.parse(await readFile2(path, "utf-8"));
+  } catch {
+    return null;
+  }
+}
+async function readPendingAuth(credentialStore, now = Date.now()) {
+  const p = await readPendingAuthAny(credentialStore);
+  if (!p || p.schema !== PENDING_AUTH_SCHEMA || p.status !== "pending")
+    return null;
+  if (typeof p.state !== "string" || typeof p.created !== "number")
+    return null;
+  if (now - p.created >= PENDING_AUTH_MAX_AGE_MS)
+    return null;
+  return p;
+}
+async function readPendingAuthAny(credentialStore) {
+  if (!credentialStore)
+    return null;
+  const p = await readJson(join(credentialStore, PENDING_AUTH_FILENAME));
+  return p && typeof p === "object" && !Array.isArray(p) ? p : null;
+}
+async function writePendingAuthResult(credentialStore, record2, now = Date.now()) {
+  if (!credentialStore || !record2 || typeof record2 !== "object") {
+    return { ok: false, error: new Error("no credential store or record") };
+  }
+  const data = typeof record2.created === "number" ? record2 : { ...record2, created: now };
+  return writeAtomicResult(join(credentialStore, PENDING_AUTH_FILENAME), data);
+}
+async function updatePendingAuth(credentialStore, patch, expect = null) {
+  const cur = await readPendingAuthAny(credentialStore);
+  if (!cur)
+    return null;
+  if (expect) {
+    if (expect.state !== void 0 && cur.state !== expect.state)
+      return null;
+    if (expect.status !== void 0 && cur.status !== expect.status)
+      return null;
+  }
+  const merged = { ...cur, ...patch };
+  return await writeAtomic(join(credentialStore, PENDING_AUTH_FILENAME), merged) ? merged : null;
+}
+async function clearPendingAuth(credentialStore) {
+  const path = join(credentialStore, PENDING_AUTH_FILENAME);
+  try {
+    await unlink(path);
+  } catch {
+    await writeAtomic(path, { created: 0 });
+  }
+}
+async function writeIdentity(credentialStore, email3) {
+  if (typeof email3 !== "string" || !email3.includes("@"))
+    return false;
+  return writeAtomic(join(credentialStore, IDENTITY_FILENAME), { email: email3.toLowerCase(), saved: (/* @__PURE__ */ new Date()).toISOString() });
+}
+async function readIdentity(credentialStore) {
+  const d = await readJson(join(credentialStore, IDENTITY_FILENAME));
+  return d && typeof d.email === "string" ? d.email : null;
+}
+function memberHash(email3, length = 16) {
+  return createHash("sha256").update(String(email3).toLowerCase()).digest("hex").slice(0, length);
+}
+var TRANSIENT_AUTH_REASONS = /* @__PURE__ */ new Set([
+  "credential_lock_busy",
+  "network_error",
+  "tls_or_proxy_error",
+  "credential_write_failed"
+]);
+function isTransientAuth({ authenticated, needsAuth, authReason } = {}) {
+  if (authenticated)
+    return false;
+  if (needsAuth === false)
+    return true;
+  return needsAuth === void 0 && TRANSIENT_AUTH_REASONS.has(authReason);
+}
+function localWorkspaces(installDir, membersRoot = "members") {
+  try {
+    const root = join(installDir, membersRoot);
+    if (!existsSync2(root))
+      return [];
+    return readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync2(join(root, e.name, "member-index.json"))).map((e) => e.name).sort();
+  } catch {
+    return [];
+  }
+}
+function bootstrapState({ configPath, authenticated, email: email3, needsAuth, authReason }) {
+  try {
+    if (!configPath || !existsSync2(configPath)) {
+      return { bootstrap: "needs_setup", reason: "no_agent_index_json" };
+    }
+    let cfg = {};
+    try {
+      cfg = JSON.parse(readFileSync2(configPath, "utf-8"));
+    } catch {
+    }
+    if (!cfg?.remote_filesystem?.backend) {
+      return { bootstrap: "needs_setup", reason: "no_backend_configured" };
+    }
+    const transient = isTransientAuth({ authenticated, needsAuth, authReason });
+    const withReason = (r) => transient ? { ...r, auth_reason: authReason || "needs_auth_false" } : r;
+    if (!authenticated && !transient)
+      return { bootstrap: "needs_auth", reason: "not_signed_in" };
+    if (!email3 || email3 === "unknown")
+      return withReason({ bootstrap: "needs_auth", reason: "identity_unknown" });
+    const length = Number(cfg?.identity_resolution?.hash_length) || 16;
+    const hash2 = memberHash(email3, length);
+    const installDir = dirname2(configPath);
+    const membersRoot = typeof cfg?.local?.members_root === "string" && cfg.local.members_root || "members";
+    if (existsSync2(join(installDir, membersRoot, hash2, "member-index.json"))) {
+      return withReason({ bootstrap: "ready", member_hash: hash2 });
+    }
+    const workspaces = localWorkspaces(installDir, membersRoot);
+    if (workspaces.length === 0) {
+      return withReason({ bootstrap: "needs_setup", reason: "no_member_workspace", member_hash: hash2 });
+    }
+    if (workspaces.length === 1) {
+      return withReason({
+        bootstrap: "ready",
+        member_hash: workspaces[0],
+        identity_match: false,
+        reason: "signed_in_account_differs",
+        signed_in_hash: hash2
+      });
+    }
+    return withReason({
+      bootstrap: "ready",
+      member_hash: null,
+      identity_match: false,
+      reason: "several_workspaces",
+      signed_in_hash: hash2,
+      local_member_hashes: workspaces
+    });
+  } catch (err) {
+    return { bootstrap: "needs_setup", reason: `check_failed:${err?.message || "error"}` };
+  }
+}
+async function authStatusResponse({ status, credentialStore, configPath }) {
+  const s = status && typeof status === "object" ? status : {};
+  let email3 = s.user_identity && s.user_identity !== "unknown" ? s.user_identity : null;
+  let saved = null;
+  if (email3 && credentialStore)
+    await writeIdentity(credentialStore, email3);
+  if (!email3 && credentialStore) {
+    saved = await readIdentity(credentialStore);
+    email3 = saved;
+  }
+  const b = bootstrapState({
+    configPath,
+    authenticated: !!s.authenticated,
+    email: email3,
+    needsAuth: s.needs_auth,
+    authReason: s.reason
+  });
+  return {
+    ...s,
+    bootstrap: b.bootstrap,
+    ...b.member_hash !== void 0 ? { member_hash: b.member_hash } : {},
+    ...b.reason ? { bootstrap_reason: b.reason } : {},
+    // finding 108: the signed-in account isn't always the agent-index email
+    ...b.identity_match === false ? { identity_match: false, signed_in_hash: b.signed_in_hash } : {},
+    ...b.local_member_hashes ? { local_member_hashes: b.local_member_hashes } : {},
+    ...b.auth_reason ? { auth_reason: b.auth_reason } : {},
+    ...!s.authenticated && saved ? { saved_identity: saved } : {}
+  };
+}
+
+// ../agent-index-filesystem/src/sign-in.js
+var AUTH_PORT = 3939;
+var LISTENER_FLAG = "--aifs-auth-listener";
+var LISTENER_NAME = "aifs-signin";
+var STATUS_PATH = "/aifs-listener-status";
+var STOP_PATH = "/aifs-listener-stop";
+var STOP_HEADER = "x-aifs-stop";
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function newState() {
+  return randomBytes(32).toString("base64url");
+}
+function newStopToken() {
+  return randomBytes(24).toString("base64url");
+}
+function installKeyFor(credentialStore) {
+  return createHash2("sha256").update(resolve2(String(credentialStore))).digest("hex").slice(0, 16);
+}
+function stateDigest(state) {
+  return createHash2("sha256").update(String(state ?? "")).digest("hex").slice(0, 16);
+}
+function parseRedirect(input) {
+  const none = { code: null, state: null, error: null };
+  if (typeof input !== "string" || !input.trim())
+    return { kind: "empty", ...none };
+  let s = input.trim();
+  if (/^(localhost|127\.0\.0\.1)([:/?]|$)/i.test(s))
+    s = `http://${s}`;
+  let params = null;
+  if (/^https?:\/\//i.test(s)) {
+    try {
+      params = new URL(s).searchParams;
+    } catch {
+      params = null;
+    }
+  }
+  if (!params && /[?&=]/.test(s) && !/\s/.test(s)) {
+    const q = s.includes("?") ? s.slice(s.indexOf("?") + 1) : s;
+    try {
+      params = new URLSearchParams(q.split("#")[0]);
+    } catch {
+      params = null;
+    }
+  }
+  const code = params?.get("code") || null;
+  const state = params?.get("state") || null;
+  const error2 = params?.get("error") || null;
+  if (code && state)
+    return { kind: "url", code, state, error: error2 };
+  if (error2 && state)
+    return { kind: "provider_error", code, state, error: error2 };
+  return { kind: "code_only", code, state, error: error2 };
+}
+function providerOf(adapter) {
+  const p = adapter?.signInProvider || {};
+  return {
+    backend: p.backend || "unknown",
+    service: p.service || "your file storage",
+    account: p.account || "your"
+  };
+}
+function firstSentence(text) {
+  const s = String(text ?? "").trim();
+  const m = s.match(/^.*?[.!?](\s|$)/);
+  const one = (m ? m[0] : s).trim();
+  return one.length > 120 ? `${one.slice(0, 117)}...` : one;
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+function page(title, body) {
+  return '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHtml(title) + `</title></head><body style="font-family: system-ui; max-width: 500px; margin: 80px auto; text-align: center;">
+<h2>${escapeHtml(title)}</h2>
+<p>${escapeHtml(body)}</p>
+</body></html>`;
+}
+var PASTE_HOW = "copy the whole address from your browser's address bar and paste it here";
+var MESSAGES = Object.freeze({
+  M8: (p, url2) => `Open this link and sign in with your ${p.account} account: ${url2}. Afterwards your browser opens a \`localhost\` page that won't load; that's expected. Copy the whole address from your browser's address bar (it starts with \`http://localhost:3939/\`) and paste it here.`,
+  M9: (p, url2) => `Open this link and sign in: ${url2}. I'll pick up the sign-in as soon as you finish; there's no need to paste anything back.`,
+  M10: (p, url2) => `A sign-in is already waiting for you; this is the same link: ${url2}. Open it and sign in; I'll pick it up when you finish, no need to paste anything back. (To start over with a different account, ask me to start a fresh sign-in.)`,
+  M10p: (p, url2) => `A sign-in is already waiting for you; this is the same link: ${url2}. Open it, sign in, then ${PASTE_HOW}. (To start over with a different account, ask me to start a fresh sign-in.)`,
+  M11: (p, url2) => `I haven't received your sign-in yet. If you've finished signing in, copy the whole address from your browser's address bar (it starts with \`http://localhost:3939/\`) and paste it here; otherwise open the link and sign in: ${url2}.`,
+  M12: (p, url2) => `Another sign-in is already waiting on this computer (perhaps for another org), so I can't pick this one up automatically. Open this link and sign in: ${url2}. When you've signed in, copy the whole address from the page the browser opens (whatever that page shows, even an error or a note about another sign-in) and paste it here.`,
+  M13a: (p, url2, flow) => `That sign-in address doesn't match the sign-in I started (it's from an earlier attempt or another computer), so I didn't use it. Your sign-in is still waiting: open this link, sign in, and then ${flow === "loopback" ? "I'll pick it up when you finish" : PASTE_HOW}. ${url2}`,
+  M13b: () => "That sign-in address doesn't match a sign-in in progress here (it's from an earlier attempt, one that expired, or another computer), so I didn't use it.",
+  M14: () => "That looks like just the sign-in code. I need the whole address from your browser's address bar (it starts with `http://localhost:3939/`), because it also carries a check that this is the sign-in I started. Please copy the full address and paste it here; your sign-in is still waiting, no need to start again.",
+  M14short: () => "That looks like just the sign-in code. I need the whole address from your browser's address bar (it starts with `http://localhost:3939/`), because it also carries a check that this is the sign-in I started.",
+  M15: (p, email3) => `You're signed in to ${p.service} as ${email3}.`,
+  M16: (p, url2, error2) => `${p.account} didn't complete the sign-in (${error2}). Your sign-in link still works: open it and try again: ${url2}`,
+  M17: (p, url2) => `That sign-in code had expired or was already used. Open the same link again, sign in, and paste the new address: ${url2}`,
+  M18: (p, detail) => `I couldn't start the sign-in because I couldn't save it on this computer (${detail}). Check the agent-index folder isn't read-only or full, then ask me to try again.`,
+  M20: (p, url2) => `I don't have a sign-in address to check yet. When you've signed in, copy the whole address from your browser's address bar (it starts with \`http://localhost:3939/\`) and paste it here. Your sign-in is still waiting: ${url2}`,
+  M21: () => "There's no sign-in in progress on this computer (it may have expired after 10 minutes), so I'll start a new one."
+});
+var PAGES = Object.freeze({
+  P1: () => page("Signed in", "agent-index has saved your sign-in on this computer. You can close this tab and go back to your agent session."),
+  P2: () => page("Different sign-in", "This sign-in reply was for a different sign-in attempt. If you started this sign-in in another agent session, copy this page's address and paste it there."),
+  P3: (p, error2) => page("Sign-in didn't complete", `${p.account} returned: ${error2}. Go back to your agent session; the same sign-in link still works.`),
+  P4: (message) => page("Sign-in didn't complete", `${String(message).replace(/[.\s]+$/, "")}. Go back to your agent session; it can give you the link again.`)
+});
+var AGENT = Object.freeze({
+  paste: 'Show member_message. When the member pastes, call aifs_authenticate with action:"complete" and auth_code set to exactly what they pasted. Do not call start again.',
+  loopback: `Show member_message. When the member says they've signed in, call action:"complete" with no auth_code (it waits up to 20 s). If they paste an address instead, pass it as auth_code.`,
+  kept: "Show member_message. The sign-in is still waiting (pending_kept: true): do not call start; wait for the member to paste again.",
+  notKept: "Show member_message. Nothing is waiting (pending_kept: false): call start without force and show its link."
+});
+function refusal(reason, message, { pendingKept, authUrl, retryable, memberMessage, extra } = {}) {
+  return new AuthFailedError(message, {
+    reason,
+    pending_kept: !!pendingKept,
+    ...pendingKept && authUrl ? { auth_url: authUrl } : {},
+    ...retryable !== void 0 ? { retryable } : {},
+    ...memberMessage ? { member_message: memberMessage } : {},
+    ...extra || {}
+  });
+}
+function httpCall({ port, method = "GET", path, headers = {}, timeoutMs = 500 }) {
+  return new Promise((done) => {
+    let settled = false;
+    const finish = (v) => {
+      if (!settled) {
+        settled = true;
+        done(v);
+      }
+    };
+    let req;
+    try {
+      req = httpRequest({
+        host: "127.0.0.1",
+        port,
+        method,
+        path,
+        agent: false,
+        headers: { Connection: "close", ...headers }
+      }, (res) => {
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () => finish({ ok: true, status: res.statusCode, body: Buffer.concat(chunks).toString("utf8") }));
+        res.on("error", (error2) => finish({ ok: false, error: error2 }));
+      });
+    } catch (error2) {
+      finish({ ok: false, error: error2 });
+      return;
+    }
+    req.setTimeout(timeoutMs, () => req.destroy(Object.assign(new Error("probe timed out"), { code: "PROBE_TIMEOUT" })));
+    req.on("error", (error2) => finish({ ok: false, error: error2 }));
+    req.end();
+  });
+}
+async function probeListener(port, { installKey, state } = {}) {
+  const r = await httpCall({ port, path: STATUS_PATH });
+  if (!r.ok) {
+    return { status: r.error?.code === "ECONNREFUSED" ? "free" : "held", info: null };
+  }
+  let info = null;
+  try {
+    info = JSON.parse(r.body);
+  } catch {
+    info = null;
+  }
+  if (r.status === 200 && info && info.listener === LISTENER_NAME && info.install_key === installKey && state && info.state_digest === stateDigest(state)) {
+    return { status: "ours", info };
+  }
+  return { status: "held", info };
+}
+async function waitForProbe(port, opts, want, waitMs, stepMs = 100, abort = () => false) {
+  const until = Date.now() + waitMs;
+  let last = await probeListener(port, opts);
+  while (last.status !== want && Date.now() < until && !abort()) {
+    await sleep(stepMs);
+    last = await probeListener(port, opts);
+  }
+  return last;
+}
+function processAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+}
+async function stopListener(record2, { credentialStore, installKey } = {}) {
+  const l = record2?.listener;
+  if (!l)
+    return true;
+  const port = l.port ?? AUTH_PORT;
+  const key = installKey ?? record2.install_key ?? (credentialStore ? installKeyFor(credentialStore) : null);
+  if (l.stop_token) {
+    await httpCall({ port, method: "POST", path: STOP_PATH, headers: { "X-Aifs-Stop": l.stop_token } });
+  }
+  let p = await waitForProbe(port, { installKey: key }, "free", 2e3);
+  if (p.status === "free")
+    return true;
+  const info = p.info;
+  if (info && info.listener === LISTENER_NAME && info.install_key === key && Number.isInteger(l.pid) && info.pid === l.pid && processAlive(l.pid)) {
+    try {
+      process.kill(l.pid);
+    } catch {
+    }
+    p = await waitForProbe(port, { installKey: key }, "free", 2e3);
+  }
+  return p.status === "free";
+}
+function spawnListener(listenerEntry) {
+  const env = { ...process.env };
+  if (env.AIFS_CONFIG_PATH)
+    env.AIFS_CONFIG_PATH = resolve2(env.AIFS_CONFIG_PATH);
+  try {
+    const child = spawn(process.execPath, ["--no-deprecation", "--no-warnings", listenerEntry, LISTENER_FLAG], {
+      detached: true,
+      stdio: "ignore",
+      windowsHide: true,
+      env
+    });
+    child.on("error", () => {
+      child._aifsExited = true;
+    });
+    child.on("exit", () => {
+      child._aifsExited = true;
+    });
+    child.unref();
+    return child;
+  } catch {
+    return null;
+  }
+}
+async function launchListener({ listenerEntry, port, installKey, record: record2, waitMs }) {
+  const child = spawnListener(listenerEntry);
+  if (!child)
+    return null;
+  const p = await waitForProbe(port, { installKey, state: record2.state }, "ours", waitMs, 100, () => child._aifsExited === true);
+  if (p.status === "ours")
+    return Number.isInteger(p.info?.pid) ? p.info.pid : child.pid ?? null;
+  if (child.pid && !child._aifsExited) {
+    try {
+      process.kill(child.pid);
+    } catch {
+    }
+  }
+  return null;
+}
+function startResponse(provider, record2, { reused, flow, portBusy = false, listenerFailed = false }) {
+  const url2 = record2.link;
+  if (portBusy) {
+    return {
+      status: "awaiting_code",
+      flow: "paste",
+      auth_url: url2,
+      reused: !!reused,
+      port_busy: true,
+      message: `Port ${record2.listener?.port ?? AUTH_PORT} is held by another program, so this sign-in uses the paste flow. ${AGENT.paste}`,
+      member_message: MESSAGES.M12(provider, url2)
+    };
+  }
+  if (flow === "loopback") {
+    return {
+      status: "awaiting_callback",
+      flow: "loopback",
+      auth_url: url2,
+      reused: !!reused,
+      message: AGENT.loopback,
+      member_message: reused ? MESSAGES.M10(provider, url2) : MESSAGES.M9(provider, url2)
+    };
+  }
+  return {
+    status: "awaiting_code",
+    flow: "paste",
+    auth_url: url2,
+    reused: !!reused,
+    message: listenerFailed ? `The sign-in listener couldn't start on this computer, so this sign-in uses the paste flow. ${AGENT.paste}` : AGENT.paste,
+    member_message: reused ? MESSAGES.M10p(provider, url2) : MESSAGES.M8(provider, url2)
+  };
+}
+function authenticatedResponse(provider, email3) {
+  const who = email3 || "unknown";
+  return {
+    status: "authenticated",
+    user_identity: who,
+    message: `Signed in to ${provider.service} as ${who}. Show member_message.`,
+    member_message: MESSAGES.M15(provider, who)
+  };
+}
+async function startSignIn({
+  adapter,
+  credentialStore,
+  force = false,
+  port = AUTH_PORT,
+  now = Date.now(),
+  listenerEntry = null,
+  spawnWaitMs = 3e3
+} = {}) {
+  const provider = providerOf(adapter);
+  const installKey = installKeyFor(credentialStore);
+  const pasteOnly = isSandboxedEnv() || !listenerEntry;
+  if (!force) {
+    const p = await readPendingAuth(credentialStore, now);
+    const s = p ? await adapter.signInSecrets(p) : null;
+    if (p && s && s.state && s.code_verifier) {
+      if (p.flow === "paste" || pasteOnly) {
+        return startResponse(provider, p, { reused: true, flow: "paste" });
+      }
+      const probe2 = await probeListener(port, { installKey, state: p.state });
+      if (probe2.status === "ours")
+        return startResponse(provider, p, { reused: true, flow: "loopback" });
+      if (probe2.status === "free") {
+        const listener2 = { pid: null, stop_token: newStopToken(), started: now, port };
+        const withListener2 = await updatePendingAuth(credentialStore, { listener: listener2 });
+        const pid2 = withListener2 ? await launchListener({ listenerEntry, port, installKey, record: withListener2, waitMs: spawnWaitMs }) : null;
+        if (pid2) {
+          const rec3 = await updatePendingAuth(credentialStore, { flow: "loopback", listener: { ...listener2, pid: pid2 } });
+          return startResponse(provider, rec3 || p, { reused: true, flow: "loopback" });
+        }
+        const rec2 = await updatePendingAuth(credentialStore, { flow: "paste", listener: null });
+        return startResponse(provider, rec2 || p, { reused: true, flow: "paste", listenerFailed: true });
+      }
+      const rec = await updatePendingAuth(credentialStore, { flow: "paste", listener: null });
+      return startResponse(provider, { ...rec || p, listener: { port } }, { reused: true, flow: "paste", portBusy: true });
+    }
+  }
+  const old = await readPendingAuthAny(credentialStore);
+  if (old?.listener)
+    await stopListener(old, { installKey });
+  if (force)
+    await adapter.clearSignInSecrets();
+  const made = await adapter.createSignIn({ fresh: true, state: newState() });
+  const record2 = {
+    schema: PENDING_AUTH_SCHEMA,
+    backend: provider.backend,
+    status: "pending",
+    created: now,
+    link: made.auth_url,
+    state: made.state,
+    ...made.code_verifier ? { code_verifier: made.code_verifier } : {},
+    flow: "paste",
+    listener: null,
+    install_key: installKey,
+    user_identity: null,
+    error: null
+  };
+  const saved = await writePendingAuthResult(credentialStore, record2, now);
+  if (!saved.ok) {
+    await adapter.clearSignInSecrets();
+    const detail = firstSentence(saved.error?.message || "the credential folder could not be written");
+    throw refusal(
+      "pending_not_saved",
+      `Could not save the sign-in in progress in the credential folder (${detail}). Show member_message; nothing is waiting.`,
+      { pendingKept: false, retryable: true, memberMessage: MESSAGES.M18(provider, detail) }
+    );
+  }
+  if (pasteOnly)
+    return startResponse(provider, record2, { reused: false, flow: "paste" });
+  const probe = await probeListener(port, { installKey, state: record2.state });
+  if (probe.status !== "free") {
+    return startResponse(provider, { ...record2, listener: { port } }, { reused: false, flow: "paste", portBusy: true });
+  }
+  const listener = { pid: null, stop_token: newStopToken(), started: now, port };
+  const withListener = await updatePendingAuth(credentialStore, { listener });
+  const pid = withListener ? await launchListener({ listenerEntry, port, installKey, record: withListener, waitMs: spawnWaitMs }) : null;
+  if (pid) {
+    const rec = await updatePendingAuth(credentialStore, { flow: "loopback", listener: { ...listener, pid } });
+    return startResponse(provider, rec || record2, { reused: false, flow: "loopback" });
+  }
+  await updatePendingAuth(credentialStore, { listener: null });
+  return startResponse(provider, record2, { reused: false, flow: "paste", listenerFailed: true });
+}
+function isLive(r, now) {
+  return !!r && r.schema === PENDING_AUTH_SCHEMA && typeof r.created === "number" && now - r.created < PENDING_AUTH_MAX_AGE_MS;
+}
+async function finishCompleted({ adapter, credentialStore, provider, record: record2 }) {
+  await adapter.clearSignInSecrets();
+  await clearPendingAuth(credentialStore);
+  return authenticatedResponse(provider, record2.user_identity);
+}
+function providerErrorRefusal(provider, record2, error2) {
+  return refusal(
+    "provider_error",
+    `The sign-in provider returned an error (${error2}). ${AGENT.kept}`,
+    { pendingKept: true, authUrl: record2.link, memberMessage: MESSAGES.M16(provider, record2.link, error2), extra: { provider_error: error2 } }
+  );
+}
+function mismatchNotKept(provider) {
+  return refusal(
+    "state_mismatch",
+    `The pasted address doesn't belong to a sign-in in progress here; nothing was exchanged. ${AGENT.notKept}`,
+    { pendingKept: false, memberMessage: MESSAGES.M13b(provider) }
+  );
+}
+function mismatchKept(provider, record2) {
+  return refusal(
+    "state_mismatch",
+    `The pasted address is for another sign-in attempt; nothing was exchanged. ${AGENT.kept}`,
+    { pendingKept: true, authUrl: record2.link, memberMessage: MESSAGES.M13a(provider, record2.link, record2.flow) }
+  );
+}
+async function completeSignIn({
+  adapter,
+  credentialStore,
+  auth_code,
+  waitMs = 2e4,
+  now = Date.now(),
+  pollMs = 500
+} = {}) {
+  const provider = providerOf(adapter);
+  let r = await readPendingAuthAny(credentialStore);
+  const live = isLive(r, now);
+  const parsed = parseRedirect(auth_code);
+  if (parsed.kind === "empty") {
+    if (r?.status === "completed")
+      return finishCompleted({ adapter, credentialStore, provider, record: r });
+    if (live && r.status === "failed") {
+      await updatePendingAuth(credentialStore, { status: "pending", error: null }, { state: r.state, status: "failed" });
+      throw providerErrorRefusal(provider, r, r.error || "error");
+    }
+    if (live && r.status === "pending" && r.flow === "loopback") {
+      const until = Date.now() + waitMs;
+      while (Date.now() < until) {
+        await sleep(Math.min(pollMs, Math.max(0, until - Date.now())));
+        const cur = await readPendingAuthAny(credentialStore);
+        if (!cur || !statesMatch(cur.state, r.state)) {
+          r = null;
+          break;
+        }
+        if (cur.status === "completed")
+          return finishCompleted({ adapter, credentialStore, provider, record: cur });
+        if (cur.status === "failed") {
+          await updatePendingAuth(credentialStore, { status: "pending", error: null }, { state: cur.state, status: "failed" });
+          throw providerErrorRefusal(provider, cur, cur.error || "error");
+        }
+      }
+      if (r) {
+        return {
+          status: "awaiting_callback",
+          flow: "loopback",
+          auth_url: r.link,
+          waited: true,
+          message: "No sign-in received yet. Show member_message. If the member pastes an address, call complete with it as auth_code; if they say they've signed in, call complete with no auth_code again.",
+          member_message: MESSAGES.M11(provider, r.link)
+        };
+      }
+    } else if (live && r.status === "pending") {
+      throw refusal(
+        "code_missing",
+        `No authorization code provided: nothing was pasted. ${AGENT.kept}`,
+        { pendingKept: true, authUrl: r.link, memberMessage: MESSAGES.M20(provider, r.link) }
+      );
+    }
+    throw refusal(
+      "no_pending_sign_in",
+      `There is no sign-in in progress here. ${AGENT.notKept}`,
+      { pendingKept: false, memberMessage: MESSAGES.M21(provider) }
+    );
+  }
+  if (parsed.kind === "code_only") {
+    if (r?.status === "completed")
+      return finishCompleted({ adapter, credentialStore, provider, record: r });
+    const kept = !!(live && (r.status === "pending" || r.status === "failed"));
+    throw refusal(
+      "whole_url_required",
+      `Only a code was pasted; the whole redirected address (with code and state) is needed. Nothing was exchanged. ${kept ? AGENT.kept : AGENT.notKept}`,
+      {
+        pendingKept: kept,
+        authUrl: kept ? r.link : null,
+        retryable: true,
+        memberMessage: kept ? MESSAGES.M14(provider) : MESSAGES.M14short(provider)
+      }
+    );
+  }
+  const waiting = live && (r.status === "pending" || r.status === "failed");
+  if (parsed.kind === "provider_error") {
+    if (waiting && statesMatch(parsed.state, r.state)) {
+      if (r.status === "failed")
+        await updatePendingAuth(credentialStore, { status: "pending", error: null }, { state: r.state, status: "failed" });
+      throw providerErrorRefusal(provider, r, parsed.error);
+    }
+    if (!waiting)
+      throw mismatchNotKept(provider);
+    const s2 = await adapter.signInSecrets(r);
+    throw s2 ? mismatchKept(provider, r) : mismatchNotKept(provider);
+  }
+  if (r?.status === "completed" && statesMatch(parsed.state, r.state)) {
+    return finishCompleted({ adapter, credentialStore, provider, record: r });
+  }
+  if (!waiting)
+    throw mismatchNotKept(provider);
+  const s = await adapter.signInSecrets(r);
+  if (!s)
+    throw mismatchNotKept(provider);
+  if (!statesMatch(parsed.state, s.state))
+    throw mismatchKept(provider, r);
+  const lock = typeof adapter.withCredentialLock === "function" ? (fn) => adapter.withCredentialLock(fn) : (fn) => fn();
+  let outcome;
+  try {
+    outcome = await lock(async () => {
+      const cur = await readPendingAuthAny(credentialStore);
+      if (!cur || !statesMatch(cur.state, r.state))
+        return { kind: "mismatch" };
+      if (cur.status === "completed")
+        return { kind: "done", user_identity: cur.user_identity };
+      const res = await adapter.exchangeCode({ code: parsed.code, code_verifier: s.code_verifier });
+      const id = res?.user_identity || "unknown";
+      await writeIdentity(credentialStore, id);
+      await updatePendingAuth(credentialStore, { status: "completed", user_identity: id, error: null });
+      await adapter.clearSignInSecrets();
+      return { kind: "done", user_identity: id };
+    });
+  } catch (err) {
+    if (err instanceof AifsError && err.code === "AUTH_FAILED") {
+      const d = err.details || {};
+      err.details = {
+        ...d,
+        pending_kept: true,
+        auth_url: r.link,
+        ...d.retryable === true && !d.member_message ? { member_message: MESSAGES.M17(provider, r.link) } : {}
+      };
+    }
+    throw err;
+  }
+  if (outcome.kind === "mismatch")
+    throw mismatchNotKept(provider);
+  await clearPendingAuth(credentialStore);
+  return authenticatedResponse(provider, outcome.user_identity);
+}
+function defaultLogPath() {
+  const cfg = process.env.AIFS_CONFIG_PATH;
+  return cfg ? join2(dirname3(resolve2(cfg)), ".agent-index", "auth-listener.log") : null;
+}
+async function runAuthListener({ adapter, credentialStore, port, logPath, pollMs = 2e3 } = {}) {
+  initEnvironment();
+  const provider = providerOf(adapter);
+  const logFile = logPath === void 0 ? defaultLogPath() : logPath;
+  const log = (line) => {
+    if (!logFile)
+      return;
+    try {
+      appendFileSync(logFile, `${(/* @__PURE__ */ new Date()).toISOString()} ${line}
+`);
+    } catch {
+    }
+  };
+  if (logFile) {
+    try {
+      mkdirSync(dirname3(logFile), { recursive: true });
+      writeFileSync(logFile, "");
+    } catch {
+    }
+  }
+  const start = await readPendingAuthAny(credentialStore);
+  if (!start || start.schema !== PENDING_AUTH_SCHEMA || start.status !== "pending" || typeof start.state !== "string" || typeof start.created !== "number" || Date.now() - start.created >= PENDING_AUTH_MAX_AGE_MS) {
+    log("start: no pending sign-in; exit");
+    return "no_pending_sign_in";
+  }
+  const state = start.state;
+  const stopToken = start.listener?.stop_token || null;
+  const listenPort = port ?? start.listener?.port ?? AUTH_PORT;
+  const installKey = start.install_key || installKeyFor(credentialStore);
+  const deadline = start.created + PENDING_AUTH_MAX_AGE_MS;
+  log(`start: port ${listenPort}, pid ${process.pid}`);
+  return new Promise((done) => {
+    let finished = false;
+    let timer = null;
+    let codeChain = Promise.resolve();
+    const server = createServer((req, res) => {
+      handle(req, res).catch(() => {
+        try {
+          res.writeHead(500, { "Content-Type": "text/plain" });
+          res.end("Internal error");
+        } catch {
+        }
+      });
+    });
+    const shutdown = (reason) => {
+      if (finished)
+        return;
+      finished = true;
+      if (timer)
+        clearInterval(timer);
+      log(`exit: ${reason}`);
+      server.close(() => done(reason));
+      try {
+        server.closeIdleConnections?.();
+      } catch {
+      }
+    };
+    const send = (res, status, type, body, after) => {
+      res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store", Connection: "close" });
+      res.end(body, after);
+    };
+    async function handle(req, res) {
+      const url2 = new URL(req.url || "/", "http://127.0.0.1");
+      if (url2.pathname === STATUS_PATH && req.method === "GET") {
+        send(res, 200, "application/json", JSON.stringify({
+          listener: LISTENER_NAME,
+          install_key: installKey,
+          state_digest: stateDigest(state),
+          pid: process.pid,
+          expires: deadline
+        }));
+        return;
+      }
+      if (url2.pathname === STOP_PATH && req.method === "POST") {
+        const given = req.headers[STOP_HEADER];
+        if (stopToken && typeof given === "string" && statesMatch(given, stopToken)) {
+          send(res, 204, "text/plain", "", () => shutdown("stop request"));
+        } else {
+          send(res, 403, "text/plain", "Forbidden");
+        }
+        return;
+      }
+      const code = url2.searchParams.get("code");
+      const replyState = url2.searchParams.get("state");
+      const error2 = url2.searchParams.get("error");
+      if (!code && !replyState && !error2) {
+        send(res, 404, "text/plain", "Not found");
+        return;
+      }
+      if (finished) {
+        send(res, 200, "text/html; charset=utf-8", PAGES.P2());
+        return;
+      }
+      if (!statesMatch(replyState, state)) {
+        log("foreign reply");
+        send(res, 200, "text/html; charset=utf-8", PAGES.P2());
+        return;
+      }
+      if (error2 && !code) {
+        const marked = await updatePendingAuth(credentialStore, { status: "failed", error: error2 }, { state, status: "pending" });
+        if (!marked) {
+          log("foreign or finished reply");
+          send(res, 200, "text/html; charset=utf-8", PAGES.P2());
+          return;
+        }
+        log("failed: provider error");
+        send(res, 200, "text/html; charset=utf-8", PAGES.P3(provider, error2));
+        return;
+      }
+      if (!code) {
+        send(res, 200, "text/html; charset=utf-8", PAGES.P2());
+        return;
+      }
+      const lock = typeof adapter.withCredentialLock === "function" ? (fn) => adapter.withCredentialLock(fn) : (fn) => fn();
+      let outcome;
+      try {
+        const run = codeChain.then(() => lock(async () => {
+          const cur = await readPendingAuthAny(credentialStore);
+          if (!cur)
+            return "done_elsewhere";
+          if (!statesMatch(cur.state, state))
+            return "replaced";
+          if (cur.status === "completed")
+            return "done_elsewhere";
+          const s = await adapter.signInSecrets(cur);
+          if (!s)
+            return "no_secrets";
+          const result = await adapter.exchangeCode({ code, code_verifier: s.code_verifier });
+          const id = result?.user_identity || "unknown";
+          await writeIdentity(credentialStore, id);
+          await updatePendingAuth(credentialStore, { status: "completed", user_identity: id, error: null });
+          await adapter.clearSignInSecrets();
+          return "completed";
+        }));
+        codeChain = run.catch(() => {
+        });
+        outcome = await run;
+      } catch (err) {
+        log("exchange failed");
+        send(res, 200, "text/html; charset=utf-8", PAGES.P4(err?.message || String(err)));
+        return;
+      }
+      if (outcome === "completed" || outcome === "done_elsewhere") {
+        log(outcome === "completed" ? "completed" : "completed elsewhere");
+        send(res, 200, "text/html; charset=utf-8", PAGES.P1(), () => shutdown(outcome));
+      } else if (outcome === "replaced") {
+        send(res, 200, "text/html; charset=utf-8", PAGES.P2(), () => shutdown("record replaced"));
+      } else {
+        send(
+          res,
+          200,
+          "text/html; charset=utf-8",
+          PAGES.P4("This sign-in can't be completed here; go back to your agent session and start again"),
+          () => shutdown("no usable secrets")
+        );
+      }
+    }
+    server.once("error", (err) => {
+      finished = true;
+      log(`bind failed: ${err.code || err.message}`);
+      done(err.code === "EADDRINUSE" ? "port_in_use" : "bind_failed");
+    });
+    server.listen(listenPort, "127.0.0.1", () => {
+      log("bind: ok");
+      timer = setInterval(async () => {
+        if (finished)
+          return;
+        if (Date.now() >= deadline) {
+          shutdown("deadline");
+          return;
+        }
+        const cur = await readPendingAuthAny(credentialStore);
+        if (!cur)
+          shutdown("record cleared");
+        else if (!statesMatch(cur.state, state))
+          shutdown("record replaced");
+        else if (cur.status === "completed")
+          shutdown("completed elsewhere");
+      }, pollMs);
+    });
+  });
+}
+
+// ../agent-index-filesystem/src/refresh-errors.js
+var NETWORK_ERROR_CODES = /* @__PURE__ */ new Set([
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "ETIMEDOUT",
+  "ESOCKETTIMEDOUT",
+  "ENETUNREACH",
+  "ENETDOWN",
+  "EHOSTUNREACH",
+  "ECONNABORTED",
+  "EPIPE",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_SOCKET",
+  "UND_ERR_HEADERS_TIMEOUT"
+]);
+var LOCAL_WRITE_ERROR_CODES = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS"]);
+var SOCKET_SYSCALLS = /* @__PURE__ */ new Set(["connect", "getaddrinfo", "read", "write", "bind", "listen", "accept", "send", "recv"]);
+function isLocalWriteError(err) {
+  for (const e of [err, err?.cause]) {
+    if (!e || typeof e.code !== "string" || !LOCAL_WRITE_ERROR_CODES.has(e.code))
+      continue;
+    const sys = typeof e.syscall === "string" ? e.syscall : "";
+    if (sys && SOCKET_SYSCALLS.has(sys))
+      continue;
+    if (!sys && (e.address || e.port))
+      continue;
+    return true;
+  }
+  return false;
+}
+function classifyRefreshError(err) {
+  if (!err)
+    return "refresh_failed";
+  if (err.refresh_reason)
+    return err.refresh_reason;
+  const codes = [err.code, err.cause?.code, err.errno, err.cause?.errno].filter((c) => typeof c === "string");
+  const status = err.response?.status ?? err.status;
+  const oauthErr = err.response?.data?.error;
+  const msg = `${err.message || ""} ${err.cause?.message || ""}`;
+  if (isLocalWriteError(err))
+    return "credential_write_failed";
+  if (oauthErr === "invalid_grant" || /invalid_grant|revoked/i.test(msg))
+    return "expired";
+  if (status === 407 || codes.some((c) => /CERT|TLS|SSL|SELF_SIGNED|UNABLE_TO_VERIFY|UNABLE_TO_GET_ISSUER/.test(c)) || /certificate|self[- ]signed|\btls\b|\bssl\b|proxy/i.test(msg)) {
+    return "tls_or_proxy_error";
+  }
+  if (typeof status === "number" && (status >= 500 || status === 429) || codes.some((c) => NETWORK_ERROR_CODES.has(c)) || codes.some((c) => LOCAL_WRITE_ERROR_CODES.has(c)) || /getaddrinfo|timed? ?out|network|socket hang up|fetch failed/i.test(msg)) {
+    return "network_error";
+  }
+  return "refresh_failed";
+}
+function refreshNeedsAuth(reason) {
+  return reason === "expired" || reason === "refresh_failed";
+}
+
+// ../agent-index-filesystem/src/arg-check.js
+var ARG_ALIASES = Object.freeze({
+  query: "name_contains",
+  q: "name_contains",
+  name: "name_contains",
+  recurse: "recursive",
+  deep: "recursive",
+  dest: "destination",
+  target: "destination",
+  src: "source",
+  from: "source",
+  to: "destination",
+  revision: "if_revision",
+  rev: "if_revision",
+  etag: "if_revision",
+  expected_revision: "if_revision",
+  file: "path",
+  filepath: "path",
+  file_path: "path",
+  folder: "path",
+  dir: "path",
+  inherited: "include_inherited",
+  include_inherit: "include_inherited",
+  data: "content",
+  body: "content",
+  text: "content",
+  contentFile: "content_file",
+  contentfile: "content_file",
+  code: "auth_code",
+  authCode: "auth_code",
+  limit: "max_results",
+  maxResults: "max_results"
+});
+function contentSources(a) {
+  const used = [];
+  if (a.content !== void 0 && a.content !== null)
+    used.push("content");
+  if (typeof a.content_file === "string" && a.content_file.length > 0)
+    used.push("content_file");
+  if (a.content_stdin === true)
+    used.push("content_stdin");
+  return used;
+}
+function editDistance(a, b) {
+  const m = a.length;
+  const n = b.length;
+  const d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++)
+    d[i][0] = i;
+  for (let j = 0; j <= n; j++)
+    d[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[m][n];
+}
+function suggestArg(name, accepted) {
+  if (typeof name !== "string" || !name || !Array.isArray(accepted) || accepted.length === 0)
+    return null;
+  const lower = name.toLowerCase();
+  for (const key of [name, lower]) {
+    if (Object.hasOwn(ARG_ALIASES, key) && accepted.includes(ARG_ALIASES[key]))
+      return ARG_ALIASES[key];
+  }
+  const sameCase = accepted.filter((a) => a.toLowerCase() === lower);
+  if (sameCase.length === 1)
+    return sameCase[0];
+  const prefix = accepted.filter((a) => {
+    const al = a.toLowerCase();
+    return (al.startsWith(lower) || lower.startsWith(al)) && Math.min(al.length, lower.length) >= 4;
+  });
+  if (prefix.length === 1)
+    return prefix[0];
+  if (prefix.length > 1)
+    return null;
+  const limit = name.length <= 4 ? 1 : 2;
+  let best = null;
+  let bestD = Infinity;
+  let tie = false;
+  for (const a of accepted) {
+    const dist = editDistance(lower, a.toLowerCase());
+    if (dist > limit)
+      continue;
+    if (dist < bestD) {
+      best = a;
+      bestD = dist;
+      tie = false;
+    } else if (dist === bestD) {
+      tie = true;
+    }
+  }
+  return best && !tie ? best : null;
+}
+function describe3(v) {
+  if (v === null)
+    return "null";
+  if (Array.isArray(v))
+    return "an array";
+  if (typeof v === "string")
+    return "a string";
+  if (typeof v === "number")
+    return "a number";
+  if (typeof v === "boolean")
+    return "a boolean";
+  return `a ${typeof v}`;
+}
+var tick = (k) => `\`${k}\``;
+function refusalMessage(head, unknown2, suggestions, takes) {
+  const keys = unknown2.map(tick).join(", ");
+  let hint = "";
+  if (unknown2.length === 1 && suggestions[unknown2[0]]) {
+    hint = ` (did you mean ${tick(suggestions[unknown2[0]])}?)`;
+  } else if (unknown2.length > 1) {
+    const clauses = unknown2.filter((k) => suggestions[k]).map((k) => `${tick(suggestions[k])} for ${tick(k)}`);
+    if (clauses.length)
+      hint = ` (did you mean ${clauses.join(", ")}?)`;
+  }
+  return `${head} doesn't take ${keys}${hint}. ${takes}`;
+}
+function checkArgs(toolName, args, { toolArgs, batchEntryArgs = [], warnOnly = {}, nextRelease } = {}) {
+  try {
+    if (!toolArgs || !Object.hasOwn(toolArgs, toolName))
+      return { error: null, warnings: [] };
+    const accepted = toolArgs[toolName] || [];
+    const acceptedText = accepted.join(", ");
+    const warnings = [];
+    if (args === void 0)
+      args = {};
+    if (args === null || typeof args !== "object" || Array.isArray(args)) {
+      const got = describe3(args);
+      return {
+        error: {
+          code: "INVALID_ARGS",
+          message: `${toolName}: arguments must be a JSON object, got ${got}.`,
+          details: { tool: toolName, got }
+        },
+        warnings
+      };
+    }
+    const warnList = warnOnly && Object.hasOwn(warnOnly, toolName) && Array.isArray(warnOnly[toolName]) ? warnOnly[toolName] : [];
+    const unknown2 = Object.keys(args).filter((k) => !accepted.includes(k));
+    const refused = [];
+    for (const k of unknown2) {
+      if (warnList.includes(k)) {
+        warnings.push(`${toolName}: ignored unknown argument "${k}" (accepted: ${acceptedText || "none"}). From ${nextRelease || "the next release"} this argument is refused.`);
+      } else {
+        refused.push(k);
+      }
+    }
+    if (toolName === "aifs_write") {
+      const used = contentSources(args);
+      if (used.length > 1) {
+        warnings.push(`aifs_write: more than one content source given (${used.join(", ")}); used ${used[0]}, ignored ${used.slice(1).join(", ")}`);
+      }
+    }
+    if (refused.length) {
+      const suggestions = {};
+      for (const k of refused) {
+        const s = suggestArg(k, accepted);
+        if (s)
+          suggestions[k] = s;
+      }
+      const message = accepted.length === 0 ? `${toolName} doesn't take any arguments; it got ${refused.map(tick).join(", ")}.` : refusalMessage(toolName, refused, suggestions, `It takes: ${acceptedText}.`);
+      return {
+        error: {
+          code: "INVALID_ARGS",
+          message,
+          details: { tool: toolName, unknown: refused, accepted: [...accepted], suggestions }
+        },
+        warnings
+      };
+    }
+    if (toolName === "aifs_write_batch" && Array.isArray(args.entries)) {
+      for (let i = 0; i < args.entries.length; i++) {
+        const e = args.entries[i];
+        if (!e || typeof e !== "object" || Array.isArray(e))
+          continue;
+        const extra = Object.keys(e).filter((k) => !batchEntryArgs.includes(k));
+        if (extra.length) {
+          const suggestions = {};
+          for (const k of extra) {
+            const s = suggestArg(k, batchEntryArgs);
+            if (s)
+              suggestions[k] = s;
+          }
+          return {
+            error: {
+              code: "INVALID_ARGS",
+              message: refusalMessage(`aifs_write_batch entries[${i}]`, extra, suggestions, `An entry takes: ${batchEntryArgs.join(", ")}.`),
+              details: { tool: toolName, unknown: extra, accepted: [...batchEntryArgs], suggestions, index: i }
+            },
+            warnings
+          };
+        }
+        const used = contentSources(e).filter((s) => s !== "content_stdin");
+        if (used.length > 1) {
+          warnings.push(`aifs_write_batch: entries[${i}] has both content and content_file; used content, ignored content_file`);
+        }
+      }
+    }
+    return { error: null, warnings };
+  } catch (err) {
+    return { error: null, warnings: [], skipped: String(err?.message || err) };
+  }
+}
+
+// ../agent-index-filesystem/src/path-cache.js
+import { readFile as readFile3, writeFile as writeFile2, mkdir as mkdir2 } from "node:fs/promises";
+import { join as join3 } from "node:path";
+var PATH_CACHE_FILENAME = "path-cache.json";
+var PATH_CACHE_MAX_AGE_MS = 30 * 60 * 1e3;
+var PATH_CACHE_MAX_ENTRIES = 2e3;
+var PATH_CACHE_SCHEMA = 2;
+var same = (a, b) => {
+  try {
+    return JSON.stringify(a) === JSON.stringify(b);
+  } catch {
+    return false;
+  }
+};
+var PathCache = class extends Map {
+  constructor(entries) {
+    super();
+    this._dirty = false;
+    this.createdAt = null;
+    if (entries)
+      for (const [k, v] of entries)
+        super.set(k, v);
+  }
+  set(k, v) {
+    if (!super.has(k) || !same(super.get(k), v))
+      this._dirty = true;
+    return super.set(k, v);
+  }
+  delete(k) {
+    const had = super.delete(k);
+    if (had)
+      this._dirty = true;
+    return had;
+  }
+  clear() {
+    if (this.size > 0)
+      this._dirty = true;
+    super.clear();
+  }
+  get dirty() {
+    return this._dirty === true;
+  }
+  markClean() {
+    this._dirty = false;
+  }
+};
+async function loadPathCache(credentialStore, { scope = null, now = Date.now() } = {}) {
+  const empty = new PathCache();
+  if (!credentialStore)
+    return empty;
+  try {
+    const data = JSON.parse(await readFile3(join3(credentialStore, PATH_CACHE_FILENAME), "utf-8"));
+    if (!data || data.schema !== PATH_CACHE_SCHEMA)
+      return empty;
+    if ((data.drive_id ?? null) !== (scope ?? null))
+      return empty;
+    if (typeof data.timestamp !== "number" || now - data.timestamp > PATH_CACHE_MAX_AGE_MS)
+      return empty;
+    const entries = data.entries && typeof data.entries === "object" ? Object.entries(data.entries) : [];
+    const cache = new PathCache(entries);
+    cache.createdAt = data.timestamp;
+    return cache;
+  } catch {
+    return empty;
+  }
+}
+async function savePathCache(credentialStore, cache, { scope = null, now = Date.now(), force = false } = {}) {
+  if (!cache)
+    return "unchanged";
+  const dirty = cache instanceof PathCache ? cache.dirty : true;
+  if (!dirty && !force)
+    return "unchanged";
+  if (!credentialStore)
+    return "failed";
+  const timestamp = typeof cache.createdAt === "number" ? cache.createdAt : now;
+  const entries = {};
+  let count = 0;
+  for (const [key, value] of cache) {
+    if (count >= PATH_CACHE_MAX_ENTRIES)
+      break;
+    entries[key] = value;
+    count++;
+  }
+  try {
+    await mkdir2(credentialStore, { recursive: true });
+    await writeFile2(
+      join3(credentialStore, PATH_CACHE_FILENAME),
+      JSON.stringify({ schema: PATH_CACHE_SCHEMA, drive_id: scope ?? null, timestamp, entries }),
+      "utf-8"
+    );
+    if (cache instanceof PathCache) {
+      cache.createdAt = timestamp;
+      cache.markClean();
+    }
+    return "saved";
+  } catch {
+    return "failed";
+  }
+}
+
+// ../agent-index-filesystem/src/trace.js
+import { performance as performance2 } from "node:perf_hooks";
+function createTrace({ enabled = false, write = (s) => process.stderr.write(s), now = () => performance2.now() } = {}) {
+  const t0 = now();
+  const notes = [];
+  let calls = 0;
+  let callMs = 0;
+  let hits = 0;
+  let misses = 0;
+  const on = enabled === true;
+  const stamp = () => `aifs: [+${Math.round(now() - t0)}ms]`;
+  const emit = (msg) => {
+    if (!on)
+      return;
+    try {
+      write(`${stamp()} ${msg}
+`);
+    } catch {
+    }
+  };
+  const trace = (msg) => emit(msg);
+  trace.enabled = on;
+  trace.note = (s) => {
+    if (notes.length)
+      notes[notes.length - 1] = s;
+  };
+  trace.timed = async (label, fn) => {
+    const start = now();
+    notes.push(null);
+    let failed = false;
+    try {
+      return await fn();
+    } catch (err) {
+      failed = true;
+      throw err;
+    } finally {
+      const note = notes.pop();
+      const d = Math.round(now() - start);
+      calls += 1;
+      callMs += d;
+      const suffix = note ? ` ${note}` : failed ? " -> failed" : "";
+      emit(`${label} (${d} ms)${suffix}`);
+    }
+  };
+  trace.hit = () => {
+    hits += 1;
+  };
+  trace.miss = () => {
+    misses += 1;
+  };
+  trace.summary = (tool = "call") => {
+    const line = `${tool} done: ${calls} backend call(s), ${Math.round(callMs)} ms in backend calls, cache ${hits} hit(s) / ${misses} miss(es)`;
+    emit(line);
+    return `${stamp()} ${line}`;
+  };
+  trace.stats = () => ({ calls, callMs: Math.round(callMs), hits, misses });
+  return trace;
+}
+var NO_TRACE = createTrace({ enabled: false });
+
+// ../agent-index-filesystem/src/permissions.js
+var PERMISSIONS_LISTING_VERSION = 2;
+var HIDDEN_MESSAGE = (path) => `I can't see who has access to ${path}; only people who can edit it can see its sharing. That doesn't mean nobody has access.`;
+var EDITOR_SUBJECT_TYPES = /* @__PURE__ */ new Set(["user", "group", "site_group"]);
+var EDITOR_ROLES = /* @__PURE__ */ new Set(["owner", "writer"]);
+function hasOwnerOrEditor(entries) {
+  if (!Array.isArray(entries))
+    return false;
+  return entries.some((e) => e && EDITOR_SUBJECT_TYPES.has(e.subject_type) && EDITOR_ROLES.has(e.role));
+}
+function base({ path, itemId, driveId, parent }) {
+  return {
+    listing_version: PERMISSIONS_LISTING_VERSION,
+    path: path ?? null,
+    item_id: itemId ?? null,
+    drive_id: driveId ?? null,
+    parent: parent ?? null
+  };
+}
+function listingVisible({ path, itemId, driveId, parent, callerCanEdit, entries } = {}) {
+  const b = base({ path, itemId, driveId, parent });
+  return {
+    listing_version: b.listing_version,
+    visible: true,
+    path: b.path,
+    item_id: b.item_id,
+    drive_id: b.drive_id,
+    parent: b.parent,
+    caller_can_edit: callerCanEdit ?? null,
+    permissions: Array.isArray(entries) ? entries : []
+  };
+}
+function listingHidden({ path, itemId, driveId, parent, callerCanEdit, reason, partialEntries } = {}) {
+  const b = base({ path, itemId, driveId, parent });
+  return {
+    listing_version: b.listing_version,
+    visible: false,
+    reason: reason || "not_editor",
+    message: HIDDEN_MESSAGE(path),
+    path: b.path,
+    item_id: b.item_id,
+    drive_id: b.drive_id,
+    parent: b.parent,
+    caller_can_edit: callerCanEdit ?? null,
+    permissions: [],
+    partial_permissions: Array.isArray(partialEntries) ? partialEntries : []
+  };
+}
+
+// ../agent-index-filesystem/src/exec-util.js
+var DEBUG_FIELDS = /* @__PURE__ */ new Set(["debug", "raw_response", "_trace", "_timing"]);
+function stripDebugFields(value, { verbose = false } = {}) {
+  if (verbose || value === null || typeof value !== "object")
+    return value;
+  if (Array.isArray(value))
+    return value.map((v) => stripDebugFields(v));
+  const out = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (DEBUG_FIELDS.has(k))
+      continue;
+    out[k] = stripDebugFields(v);
+  }
+  return out;
+}
+
+// ../agent-index-filesystem/src/org-map.js
+import { readFile as readFile4, writeFile as writeFile3, rename as rename2, mkdir as mkdir3 } from "node:fs/promises";
+import { join as join4, dirname as dirname4 } from "node:path";
 var ORG_MAP_FILENAME = "org-map.json";
 var ORG_MAP_SCHEMA = 1;
 var IDEMPOTENT_TOOLS = /* @__PURE__ */ new Set([
@@ -60039,7 +61545,7 @@ function identity(config2) {
 }
 async function readMapFile(credentialStore, config2) {
   try {
-    const data = JSON.parse(await readFile2(join(credentialStore, ORG_MAP_FILENAME), "utf-8"));
+    const data = JSON.parse(await readFile4(join4(credentialStore, ORG_MAP_FILENAME), "utf-8"));
     const id = identity(config2);
     if (data.schema !== ORG_MAP_SCHEMA)
       return null;
@@ -60060,12 +61566,12 @@ async function readMapFile(credentialStore, config2) {
 async function saveOrgMap(credentialStore, map2) {
   if (!map2)
     return;
-  const target = join(credentialStore, ORG_MAP_FILENAME);
+  const target = join4(credentialStore, ORG_MAP_FILENAME);
   const tmp = `${target}.${process.pid}.${Date.now()}.tmp`;
   try {
-    await mkdir(dirname2(target), { recursive: true });
-    await writeFile(tmp, JSON.stringify(map2), "utf-8");
-    await rename(tmp, target);
+    await mkdir3(dirname4(target), { recursive: true });
+    await writeFile3(tmp, JSON.stringify(map2), "utf-8");
+    await rename2(tmp, target);
   } catch {
   }
 }
@@ -60222,132 +61728,7 @@ function missingSegments(map2, toolName, args) {
   return [...out];
 }
 
-// ../agent-index-filesystem/src/session-state.js
-import { readFile as readFile3, writeFile as writeFile2, rename as rename2, mkdir as mkdir2, unlink } from "node:fs/promises";
-import { existsSync as existsSync2, readFileSync as readFileSync2, readdirSync } from "node:fs";
-import { join as join2, dirname as dirname3 } from "node:path";
-import { createHash } from "node:crypto";
-var PENDING_AUTH_FILENAME = "pending-auth.json";
-var IDENTITY_FILENAME = "identity.json";
-var PENDING_AUTH_MAX_AGE_MS = 10 * 60 * 1e3;
-async function writeAtomic(path, data) {
-  const tmp = `${path}.${process.pid}.${Date.now()}.tmp`;
-  try {
-    await mkdir2(dirname3(path), { recursive: true });
-    await writeFile2(tmp, JSON.stringify(data), "utf-8");
-    await rename2(tmp, path);
-    return true;
-  } catch {
-    return false;
-  }
-}
-async function readJson(path) {
-  try {
-    return JSON.parse(await readFile3(path, "utf-8"));
-  } catch {
-    return null;
-  }
-}
-async function readPendingAuth(credentialStore, now = Date.now()) {
-  const p = await readJson(join2(credentialStore, PENDING_AUTH_FILENAME));
-  if (!p || typeof p.auth_url !== "string" || typeof p.created !== "number")
-    return null;
-  if (now - p.created >= PENDING_AUTH_MAX_AGE_MS)
-    return null;
-  return p;
-}
-async function writePendingAuth(credentialStore, { auth_url, message }, now = Date.now()) {
-  return writeAtomic(join2(credentialStore, PENDING_AUTH_FILENAME), { auth_url, message: message || null, created: now });
-}
-async function clearPendingAuth(credentialStore) {
-  const path = join2(credentialStore, PENDING_AUTH_FILENAME);
-  try {
-    await unlink(path);
-  } catch {
-    await writeAtomic(path, { created: 0 });
-  }
-}
-function reusedAuthResponse(pending) {
-  return {
-    status: "awaiting_code",
-    reused: true,
-    auth_url: pending.auth_url,
-    message: 'A sign-in is already in progress; this is the same link. Open it, sign in, then paste the full redirected URL (or the bare code) back and call aifs_authenticate with action:"complete". To start over instead (for example to use a different account), call action:"start" with force:true.'
-  };
-}
-async function writeIdentity(credentialStore, email3) {
-  if (typeof email3 !== "string" || !email3.includes("@"))
-    return false;
-  return writeAtomic(join2(credentialStore, IDENTITY_FILENAME), { email: email3.toLowerCase(), saved: (/* @__PURE__ */ new Date()).toISOString() });
-}
-async function readIdentity(credentialStore) {
-  const d = await readJson(join2(credentialStore, IDENTITY_FILENAME));
-  return d && typeof d.email === "string" ? d.email : null;
-}
-function memberHash(email3, length = 16) {
-  return createHash("sha256").update(String(email3).toLowerCase()).digest("hex").slice(0, length);
-}
-function localWorkspaces(installDir, membersRoot = "members") {
-  try {
-    const root = join2(installDir, membersRoot);
-    if (!existsSync2(root))
-      return [];
-    return readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync2(join2(root, e.name, "member-index.json"))).map((e) => e.name).sort();
-  } catch {
-    return [];
-  }
-}
-function bootstrapState({ configPath, authenticated, email: email3 }) {
-  try {
-    if (!configPath || !existsSync2(configPath)) {
-      return { bootstrap: "needs_setup", reason: "no_agent_index_json" };
-    }
-    let cfg = {};
-    try {
-      cfg = JSON.parse(readFileSync2(configPath, "utf-8"));
-    } catch {
-    }
-    if (!cfg?.remote_filesystem?.backend) {
-      return { bootstrap: "needs_setup", reason: "no_backend_configured" };
-    }
-    if (!authenticated)
-      return { bootstrap: "needs_auth", reason: "not_signed_in" };
-    if (!email3 || email3 === "unknown")
-      return { bootstrap: "needs_auth", reason: "identity_unknown" };
-    const length = Number(cfg?.identity_resolution?.hash_length) || 16;
-    const hash2 = memberHash(email3, length);
-    const installDir = dirname3(configPath);
-    const membersRoot = typeof cfg?.local?.members_root === "string" && cfg.local.members_root || "members";
-    if (existsSync2(join2(installDir, membersRoot, hash2, "member-index.json"))) {
-      return { bootstrap: "ready", member_hash: hash2 };
-    }
-    const workspaces = localWorkspaces(installDir, membersRoot);
-    if (workspaces.length === 0) {
-      return { bootstrap: "needs_setup", reason: "no_member_workspace", member_hash: hash2 };
-    }
-    if (workspaces.length === 1) {
-      return {
-        bootstrap: "ready",
-        member_hash: workspaces[0],
-        identity_match: false,
-        reason: "signed_in_account_differs",
-        signed_in_hash: hash2
-      };
-    }
-    return {
-      bootstrap: "ready",
-      member_hash: null,
-      identity_match: false,
-      reason: "several_workspaces",
-      signed_in_hash: hash2,
-      local_member_hashes: workspaces
-    };
-  } catch (err) {
-    return { bootstrap: "needs_setup", reason: `check_failed:${err?.message || "error"}` };
-  }
-}
-
-// src/arg-warnings.mjs
+// src/tool-args.mjs
 var TOOL_ARGS = Object.freeze({
   aifs_read: ["path", "encoding"],
   aifs_write: ["path", "content", "content_file", "content_stdin", "encoding", "if_revision"],
@@ -60367,63 +61748,23 @@ var TOOL_ARGS = Object.freeze({
   aifs_stat_batch: ["paths"]
 });
 var WRITE_BATCH_ENTRY_ARGS = Object.freeze(["path", "content", "content_file", "encoding"]);
-function contentSources(a) {
-  const used = [];
-  if (a.content !== void 0 && a.content !== null)
-    used.push("content");
-  if (typeof a.content_file === "string" && a.content_file.length > 0)
-    used.push("content_file");
-  if (a.content_stdin === true)
-    used.push("content_stdin");
-  return used;
-}
-function argWarnings(toolName, args) {
-  const known = Object.hasOwn(TOOL_ARGS, toolName) ? TOOL_ARGS[toolName] : void 0;
-  if (!known || !args || typeof args !== "object" || Array.isArray(args))
-    return [];
-  const warnings = [];
-  const unknown2 = Object.keys(args).filter((k) => !known.includes(k));
-  if (unknown2.length) {
-    warnings.push(`${toolName}: ignored unknown argument${unknown2.length > 1 ? "s" : ""} ${unknown2.map((k) => `"${k}"`).join(", ")} (accepted: ${known.length ? known.join(", ") : "none"})`);
-  }
-  if (toolName === "aifs_write") {
-    const used = contentSources(args);
-    if (used.length > 1) {
-      warnings.push(`aifs_write: more than one content source given (${used.join(", ")}); used ${used[0]}, ignored ${used.slice(1).join(", ")}`);
-    }
-  }
-  if (toolName === "aifs_write_batch" && Array.isArray(args.entries)) {
-    args.entries.forEach((e, i) => {
-      if (!e || typeof e !== "object")
-        return;
-      const extra = Object.keys(e).filter((k) => !WRITE_BATCH_ENTRY_ARGS.includes(k));
-      if (extra.length) {
-        warnings.push(`aifs_write_batch: entries[${i}] ignored unknown key${extra.length > 1 ? "s" : ""} ${extra.map((k) => `"${k}"`).join(", ")} (accepted: ${WRITE_BATCH_ENTRY_ARGS.join(", ")})`);
-      }
-      const used = contentSources(e).filter((s) => s !== "content_stdin");
-      if (used.length > 1) {
-        warnings.push(`aifs_write_batch: entries[${i}] has both content and content_file; used content, ignored content_file`);
-      }
-    });
-  }
-  return warnings;
-}
+var CONTRACT_NOOP_ARGS = Object.freeze({});
+var WARN_ONLY_ARGS = Object.freeze({});
+var NEXT_RELEASE = "gdrive 2.14.0";
 
 // src/adapters/gdrive.js
 var import_google_auth_library = __toESM(require_src6(), 1);
 var import_drive = __toESM(require_build(), 1);
 var import_oauth2 = __toESM(require_build2(), 1);
-import { readFile as readFile4, writeFile as writeFile3, mkdir as mkdir3, open, readdir } from "node:fs/promises";
+import { readFile as readFile5, writeFile as writeFile4, mkdir as mkdir4, open, readdir } from "node:fs/promises";
 import {
   writeFileSync as fsWriteFileSync,
   readFileSync as fsReadFileSync,
   readdirSync as fsReaddirSync
 } from "node:fs";
-import { createHash as createHash2, randomUUID } from "node:crypto";
-import { createServer as createServer2 } from "node:http";
+import { createHash as createHash3, randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
-import { dirname as dirname4, join as join3 } from "node:path";
-import { URL as URL3 } from "node:url";
+import { dirname as dirname5, join as join5 } from "node:path";
 var LOCK_STALE_MS = 3e4;
 var LOCK_POLL_MS = 100;
 var LOCK_TIMEOUT_MS = 6e4;
@@ -60491,59 +61832,15 @@ function _isPidAlive(pid) {
     return false;
   }
 }
-function _isSandboxedEnv() {
-  const explicit = process.env.AIFS_SANDBOXED;
-  if (explicit === "1" || /^true$/i.test(explicit || ""))
-    return true;
-  if (explicit === "0" || /^false$/i.test(explicit || ""))
-    return false;
-  if (process.env.COWORK === "1" || process.env.COWORK_SESSION)
-    return true;
-  if (process.env.CI === "true" || process.env.CI === "1")
-    return true;
-  if (process.cwd().startsWith("/sessions/"))
-    return true;
-  return false;
-}
-function _extractAuthCode(input) {
-  if (input == null)
-    return void 0;
-  if (typeof input !== "string")
-    return input;
-  const trimmed = input.trim();
-  if (!trimmed)
-    return void 0;
-  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/callback")) {
-    try {
-      const u = new URL3(trimmed, "http://localhost");
-      const code = u.searchParams.get("code");
-      if (code)
-        return code;
-    } catch {
-    }
-  }
-  if (trimmed.includes("code=") && !trimmed.includes(" ")) {
-    const match = trimmed.match(/[?&]?code=([^&\s]+)/);
-    if (match)
-      return decodeURIComponent(match[1]);
-  }
-  return trimmed;
-}
-function _authHtml(title, body) {
-  return `<!doctype html><html><body style="font-family: system-ui; max-width: 500px; margin: 80px auto; text-align: center;">
-<h2>${_escape(title)}</h2>
-<p>${body}</p>
-</body></html>`;
-}
-function _escape(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
-}
+var SCOPES = [
+  "https://www.googleapis.com/auth/drive.file",
+  "https://www.googleapis.com/auth/drive",
+  "https://www.googleapis.com/auth/userinfo.email"
+];
+var FOLDER_MIME = "application/vnd.google-apps.folder";
+var CREATED_MARKER_MAX_AGE_MS = 5 * 60 * 1e3;
+var LOCK_HEARTBEAT_MS = 1e4;
+var TEST_DELAY_CAP_MS = 3e4;
 var AIFS_SENTINEL = "AIFS:FILE-END";
 function detectSentinel(content) {
   if (typeof content !== "string" || content.length === 0)
@@ -60561,43 +61858,29 @@ function detectSentinel(content) {
     return "json";
   return null;
 }
-var aifsSleep = (ms) => new Promise((resolve2) => setTimeout(resolve2, ms));
+var aifsSleep = (ms) => new Promise((resolve3) => setTimeout(resolve3, ms));
 var READ_RETRY_BACKOFF_MS = [500, 1e3, 2e3];
-var NETWORK_ERROR_CODES = /* @__PURE__ */ new Set([
-  "ENOTFOUND",
-  "EAI_AGAIN",
-  "ECONNREFUSED",
-  "ECONNRESET",
-  "ETIMEDOUT",
-  "ESOCKETTIMEDOUT",
-  "ENETUNREACH",
-  "ENETDOWN",
-  "EHOSTUNREACH",
-  "ECONNABORTED",
-  "EPIPE",
-  "UND_ERR_CONNECT_TIMEOUT",
-  "UND_ERR_SOCKET",
-  "UND_ERR_HEADERS_TIMEOUT"
-]);
-function classifyRefreshError(err) {
-  if (!err)
-    return "refresh_failed";
-  if (err.refresh_reason)
-    return err.refresh_reason;
-  const codes = [err.code, err.cause?.code, err.errno, err.cause?.errno].filter((c) => typeof c === "string");
-  const status = err.response?.status ?? err.status;
-  const oauthErr = err.response?.data?.error;
-  const msg = `${err.message || ""} ${err.cause?.message || ""}`;
-  if (oauthErr === "invalid_grant" || /invalid_grant|revoked/i.test(msg))
-    return "expired";
-  if (status === 407 || codes.some((c) => /CERT|TLS|SSL|SELF_SIGNED|UNABLE_TO_VERIFY|UNABLE_TO_GET_ISSUER/.test(c)) || /certificate|self[- ]signed|\btls\b|\bssl\b|proxy/i.test(msg)) {
-    return "tls_or_proxy_error";
-  }
-  if (codes.some((c) => NETWORK_ERROR_CODES.has(c)) || /getaddrinfo|timed? ?out|network|socket hang up|fetch failed/i.test(msg)) {
-    return "network_error";
-  }
-  return "refresh_failed";
+var EXPIRED_MESSAGE = "Not authenticated: expired. Google rejected your saved agent-index sign-in (revoked, expired or replaced, for example by a copy used somewhere else). Sign in again on this computer with @ai:member-bootstrap. Never copy your sign-in to another machine.";
+var md5Hex = (buf) => createHash3("md5").update(buf).digest("hex");
+var httpStatus = (err) => err?.code ?? err?.response?.status ?? err?.status;
+var isNotFound = (err) => httpStatus(err) === 404;
+var lastOf = (arr) => arr[arr.length - 1];
+function utcWhen(iso) {
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime()))
+    return "an unknown time";
+  return `${d.toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
+var RESTORED_MSG = (path) => `Revision mismatch at path: ${path}. Another write landed just before yours; its version has been put back as the current one. Re-read, re-apply changes, and retry.`;
+var NOT_RESTORED_MSG = ({ path, who, when, reason, otherRevision, ourWriteCurrent }) => (ourWriteCurrent === true ? `Your change to ${path} was saved, but it replaced a version ${who} saved at ${when}, which couldn't be put back automatically (${reason}). Don't make your change again: it is already in the file.` : `Your change to ${path} may already be in the file; read it before doing anything else. It replaced a version ${who} saved at ${when}, which couldn't be put back automatically (${reason}).`) + ` The other version is kept in the file's version history (revision ${otherRevision}); open the file in Google Drive, choose Manage versions, and restore it, or merge its content into the current file.`;
+var SLIPPED_MSG = ({ path, who, ids, ourRevision }) => `The current version of ${path} is ${who}'s earlier version, which was put back; another save landed while that happened (${ids.length} version(s), kept in the file's version history: ${ids.join(", ")}), and your version is kept there too (revision ${ourRevision}). Those versions may already contain your change: read them and merge into the current file rather than making your change again.`;
+var FILE_MISSING_MSG = (path) => `Revision mismatch at path: ${path}. The file no longer exists (deleted or moved to the trash since you read it). Re-read, re-apply changes, and retry.`;
+var CredentialLockBusyError = class extends BackendError {
+  constructor(lockFile) {
+    super(`Timed out waiting for the credential-store lock (${lockFile}). Another agent-index process on this computer is refreshing your sign-in. Try again in a moment; you do not need to sign in again.`);
+    this.details = { ...this.details || {}, reason: "credential_lock_busy", needs_auth: false };
+  }
+};
 var GoogleDriveAdapter = class {
   constructor() {
     this.connection = null;
@@ -60605,12 +61888,88 @@ var GoogleDriveAdapter = class {
     this.tokens = null;
     this.oauth2Client = null;
     this.drive = null;
-    this.pathCache = /* @__PURE__ */ new Map();
+    this.pathCache = new PathCache();
     this._isDriveMember = null;
     this._folderLocks = /* @__PURE__ */ new Map();
     this._lockDir = null;
-    this._callbackServer = null;
-    this._capturedAuthCode = null;
+    this._trace = NO_TRACE;
+    this._testMissUsed = false;
+  }
+  /** The verbose trace (shared library createTrace) the executor passes in (part E §3.9). */
+  setTrace(trace) {
+    this._trace = trace && typeof trace === "function" ? trace : NO_TRACE;
+  }
+  // ─── Sign-in hooks for the shared library (2.13.0; part A §2.6.1, §3.3) ──
+  /** Who the sign-in is with, for the library's wording. */
+  get signInProvider() {
+    return { backend: "gdrive", service: "Google Drive", account: "Google" };
+  }
+  /**
+   * A new sign-in link with PKCE (S256) and the given state. The verifier is returned for the
+   * pending record in the credential folder; it is kept nowhere else.
+   */
+  async createSignIn({ state } = {}) {
+    const { codeVerifier, codeChallenge } = await this.oauth2Client.generateCodeVerifierAsync();
+    const authUrl = this.oauth2Client.generateAuthUrl({
+      access_type: "offline",
+      scope: SCOPES,
+      prompt: "consent",
+      state,
+      code_challenge: codeChallenge,
+      code_challenge_method: import_google_auth_library.CodeChallengeMethod.S256
+    });
+    return { auth_url: authUrl, state, code_verifier: codeVerifier };
+  }
+  /** The state and verifier of a pending record, or null when either is missing. */
+  signInSecrets(record2) {
+    if (!record2 || typeof record2.state !== "string" || !record2.state || typeof record2.code_verifier !== "string" || !record2.code_verifier) {
+      return null;
+    }
+    return { state: record2.state, code_verifier: record2.code_verifier };
+  }
+  /**
+   * Exchange the code (with its PKCE verifier) for tokens and replace the store. The library
+   * always calls this with the credential lock held, so it writes unlocked (part A §2.6.1).
+   */
+  async exchangeCode({ code, code_verifier } = {}) {
+    let tokens;
+    this._exchanging = true;
+    try {
+      ({ tokens } = await this.oauth2Client.getToken({ code, codeVerifier: code_verifier }));
+    } catch (err) {
+      this._exchanging = false;
+      const errMsg = err?.message || "";
+      const errBody = err?.response?.data?.error || "";
+      if (errMsg.includes("invalid_grant") || errBody === "invalid_grant") {
+        throw new AuthFailedError(
+          "That sign-in code had expired or was already used (Google: invalid_grant). Open the same link again, sign in, and paste the new address.",
+          { retryable: true }
+        );
+      }
+      if (errMsg.includes("redirect_uri_mismatch") || errBody === "redirect_uri_mismatch") {
+        throw new AuthFailedError(
+          'OAuth redirect URI mismatch. The redirect URI configured in Google Cloud Console must include "http://localhost:3939/callback". Check your OAuth client settings.',
+          { retryable: false }
+        );
+      }
+      throw new AuthFailedError(`OAuth token exchange failed: ${errMsg}`);
+    }
+    this.tokens = tokens;
+    this.oauth2Client.setCredentials(tokens);
+    try {
+      await this._writeCredentialUnlocked(tokens);
+    } finally {
+      this._exchanging = false;
+    }
+    const email3 = await this._getUserEmail();
+    return { user_identity: email3 };
+  }
+  /** Nothing to clear: the verifier lives only in the pending record. */
+  async clearSignInSecrets() {
+  }
+  /** Run fn holding the credential-store lock (re-entrant). */
+  withCredentialLock(fn) {
+    return this._withCredentialLock(fn);
   }
   /**
    * Initialize the adapter with connection config and credential store path.
@@ -60628,17 +61987,19 @@ var GoogleDriveAdapter = class {
       connection.client_secret,
       "http://localhost:3939/callback"
     );
-    this.credentialPath = join3(credentialStore, "gdrive.json");
-    this._lockDir = join3(credentialStore, "locks");
-    await mkdir3(this._lockDir, { recursive: true });
+    this.credentialPath = join5(credentialStore, "gdrive.json");
+    this._lockDir = join5(credentialStore, "locks");
+    await mkdir4(this._lockDir, { recursive: true });
     _installExitHandlers();
     try {
-      this.tokens = JSON.parse(await readFile4(this.credentialPath, "utf-8"));
+      this.tokens = JSON.parse(await readFile5(this.credentialPath, "utf-8"));
       this.oauth2Client.setCredentials(this.tokens);
     } catch {
       this.tokens = null;
     }
     this.oauth2Client.on("tokens", async (newTokens) => {
+      if (this._exchanging)
+        return;
       this.tokens = { ...this.tokens, ...newTokens };
       this.oauth2Client.setCredentials(this.tokens);
       try {
@@ -60655,9 +62016,9 @@ var GoogleDriveAdapter = class {
   }
   // ─── Auth ────────────────────────────────────────────────────────────
   async getAuthStatus() {
-    const base = { backend: "gdrive" };
+    const base2 = { backend: "gdrive" };
     if (!this.tokens || !this.tokens.access_token) {
-      return { authenticated: false, ...base, reason: "no_credential" };
+      return { authenticated: false, ...base2, reason: "no_credential", needs_auth: true };
     }
     if (this.tokens.expiry_date && this.tokens.expiry_date < Date.now()) {
       if (this.tokens.refresh_token) {
@@ -60665,188 +62026,51 @@ var GoogleDriveAdapter = class {
           await this._refreshToken();
           return {
             authenticated: true,
-            ...base,
+            ...base2,
             user_identity: await this._getUserEmail(),
             expires_at: new Date(this.tokens.expiry_date).toISOString()
           };
         } catch (err) {
+          if (err instanceof CredentialLockBusyError) {
+            return { authenticated: false, ...base2, reason: "credential_lock_busy", needs_auth: false, detail: err.message };
+          }
+          const reason = err?.details?.refresh_reason || classifyRefreshError(err);
           return {
             authenticated: false,
-            ...base,
-            reason: err?.details?.refresh_reason || classifyRefreshError(err),
+            ...base2,
+            reason,
+            needs_auth: typeof err?.details?.needs_auth === "boolean" ? err.details.needs_auth : refreshNeedsAuth(reason),
             detail: err?.details?.refresh_detail || err?.message || String(err)
           };
         }
       }
-      return { authenticated: false, ...base, reason: "expired" };
+      return { authenticated: false, ...base2, reason: "expired", needs_auth: true };
     }
     return {
       authenticated: true,
-      ...base,
+      ...base2,
       user_identity: await this._getUserEmail(),
       expires_at: this.tokens.expiry_date ? new Date(this.tokens.expiry_date).toISOString() : void 0
     };
   }
+  /**
+   * 2.13.0: sign-in goes through the executor's aifs_authenticate (the shared library's
+   * startSignIn / completeSignIn with this adapter's sign-in hooks). These wrappers stay so an
+   * old caller gets a clear error instead of a missing method.
+   */
   async startAuth() {
-    const scopes = [
-      "https://www.googleapis.com/auth/drive.file",
-      "https://www.googleapis.com/auth/drive",
-      "https://www.googleapis.com/auth/userinfo.email"
-    ];
-    const authUrl = this.oauth2Client.generateAuthUrl({
-      access_type: "offline",
-      scope: scopes,
-      prompt: "consent"
-    });
-    this._capturedAuthCode = null;
-    if (_isSandboxedEnv()) {
-      return {
-        status: "awaiting_code",
-        auth_url: authUrl,
-        message: `Open this URL in your browser and sign in with your Google account. After granting access, the page will try to redirect to localhost \u2014 that redirect will fail, which is expected. Copy the full URL from your browser's address bar (it starts with "http://localhost:3939/callback?code=...") and paste it back here. Then finish by calling aifs_authenticate again with action:"complete" and auth_code set to that pasted URL (or the bare code value) \u2014 do NOT call action:"start" again.`
-      };
-    }
-    let callbackServerRunning = false;
-    try {
-      await this._startCallbackServer();
-      callbackServerRunning = true;
-    } catch (err) {
-      console.error(`[aifs] Could not start callback server on port 3939: ${err.message}`);
-    }
-    if (callbackServerRunning) {
-      return {
-        status: "awaiting_callback",
-        auth_url: authUrl,
-        message: `Open this URL in your browser and sign in with your Google account. After granting access, the browser will complete the handshake automatically; then call aifs_authenticate with action:"complete" to finalize. If the redirect fails, paste the full URL from your browser's address bar back here and call action:"complete" with auth_code set to it.`
-      };
-    }
-    return {
-      status: "awaiting_code",
-      auth_url: authUrl,
-      message: `Open this URL in your browser and sign in with your Google account. After granting access, copy the full URL from your browser's address bar (it starts with "http://localhost:3939/callback?code=...") and paste it back here. Then finish by calling aifs_authenticate again with action:"complete" and auth_code set to that pasted URL (or the bare code value) \u2014 do NOT call action:"start" again.`
-    };
+    throw new AifsError(
+      "INVALID_ARGS",
+      `startAuth() is no longer supported: use the executor's aifs_authenticate (action "start").`,
+      { tool: "aifs_authenticate" }
+    );
   }
-  async completeAuth(authCode) {
-    authCode = _extractAuthCode(authCode);
-    if (!authCode && this._capturedAuthCode) {
-      authCode = this._capturedAuthCode;
-      this._capturedAuthCode = null;
-    }
-    this._stopCallbackServer();
-    if (!authCode) {
-      throw new AuthFailedError("No authorization code provided");
-    }
-    try {
-      const { tokens } = await this.oauth2Client.getToken(authCode);
-      this.tokens = tokens;
-      this.oauth2Client.setCredentials(tokens);
-      await this._writeCredential(tokens);
-      const email3 = await this._getUserEmail();
-      return {
-        status: "authenticated",
-        user_identity: email3,
-        message: `Successfully authenticated to Google Drive as ${email3}.`
-      };
-    } catch (err) {
-      if (err instanceof AuthFailedError)
-        throw err;
-      const errMsg = err.message || "";
-      const errBody = err.response?.data?.error || "";
-      if (errMsg.includes("invalid_grant") || errBody === "invalid_grant") {
-        throw new AuthFailedError(
-          "The authorization code has expired or was already used. Authorization codes are single-use and expire after a few minutes. Please run the authentication flow again to get a fresh code.",
-          { retryable: true }
-        );
-      }
-      if (errMsg.includes("redirect_uri_mismatch") || errBody === "redirect_uri_mismatch") {
-        throw new AuthFailedError(
-          'OAuth redirect URI mismatch. The redirect URI configured in Google Cloud Console must include "http://localhost:3939/callback". Check your OAuth client settings.',
-          { retryable: false }
-        );
-      }
-      throw new AuthFailedError(`OAuth token exchange failed: ${errMsg}`);
-    }
-  }
-  // ─── OAuth Callback Server ──────────────────────────────────────────
-  /**
-   * Start a temporary HTTP server on port 3939 to capture the OAuth
-   * callback AND exchange the code for tokens in-line. Only used on the
-   * developer-laptop path; sandboxed environments use paste-the-URL instead.
-   * The server auto-shuts down after a successful exchange or after 5
-   * minutes, whichever comes first.
-   */
-  _startCallbackServer() {
-    return new Promise((resolve2, reject) => {
-      const server = createServer2(async (req, res) => {
-        try {
-          const url2 = new URL3(req.url, "http://localhost:3939");
-          if (url2.pathname !== "/callback") {
-            res.writeHead(404, { "Content-Type": "text/plain" });
-            res.end("Not found");
-            return;
-          }
-          const code = url2.searchParams.get("code");
-          const error2 = url2.searchParams.get("error");
-          if (error2) {
-            res.writeHead(200, { "Content-Type": "text/html" });
-            res.end(_authHtml(
-              "Authentication Failed",
-              `Google returned an error: <strong>${_escape(error2)}</strong>. Please return to your terminal and try again.`
-            ));
-            return;
-          }
-          if (!code) {
-            res.writeHead(400, { "Content-Type": "text/plain" });
-            res.end("Missing authorization code in callback.");
-            return;
-          }
-          this._capturedAuthCode = code;
-          try {
-            await this.completeAuth(code);
-            res.writeHead(200, { "Content-Type": "text/html" });
-            res.end(_authHtml(
-              "Authentication Successful",
-              "Tokens have been saved. You can close this tab and return to your terminal."
-            ));
-          } catch (exchangeErr) {
-            res.writeHead(200, { "Content-Type": "text/html" });
-            res.end(_authHtml(
-              "Authentication Failed",
-              `Token exchange failed: <strong>${_escape(exchangeErr.message || String(exchangeErr))}</strong>. Please return to your terminal and try again.`
-            ));
-          } finally {
-            setTimeout(() => this._stopCallbackServer(), 500);
-          }
-        } catch (err) {
-          try {
-            res.writeHead(500, { "Content-Type": "text/plain" });
-            res.end("Internal error");
-          } catch {
-          }
-        }
-      });
-      const timeout = setTimeout(() => {
-        this._stopCallbackServer();
-      }, 5 * 60 * 1e3);
-      server.once("error", (err) => {
-        clearTimeout(timeout);
-        reject(err);
-      });
-      server.listen(3939, "127.0.0.1", () => {
-        this._callbackServer = { server, timeout };
-        resolve2();
-      });
-    });
-  }
-  /**
-   * Stop the callback server if it's running.
-   */
-  _stopCallbackServer() {
-    if (this._callbackServer) {
-      clearTimeout(this._callbackServer.timeout);
-      this._callbackServer.server.close();
-      this._callbackServer = null;
-    }
+  async completeAuth() {
+    throw new AifsError(
+      "INVALID_ARGS",
+      `completeAuth() is no longer supported: use the executor's aifs_authenticate (action "complete").`,
+      { tool: "aifs_authenticate" }
+    );
   }
   // ─── File Operations ─────────────────────────────────────────────────
   async read(path, opts = {}, _staleRetried = false) {
@@ -60915,7 +62139,7 @@ var GoogleDriveAdapter = class {
           return null;
         if (m.size !== null && buf.length !== m.size)
           return "size";
-        if (m.md5 && createHash2("md5").update(buf).digest("hex") !== m.md5)
+        if (m.md5 && createHash3("md5").update(buf).digest("hex") !== m.md5)
           return "checksum";
         return null;
       };
@@ -60956,81 +62180,104 @@ var GoogleDriveAdapter = class {
       this._handleDriveError(err, path);
     }
   }
+  /**
+   * write (2.13.0; core 4.3.0 technical design part E §3.1–§3.7).
+   *
+   *   1. ensure parents (inside the try: a refused folder create is ACCESS_DENIED, §3.7)
+   *   2. resolve the id (cache or Drive); when the write is guarded, or the id came from the
+   *      cache, check the file's state: 404 or trashed means gone (§3.3); a guarded write to a
+   *      gone or missing file is REVISION_CONFLICT file_missing; a guarded write whose revision
+   *      moved is REVISION_CONFLICT before_write
+   *   3. update, or (no live id) create-or-adopt under the file's own path lock (§3.4)
+   *   4. guarded: after-write check of Drive's revision history; another write landed between
+   *      the check and the upload → put it back and report REVISION_CONFLICT after_write (§3.2)
+   *   5. size and end-marker checks; when the head has moved, OUR revision is verified instead
+   *      of the head, and a rewrite happens only while the head is still ours (§3.5)
+   *   6. guarded and rewritten: the after-write check again
+   *   7. created: a second same-named file in the folder is DUPLICATE_FILE (§3.4)
+   */
   async write(path, content, options = {}) {
     this._ensureAuth();
     const normalized = this._normalizePath(path);
     const parentPath = this._parentPath(normalized);
     const fileName = this._fileName(normalized);
-    const parentId = await this._ensureParentDirs(parentPath);
-    const mimeType = content.startsWith("base64:") ? "application/octet-stream" : "text/plain";
-    const existingId = await this._resolvePathToId(path);
-    if (options.ifRevision && existingId) {
-      const params = { fileId: existingId, fields: "headRevisionId" };
-      if (this.connection.drive_id)
-        params.supportsAllDrives = true;
-      try {
-        const res = await this._withAutoRefresh(
-          () => this.drive.files.get(params)
-        );
-        const currentRevision = res?.data?.headRevisionId || null;
-        if (currentRevision !== options.ifRevision) {
-          throw new RevisionConflictError(path, options.ifRevision, currentRevision);
-        }
-      } catch (err) {
-        if (err instanceof RevisionConflictError)
-          throw err;
-        this._handleDriveError(err, path);
-      }
-    }
+    const ifRevision = options.ifRevision || null;
+    const guarded = !!ifRevision;
+    const binary = content.startsWith("base64:");
+    const mimeType = binary ? "application/octet-stream" : "text/plain";
+    const sentBytes = binary ? Buffer.from(content.slice(7), "base64") : Buffer.from(content, "utf-8");
+    const expectedBytes = sentBytes.length;
+    const sentMd5 = md5Hex(sentBytes);
+    const makeBody = () => {
+      if (binary)
+        return Readable.from(Buffer.from(content.slice(7), "base64"));
+      if (content.length === 0)
+        return Readable.from(Buffer.alloc(0));
+      return content;
+    };
     const sentinelKind = detectSentinel(content);
+    const driveParams = this.connection.drive_id ? { supportsAllDrives: true } : {};
     try {
-      const driveParams = {};
-      if (this.connection.drive_id) {
-        driveParams.supportsAllDrives = true;
-      }
-      const makeBody = () => content.startsWith("base64:") ? Readable.from(Buffer.from(content.slice(7), "base64")) : content;
-      const doWrite = async () => {
-        let res2;
-        if (existingId) {
-          res2 = await this._withAutoRefresh(
-            () => this.drive.files.update({
-              fileId: existingId,
-              media: { mimeType, body: makeBody() },
-              fields: "id, mimeType, headRevisionId, size",
-              ...driveParams
-            })
-          );
-        } else if (this.pathCache.get(normalized)?.id) {
-          res2 = await this._withAutoRefresh(
-            () => this.drive.files.update({
-              fileId: this.pathCache.get(normalized).id,
-              media: { mimeType, body: makeBody() },
-              fields: "id, mimeType, headRevisionId, size",
-              ...driveParams
-            })
-          );
-        } else {
-          const fileMetadata = {
-            name: fileName,
-            parents: [parentId]
-          };
-          if (this.connection.drive_id) {
-            fileMetadata.driveId = this.connection.drive_id;
+      const parentWasCached = parentPath !== "/" && this.pathCache.has(parentPath);
+      let parentId = await this._ensureParentDirs(parentPath);
+      let { id: existingId, fromCache } = await this._resolvePathToIdEx(normalized, { testMiss: true });
+      let head = null;
+      if (existingId && (guarded || fromCache)) {
+        head = await this._fileState(existingId);
+        if (head.gone) {
+          this._purgeCache(normalized);
+          if (guarded) {
+            throw new RevisionConflictError(
+              path,
+              ifRevision,
+              null,
+              { stage: "before_write", reason: "file_missing", message: FILE_MISSING_MSG(path) }
+            );
           }
-          res2 = await this._withAutoRefresh(
-            () => this.drive.files.create({
-              requestBody: fileMetadata,
-              media: { mimeType, body: makeBody() },
-              fields: "id, mimeType, headRevisionId, size",
-              ...driveParams
-            })
-          );
+          existingId = null;
+        } else if (guarded && head.revision !== ifRevision) {
+          throw new RevisionConflictError(path, ifRevision, head.revision, { stage: "before_write" });
         }
-        this.pathCache.set(normalized, { id: res2.data.id, mimeType: res2.data.mimeType });
-        return res2;
+      } else if (guarded) {
+        throw new RevisionConflictError(
+          path,
+          ifRevision,
+          null,
+          { stage: "before_write", reason: "file_missing", message: FILE_MISSING_MSG(path) }
+        );
+      }
+      let created = false;
+      let preexisting = null;
+      let res;
+      if (!existingId) {
+        if (parentWasCached)
+          parentId = await this._checkCachedParent(parentPath, parentId);
+        const made = await this._createOrAdopt({ path, normalized, parentId, parentPath, fileName, mimeType, makeBody, driveParams });
+        existingId = made.id;
+        created = made.created;
+        preexisting = made.preexisting;
+        if (created) {
+          res = made.createdRes;
+        } else {
+          await this._testHookDelay();
+          res = await this._upload(existingId, makeBody, mimeType, driveParams);
+        }
+      } else {
+        await this._testHookDelay();
+        res = await this._upload(existingId, makeBody, mimeType, driveParams);
+      }
+      const fileId = res?.data?.id || existingId;
+      this.pathCache.set(normalized, { id: fileId, mimeType: res?.data?.mimeType || mimeType });
+      const ourRevs = [];
+      const pushRev = (r) => {
+        if (r?.data?.headRevisionId)
+          ourRevs.push(r.data.headRevisionId);
       };
-      let res = await doWrite();
-      const expectedBytes = content.startsWith("base64:") ? Buffer.from(content.slice(7), "base64").length : Buffer.byteLength(content, "utf-8");
+      pushRev(res);
+      const ctx = { path, fileId, guarded, ifRevision, expectedBytes, sentMd5, ourRevs, content, mimeType };
+      let guardCheck = "ok";
+      if (guarded)
+        guardCheck = await this._confirmGuard(fileId, ifRevision, ourRevs, head, ctx);
       const respSize = res?.data?.size != null ? parseInt(res.data.size, 10) : null;
       if (respSize !== null && respSize !== expectedBytes) {
         throw new AifsError(
@@ -61039,63 +62286,625 @@ var GoogleDriveAdapter = class {
           { path, expected_bytes: expectedBytes, actual_bytes: respSize }
         );
       }
-      const committedSize = async () => {
-        for (let i = 0; ; i++) {
-          try {
-            const params = { fileId: res.data.id, fields: "size" };
-            if (this.connection.drive_id)
-              params.supportsAllDrives = true;
-            const m = await this._withAutoRefresh(() => this.drive.files.get(params));
-            return m?.data && m.data.size != null ? parseInt(m.data.size, 10) : null;
-          } catch (e) {
-            if (i >= READ_RETRY_BACKOFF_MS.length)
-              return null;
-            await aifsSleep(READ_RETRY_BACKOFF_MS[i]);
-          }
-        }
+      const rewrite = async () => {
+        const r = await this._guardedRewrite(ctx, () => this._upload(fileId, makeBody, mimeType, driveParams));
+        if (!r.superseded)
+          pushRev(r.res);
+        return r;
       };
-      let durableSize = await committedSize();
-      if (durableSize !== null && durableSize !== expectedBytes) {
-        res = await doWrite();
-        durableSize = await committedSize();
-        if (durableSize !== null && durableSize !== expectedBytes) {
-          throw new AifsError(
-            "AIFS_WRITE_VERIFY_FAILED",
-            `write: sent ${expectedBytes} bytes to "${path}" but the backend's committed copy is ${durableSize} bytes (re-read from a fresh metadata GET after one retry) \u2014 the upload was truncated or partial; do not trust the remote copy, re-write from source.`,
-            { path, expected_bytes: expectedBytes, actual_bytes: durableSize, verify: "durable-readback" }
-          );
-        }
-      }
-      if (sentinelKind) {
-        const verifyOnce = async () => {
-          const vParams = { fileId: res.data.id, alt: "media" };
-          if (this.connection.drive_id)
-            vParams.supportsAllDrives = true;
-          const vRes = await this._withAutoRefresh(
-            () => this.drive.files.get(vParams, { responseType: "arraybuffer" })
-          );
-          const readBack = Buffer.from(vRes.data).toString("utf-8");
-          return detectSentinel(readBack) === sentinelKind;
-        };
-        let verified = await verifyOnce();
-        if (!verified) {
-          res = await doWrite();
-          verified = await verifyOnce();
-          if (!verified) {
+      let superseded = null;
+      let rewritten = false;
+      let m = await this._headMeta(fileId);
+      if (this._headMoved(m, ourRevs)) {
+        superseded = await this._supersededOrThrow(ctx, m.head);
+      } else if (m && m.size !== null && m.size !== expectedBytes) {
+        const r = await rewrite();
+        if (r.superseded) {
+          superseded = r.superseded;
+        } else {
+          rewritten = true;
+          m = await this._headMeta(fileId);
+          if (this._headMoved(m, ourRevs)) {
+            superseded = await this._supersededOrThrow(ctx, m.head);
+          } else if (m && m.size !== null && m.size !== expectedBytes) {
             throw new AifsError(
               "AIFS_WRITE_VERIFY_FAILED",
-              `write: AIFS:FILE-END sentinel did not survive the upload of "${path}" (retried once). The remote copy is likely tail-truncated \u2014 do not trust it; re-write from the canonical source.`,
-              { path, sentinel_kind: sentinelKind }
+              `write: sent ${expectedBytes} bytes to "${path}" but the backend's committed copy is ${m.size} bytes (re-read from a fresh metadata GET after one retry) \u2014 the upload was truncated or partial; do not trust the remote copy, re-write from source.`,
+              { path, expected_bytes: expectedBytes, actual_bytes: m.size, verify: "durable-readback" }
             );
           }
         }
       }
-      return { revision: res?.data?.headRevisionId || null };
+      if (sentinelKind && !superseded) {
+        let v = await this._checkSentinel(fileId, ourRevs, sentinelKind);
+        if (v.moved) {
+          superseded = await this._supersededOrThrow(ctx, v.moved);
+        } else if (!v.ok) {
+          const r = await rewrite();
+          if (r.superseded) {
+            superseded = r.superseded;
+          } else {
+            rewritten = true;
+            v = await this._checkSentinel(fileId, ourRevs, sentinelKind);
+            if (v.moved) {
+              superseded = await this._supersededOrThrow(ctx, v.moved);
+            } else if (!v.ok) {
+              throw new AifsError(
+                "AIFS_WRITE_VERIFY_FAILED",
+                `write: AIFS:FILE-END sentinel did not survive the upload of "${path}" (retried once). The remote copy is likely tail-truncated \u2014 do not trust it; re-write from the canonical source.`,
+                { path, sentinel_kind: sentinelKind }
+              );
+            }
+          }
+        }
+      }
+      if (guarded && rewritten)
+        guardCheck = await this._confirmGuard(fileId, ifRevision, ourRevs, head, ctx);
+      if (created)
+        await this._checkDuplicates({ path, normalized, parentId, parentPath, fileName, ourId: fileId });
+      return {
+        revision: lastOf(ourRevs) || null,
+        ...superseded ? { superseded_by: superseded } : {},
+        ...guardCheck === "unconfirmed" ? { guard_check: "unconfirmed" } : {},
+        ...preexisting && preexisting.length ? { duplicates: preexisting } : {}
+      };
     } catch (err) {
       if (err instanceof AifsError)
         throw err;
       this._handleDriveError(err, path);
     }
+  }
+  // ─── Write helpers (2.13.0, part E §3) ─────────────────────────────
+  /** Sleep (tests replace it to skip backoff waits). */
+  _sleep(ms) {
+    return aifsSleep(ms);
+  }
+  /** Delete a path's cache entry and every entry under it. */
+  _purgeCache(normalized) {
+    const under = normalized + "/";
+    for (const k of [...this.pathCache.keys()]) {
+      if (k === normalized || k.startsWith(under))
+        this.pathCache.delete(k);
+    }
+  }
+  /** A file's state for the pre-write check: gone (404 or trashed) or its head revision. */
+  async _fileState(fileId) {
+    try {
+      const params = { fileId, fields: "id, trashed, headRevisionId, mimeType, md5Checksum" };
+      if (this.connection.drive_id)
+        params.supportsAllDrives = true;
+      const r = await this._withAutoRefresh(() => this.drive.files.get(params));
+      const d = r?.data || {};
+      if (d.trashed === true)
+        return { gone: true };
+      return { gone: false, revision: d.headRevisionId || null, mimeType: d.mimeType || null, md5Checksum: d.md5Checksum || null };
+    } catch (err) {
+      if (isNotFound(err))
+        return { gone: true };
+      throw err;
+    }
+  }
+  /** One media upload to an existing file (a simple upload: no requestBody, §3.6). */
+  _upload(fileId, makeBody, mimeType, driveParams = {}) {
+    return this._withAutoRefresh(
+      () => this.drive.files.update({
+        fileId,
+        media: { mimeType, body: makeBody() },
+        fields: "id, mimeType, headRevisionId, size, md5Checksum",
+        ...driveParams
+      })
+    );
+  }
+  /**
+   * The file's head revision, size and md5 in one metadata call, with the read backoff.
+   * null when it can't be read (best effort: "cannot confirm", never a false failure).
+   */
+  async _headMeta(fileId) {
+    const params = { fileId, fields: "headRevisionId, size, md5Checksum" };
+    if (this.connection.drive_id)
+      params.supportsAllDrives = true;
+    for (let i = 0; ; i++) {
+      try {
+        const m = await this._withAutoRefresh(() => this.drive.files.get(params));
+        const d = m?.data || {};
+        return {
+          head: d.headRevisionId || null,
+          size: d.size != null ? parseInt(d.size, 10) : null,
+          md5: d.md5Checksum || null
+        };
+      } catch (e) {
+        if (i >= READ_RETRY_BACKOFF_MS.length)
+          return null;
+        await this._sleep(READ_RETRY_BACKOFF_MS[i]);
+      }
+    }
+  }
+  /** True when the head is known and is not the last revision this call wrote. */
+  _headMoved(meta3, ourRevs) {
+    const ourLast = lastOf(ourRevs);
+    return !!(meta3 && meta3.head && ourLast && meta3.head !== ourLast);
+  }
+  /** End-marker check on the head: { ok } while the head is ours, { moved: head } otherwise. */
+  async _checkSentinel(fileId, ourRevs, sentinelKind) {
+    const m = await this._headMeta(fileId);
+    if (this._headMoved(m, ourRevs))
+      return { moved: m.head };
+    const vParams = { fileId, alt: "media" };
+    if (this.connection.drive_id)
+      vParams.supportsAllDrives = true;
+    const vRes = await this._withAutoRefresh(
+      () => this.drive.files.get(vParams, { responseType: "arraybuffer" })
+    );
+    const readBack = Buffer.from(vRes.data).toString("utf-8");
+    return { ok: detectSentinel(readBack) === sentinelKind };
+  }
+  /**
+   * Our own revision, checked against what this call sent (§3.5): 'match' (complete), 'torn',
+   * or 'unknown' (revisions.get failed after the read retries, or carried neither md5 nor size).
+   */
+  async _verifyOurs(fileId, revisionId, { expectedBytes, sentMd5 }) {
+    if (!revisionId)
+      return "unknown";
+    for (let i = 0; ; i++) {
+      try {
+        const r = await this._withAutoRefresh(
+          () => this.drive.revisions.get({ fileId, revisionId, fields: "size, md5Checksum" })
+        );
+        const d = r?.data || {};
+        const size = d.size != null ? parseInt(d.size, 10) : null;
+        const md52 = d.md5Checksum || null;
+        if (md52 === null && size === null)
+          return "unknown";
+        if (md52 !== null && md52 !== sentMd5)
+          return "torn";
+        if (size !== null && size !== expectedBytes)
+          return "torn";
+        return "match";
+      } catch (e) {
+        if (i >= READ_RETRY_BACKOFF_MS.length)
+          return "unknown";
+        await this._sleep(READ_RETRY_BACKOFF_MS[i]);
+      }
+    }
+  }
+  /**
+   * The head moved after our upload: verify our revision. Complete → the head that superseded
+   * it (a success). Torn or unverifiable → the verify error (never a rewrite over their write).
+   */
+  async _supersededOrThrow(ctx, head) {
+    const ourLast = lastOf(ctx.ourRevs) || null;
+    const verdict = await this._verifyOurs(ctx.fileId, ourLast, ctx);
+    if (verdict === "match")
+      return head;
+    if (ctx.guarded) {
+      const reason2 = verdict === "torn" ? "torn_then_superseded" : "unverifiable";
+      throw new RevisionConflictError(ctx.path, ctx.ifRevision, head, {
+        stage: "verify",
+        reason: reason2,
+        our_revision: ourLast,
+        our_write_current: null,
+        message: `Your write to ${ctx.path} may not have been saved completely, and another write replaced it before it could be retried (${reason2}). Read ${ctx.path} before doing anything else, and re-apply your change only if it is missing.`
+      });
+    }
+    const reason = verdict === "torn" ? "superseded_before_retry" : "unverifiable";
+    const message = verdict === "torn" ? `write: the upload to ${ctx.path} was incomplete, and another write replaced it before it could be retried, so it wasn't retried over that write. Re-read ${ctx.path} before writing again.` : `write: the upload to ${ctx.path} couldn't be confirmed complete, and another write replaced it before it could be checked or retried, so it wasn't retried over that write. Re-read ${ctx.path} before writing again.`;
+    throw new AifsError(
+      "AIFS_WRITE_VERIFY_FAILED",
+      message,
+      { path: ctx.path, reason, our_revision: ourLast, current_revision: head }
+    );
+  }
+  /**
+   * A rewrite after a failed size or end-marker check, only while the head is still ours
+   * (§3.5 step 3). Returns { res } after a re-upload, or { superseded } when someone wrote in
+   * between and our version proved complete (a torn one throws).
+   */
+  async _guardedRewrite(ctx, upload) {
+    const m = await this._headMeta(ctx.fileId);
+    if (this._headMoved(m, ctx.ourRevs)) {
+      return { superseded: await this._supersededOrThrow(ctx, m.head) };
+    }
+    return { res: await upload() };
+  }
+  /** All revisions of a file, oldest first. */
+  async _listRevisions(fileId) {
+    const out = [];
+    let pageToken;
+    do {
+      const res = await this._trace.timed(`revisions.list ${fileId}`, () => this._withAutoRefresh(
+        () => this.drive.revisions.list({
+          fileId,
+          fields: "nextPageToken, revisions(id, modifiedTime, md5Checksum, size, keepForever, lastModifyingUser(emailAddress, displayName))",
+          pageSize: 200,
+          ...pageToken ? { pageToken } : {}
+        })
+      ));
+      out.push(...res?.data?.revisions || []);
+      pageToken = res?.data?.nextPageToken;
+    } while (pageToken);
+    return out;
+  }
+  /** Pin revisions (keepForever) so Drive never prunes them. Returns a pin_error text or null. */
+  async _pinRevisions(fileId, ids) {
+    const errors = [];
+    for (const revisionId of ids) {
+      try {
+        await this._withAutoRefresh(
+          () => this.drive.revisions.update({ fileId, revisionId, requestBody: { keepForever: true } })
+        );
+      } catch (err) {
+        errors.push(`${revisionId}: ${err?.message || err}`);
+      }
+    }
+    return errors.length ? errors.join("; ") : null;
+  }
+  /**
+   * The after-write check of a guarded write (§3.2). Returns 'ok' or 'unconfirmed' (the check
+   * couldn't tell: never a conflict, E1); on a conflict it pins every foreign revision, restores
+   * the other writer's version when it safely can, and throws REVISION_CONFLICT (after_write).
+   */
+  async _confirmGuard(fileId, expected, ourRevs, head, ctx) {
+    const t0 = Date.now();
+    const done = (verdict, why) => {
+      this._trace(`write ${ctx.path}: guard check ${verdict} (${Date.now() - t0} ms)`);
+      if (verdict === "unconfirmed") {
+        try {
+          process.stderr.write(`aifs: warning: write to ${ctx.path} done, but the conflict check couldn't be confirmed (${why})
+`);
+        } catch {
+        }
+      }
+      return verdict;
+    };
+    if (!ourRevs.length)
+      return done("unconfirmed", "Drive didn't report the new revision");
+    let revs = null;
+    let i = -1;
+    let lastErr = null;
+    for (let attempt = 0; attempt <= READ_RETRY_BACKOFF_MS.length; attempt++) {
+      try {
+        revs = await this._listRevisions(fileId);
+        lastErr = null;
+        i = revs.findIndex((r) => r.id === ourRevs[0]);
+        if (i !== -1)
+          break;
+      } catch (err) {
+        lastErr = err;
+      }
+      if (attempt < READ_RETRY_BACKOFF_MS.length)
+        await this._sleep(READ_RETRY_BACKOFF_MS[attempt]);
+    }
+    if (i === -1) {
+      return done("unconfirmed", lastErr ? `Drive's revision history couldn't be read: ${lastErr?.message || lastErr}` : "Drive's revision history didn't show it yet");
+    }
+    let e = revs.findIndex((r) => r.id === expected);
+    if (e === -1 && head?.md5Checksum) {
+      for (let k = i - 1; k >= 0; k--) {
+        if (revs[k].md5Checksum && revs[k].md5Checksum === head.md5Checksum) {
+          e = k;
+          break;
+        }
+      }
+    }
+    if (e === -1 || e >= i)
+      return done("unconfirmed", "the revision you checked isn't in Drive's history");
+    const ourSet = new Set(ourRevs);
+    let lastIdx = i;
+    for (const id of ourRevs) {
+      const k = revs.findIndex((r) => r.id === id);
+      if (k > lastIdx)
+        lastIdx = k;
+    }
+    const baseMd5 = revs[e].md5Checksum || null;
+    const isForeign = (r) => !ourSet.has(r.id) && !(baseMd5 && r.md5Checksum === baseMd5);
+    const before = revs.slice(e + 1, i).filter(isForeign);
+    const inside = revs.slice(i + 1, lastIdx + 1).filter(isForeign);
+    if (!before.length && !inside.length)
+      return done("ok");
+    done("conflict");
+    const foreign = [...before, ...inside];
+    const other = before.length ? lastOf(before) : lastOf(inside);
+    const pinError = await this._pinRevisions(fileId, foreign.map((r) => r.id));
+    return this._restoreRevision(fileId, other, lastOf(ourRevs), { ...ctx, expected, foreign, pinError });
+  }
+  /**
+   * Put the other writer's version back (§3.2 "Restore"); always throws REVISION_CONFLICT.
+   * Order: download it (and check it is complete), read the head (still ours?), upload, re-list.
+   */
+  async _restoreRevision(fileId, other, ourLast, ctx) {
+    const path = ctx.path;
+    const sAD = this.connection.drive_id ? { supportsAllDrives: true } : {};
+    const author = (r) => r?.lastModifyingUser?.emailAddress || r?.lastModifyingUser?.displayName || null;
+    const describe4 = (r) => ({ id: r.id, modified: r.modifiedTime || null, author: author(r) });
+    const otherSize = other.size != null ? parseInt(other.size, 10) : null;
+    const who = author(other) || "someone";
+    const when = utcWhen(other.modifiedTime);
+    const base2 = {
+      stage: "after_write",
+      other_revision: other.id,
+      other_revisions: ctx.foreign.map(describe4),
+      our_revision: ourLast,
+      other_modified: other.modifiedTime || null,
+      other_author: author(other),
+      ...ctx.pinError ? { pin_error: ctx.pinError } : {}
+    };
+    let headNow = null;
+    const readHead = async () => {
+      try {
+        const r = await this._withAutoRefresh(
+          () => this.drive.files.get({ fileId, fields: "headRevisionId, md5Checksum, mimeType", ...sAD })
+        );
+        return r?.data || null;
+      } catch {
+        return null;
+      }
+    };
+    const notRestored = async (reason, { restoreError = null, headUnreadable = false } = {}) => {
+      if (!headUnreadable && !headNow)
+        headNow = await readHead();
+      const ourWriteCurrent = !headUnreadable && headNow && headNow.headRevisionId === ourLast ? true : null;
+      throw new RevisionConflictError(path, ctx.expected, headNow?.headRevisionId ?? ourLast, {
+        ...base2,
+        reason,
+        restored: false,
+        our_write_current: ourWriteCurrent,
+        ...restoreError ? { restore_error: restoreError } : {},
+        message: NOT_RESTORED_MSG({ path, who, when, reason, otherRevision: other.id, ourWriteCurrent })
+      });
+    };
+    this._trace(`write ${path}: restoring revision ${other.id}`);
+    let bytes;
+    try {
+      const r = await this._trace.timed(`write ${path}: download revision ${other.id}`, () => this._withAutoRefresh(
+        () => this.drive.revisions.get({ fileId, revisionId: other.id, alt: "media" }, { responseType: "arraybuffer" })
+      ));
+      bytes = Buffer.from(r?.data ?? []);
+    } catch (err) {
+      return notRestored("restore_failed", { restoreError: err?.message || String(err) });
+    }
+    const kind = detectSentinel(ctx.content);
+    if (kind && detectSentinel(bytes.toString("utf-8")) !== kind || otherSize !== null && bytes.length !== otherSize) {
+      return notRestored("other_incomplete");
+    }
+    try {
+      const r = await this._trace.timed(`write ${path}: head check before restore`, () => this._withAutoRefresh(
+        () => this.drive.files.get({ fileId, fields: "headRevisionId, md5Checksum, mimeType", ...sAD })
+      ));
+      headNow = r?.data || {};
+    } catch {
+      return notRestored("head_unreadable", { headUnreadable: true });
+    }
+    if (headNow.headRevisionId !== ourLast)
+      return notRestored("changed_again");
+    let restored;
+    try {
+      restored = await this._trace.timed(`write ${path}: restore upload`, () => this._withAutoRefresh(
+        () => this.drive.files.update({
+          fileId,
+          media: { mimeType: headNow.mimeType || ctx.mimeType, body: Readable.from(Buffer.from(bytes)) },
+          fields: "id, headRevisionId, md5Checksum, size",
+          ...sAD
+        })
+      ));
+    } catch (err) {
+      headNow = null;
+      return notRestored("restore_failed", { restoreError: err?.message || String(err) });
+    }
+    const rd = restored?.data || {};
+    const md5Ok = rd.md5Checksum && other.md5Checksum ? rd.md5Checksum === other.md5Checksum : null;
+    const sizeOk = rd.size != null && otherSize !== null ? parseInt(rd.size, 10) === otherSize : null;
+    if (md5Ok === false || md5Ok === null && sizeOk === false) {
+      headNow = null;
+      return notRestored("restore_failed", { restoreError: "the restored copy does not match the other version" });
+    }
+    let slipped = [];
+    try {
+      const revs2 = await this._listRevisions(fileId);
+      const ri = revs2.findIndex((r) => r.id === rd.headRevisionId);
+      if (ri > 0 && revs2[ri - 1].id !== ourLast) {
+        const oi = revs2.findIndex((r) => r.id === ourLast);
+        slipped = (oi >= 0 && oi < ri ? revs2.slice(oi + 1, ri) : [revs2[ri - 1]]).filter((r) => r.id !== ourLast && r.id !== rd.headRevisionId);
+      }
+    } catch {
+    }
+    if (slipped.length) {
+      const pin2 = await this._pinRevisions(fileId, [...slipped.map((r) => r.id), ourLast]);
+      const pinError = [ctx.pinError, pin2].filter(Boolean).join("; ") || null;
+      throw new RevisionConflictError(path, ctx.expected, rd.headRevisionId || null, {
+        ...base2,
+        ...pinError ? { pin_error: pinError } : {},
+        reason: "changed_during_upload",
+        restored: "uncertain",
+        our_write_current: false,
+        restored_revision: rd.headRevisionId || null,
+        overwritten_revisions: slipped.map(describe4),
+        message: SLIPPED_MSG({ path, who, ids: slipped.map((r) => r.id), ourRevision: ourLast })
+      });
+    }
+    throw new RevisionConflictError(path, ctx.expected, rd.headRevisionId || null, {
+      ...base2,
+      reason: "changed_during_upload",
+      restored: true,
+      our_write_current: false,
+      restored_revision: rd.headRevisionId || null,
+      message: RESTORED_MSG(path)
+    });
+  }
+  /** A cached parent folder in the trash (§3.3): re-ensure it before creating in it. */
+  async _checkCachedParent(parentPath, parentId) {
+    try {
+      const params = { fileId: parentId, fields: "id, trashed" };
+      if (this.connection.drive_id)
+        params.supportsAllDrives = true;
+      const r = await this._withAutoRefresh(() => this.drive.files.get(params));
+      if (r?.data?.trashed !== true)
+        return parentId;
+    } catch (err) {
+      if (!isNotFound(err))
+        return parentId;
+    }
+    this._purgeCache(parentPath);
+    return this._ensureParentDirs(parentPath);
+  }
+  /** Same-named live items in a folder, oldest first (§3.4). */
+  async _listSameName(parentId, fileName) {
+    const params = {
+      q: `'${parentId}' in parents and name = '${fileName.replace(/'/g, "\\'")}' and trashed = false`,
+      fields: "files(id, mimeType, createdTime, headRevisionId)",
+      orderBy: "createdTime",
+      pageSize: 10
+    };
+    if (this.connection.drive_id)
+      Object.assign(params, await this._listParams());
+    const res = await this._withAutoRefresh(() => this.drive.files.list(params));
+    return res?.data?.files || [];
+  }
+  /** Run fn; a rate-limit 403 is retried once after a short wait (§3.7). */
+  async _with403Retry(fn) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (httpStatus(err) === 403 && classify403(err) === "rate_limit") {
+        await this._sleep(READ_RETRY_BACKOFF_MS[1]);
+        return fn();
+      }
+      throw err;
+    }
+  }
+  /** What a refused create is (§3.7): CreateDeniedError, a quota or rate-limit BackendError, or null. */
+  _createRefusal(err, folder, path) {
+    if (httpStatus(err) !== 403)
+      return null;
+    const cls = classify403(err);
+    if (cls === "permission")
+      return new CreateDeniedError(folder, path);
+    const reason = errorReason(err) || null;
+    return cls === "quota" ? new BackendError(`Google Drive refused the write: ${reason}`, err, { reason }) : new BackendError(`Google Drive is limiting requests right now (${reason}); try again in a moment.`, err, { reason });
+  }
+  /**
+   * No live id was found: under the file's own path lock, look again (fresh, not the cache) and
+   * adopt the oldest same-named file, or create the file with its content in one call (§3.4).
+   * A released lock marker with this path's created_id (within 5 minutes) is adopted by id first,
+   * so Drive's listing lag can't hide a file another process just created here.
+   */
+  async _createOrAdopt({ path, normalized, parentId, parentPath, fileName, mimeType, makeBody, driveParams }) {
+    const t0 = Date.now();
+    const { lockFile, previous } = await this._acquirePathLockEx(normalized);
+    const waited = Date.now() - t0;
+    if (waited > 100)
+      this._trace(`write ${path}: waited ${waited} ms for the path lock`);
+    const carry = previous && previous.created_id && previous.path === normalized && typeof previous.ts === "number" && Date.now() - previous.ts <= CREATED_MARKER_MAX_AGE_MS ? { created_id: previous.created_id, path: previous.path, ts: previous.ts } : null;
+    let createdId = null;
+    try {
+      if (carry) {
+        let f = null;
+        try {
+          const params = { fileId: carry.created_id, fields: "id, name, trashed, parents, mimeType" };
+          if (this.connection.drive_id)
+            params.supportsAllDrives = true;
+          f = (await this._withAutoRefresh(() => this.drive.files.get(params)))?.data || null;
+        } catch (err) {
+          if (!isNotFound(err))
+            throw err;
+        }
+        if (f && f.trashed !== true && f.name === fileName && Array.isArray(f.parents) && f.parents.includes(parentId)) {
+          this.pathCache.set(normalized, { id: f.id, mimeType: f.mimeType || mimeType });
+          return { id: f.id, created: false, preexisting: null };
+        }
+      }
+      const files = await this._listSameName(parentId, fileName);
+      if (files.length) {
+        const oldest = files[0];
+        this.pathCache.set(normalized, { id: oldest.id, mimeType: oldest.mimeType || mimeType });
+        const others = files.slice(1).map((f) => f.id);
+        if (others.length) {
+          try {
+            process.stderr.write(`aifs: warning: ${parentPath} holds ${files.length} files named ${fileName}; wrote the oldest (${oldest.id})
+`);
+          } catch {
+          }
+        }
+        return { id: oldest.id, created: false, preexisting: others };
+      }
+      const fileMetadata = { name: fileName, parents: [parentId] };
+      if (this.connection.drive_id)
+        fileMetadata.driveId = this.connection.drive_id;
+      let beat = Promise.resolve();
+      const heartbeat = setInterval(() => {
+        beat = this._refreshPathLock(lockFile);
+      }, this._lockHeartbeatMs ?? LOCK_HEARTBEAT_MS);
+      if (typeof heartbeat.unref === "function")
+        heartbeat.unref();
+      let createdRes;
+      try {
+        createdRes = await this._with403Retry(() => this._withAutoRefresh(
+          () => this.drive.files.create({
+            requestBody: fileMetadata,
+            media: { mimeType, body: makeBody() },
+            fields: "id, mimeType, headRevisionId, size, md5Checksum",
+            ...driveParams
+          })
+        ));
+      } catch (err) {
+        const refusal2 = this._createRefusal(err, parentPath, path);
+        if (refusal2)
+          throw refusal2;
+        throw err;
+      } finally {
+        clearInterval(heartbeat);
+        await beat.catch(() => {
+        });
+      }
+      createdId = createdRes?.data?.id || null;
+      return { id: createdId, created: true, preexisting: null, createdRes };
+    } finally {
+      if (createdId)
+        await this._releasePathLock(lockFile, { created_id: createdId, path: normalized });
+      else if (carry)
+        await this._releasePathLock(lockFile, carry);
+      else
+        await this._releasePathLock(lockFile);
+    }
+  }
+  /** After a create: a second same-named file → DUPLICATE_FILE; the cache keeps the oldest. */
+  async _checkDuplicates({ path, normalized, parentId, parentPath, fileName, ourId }) {
+    let files;
+    try {
+      files = await this._listSameName(parentId, fileName);
+    } catch {
+      return;
+    }
+    if (files.length <= 1)
+      return;
+    const oldest = files[0];
+    this.pathCache.set(normalized, { id: oldest.id, mimeType: oldest.mimeType || "text/plain" });
+    throw new DuplicateFileError({
+      path,
+      folder: parentPath,
+      name: fileName,
+      ours: ourId,
+      others: files.filter((f) => f.id !== ourId).map((f) => f.id)
+    });
+  }
+  /**
+   * E10 test hook (live case T-E1 only): with AIFS_TEST_HOOKS=1 and a positive integer
+   * AIFS_TEST_DELAY_BEFORE_UPLOAD_MS (capped at 30 000), wait that long before the upload.
+   */
+  async _testHookDelay() {
+    if (process.env.AIFS_TEST_HOOKS !== "1")
+      return;
+    const raw = process.env.AIFS_TEST_DELAY_BEFORE_UPLOAD_MS;
+    if (typeof raw !== "string" || !/^\d+$/.test(raw.trim()))
+      return;
+    const n = Math.min(parseInt(raw.trim(), 10), TEST_DELAY_CAP_MS);
+    if (!(n > 0))
+      return;
+    try {
+      process.stderr.write(`aifs: test hook: delaying upload ${n} ms
+`);
+    } catch {
+    }
+    await this._sleep(n);
   }
   /**
    * writeBatch — upload many files in a SINGLE process (bug bulkuploadserial).
@@ -61134,12 +62943,20 @@ var GoogleDriveAdapter = class {
     for (const entry of entries) {
       try {
         const r = await this.write(entry.path, entry.content, { ...options, ...entry.options || {} });
-        results.push({ path: entry.path, success: true, revision: r?.revision ?? null });
+        results.push({
+          path: entry.path,
+          success: true,
+          revision: r?.revision ?? null,
+          ...r?.superseded_by ? { superseded_by: r.superseded_by } : {},
+          ...r?.guard_check ? { guard_check: r.guard_check } : {},
+          ...r?.duplicates ? { duplicates: r.duplicates } : {}
+        });
       } catch (err) {
+        const details = err && typeof err.details === "object" && err.details ? stripDebugFields(err.details, { verbose: this._trace?.enabled === true }) : {};
         results.push({
           path: entry.path,
           success: false,
-          error: { code: err.code || "AIFS_WRITE_FAILED", message: err.message }
+          error: { code: err.code || "AIFS_WRITE_FAILED", message: err.message, ...details }
         });
       }
     }
@@ -61365,6 +63182,8 @@ var GoogleDriveAdapter = class {
         return;
       } catch (delErr) {
         const status = delErr.code || delErr.response?.status;
+        if (status === 403 && classify403(delErr) !== "permission")
+          throw this._limit403Error(delErr);
         if (isSharedDrive && (status === 404 || status === 403)) {
           try {
             await this._withAutoRefresh(
@@ -61376,6 +63195,8 @@ var GoogleDriveAdapter = class {
             );
           } catch (trashErr) {
             const trashStatus = trashErr.code || trashErr.response?.status;
+            if (trashStatus === 403 && classify403(trashErr) !== "permission")
+              throw this._limit403Error(trashErr);
             if (status === 403 && (trashStatus === 403 || trashStatus === 404)) {
               throw new AccessDeniedError(path, "delete or trash", denialDetail);
             }
@@ -61504,10 +63325,32 @@ var GoogleDriveAdapter = class {
    * resolving each segment to a folder ID. Results are cached.
    */
   async _resolvePathToId(path) {
+    return (await this._resolvePathToIdEx(path)).id;
+  }
+  /**
+   * _resolvePathToId returning { id, fromCache } (2.13.0, part E §3.1): fromCache is true when
+   * the final segment came from the path cache (a write then checks the id is still live).
+   *
+   * Each segment's query orders by createdTime: when a folder holds two same-named items the
+   * oldest is always resolved, so every writer on every computer converges on the same one.
+   */
+  async _resolvePathToIdEx(path, { testMiss = false } = {}) {
     const normalized = this._normalizePath(path);
+    const trace = this._trace || NO_TRACE;
+    if (testMiss && !this._testMissUsed && process.env.AIFS_TEST_HOOKS === "1" && process.env.AIFS_TEST_RESOLVE_MISS === "1") {
+      this._testMissUsed = true;
+      try {
+        process.stderr.write(`aifs: test hook: forcing a lookup miss for ${path}
+`);
+      } catch {
+      }
+      return { id: null, fromCache: false };
+    }
     const cached2 = this.pathCache.get(normalized);
     if (cached2) {
-      return cached2.id;
+      trace.hit();
+      trace(`resolve ${normalized}: cache hit -> ${cached2.id}`);
+      return { id: cached2.id, fromCache: true };
     }
     let segments, currentId, currentPath;
     const anchorMatch = /^id:([^/]+)(?:\/(.*))?$/.exec(normalized);
@@ -61518,41 +63361,61 @@ var GoogleDriveAdapter = class {
       if (segments.length === 0) {
         this.pathCache.set(normalized, {
           id: currentId,
-          mimeType: "application/vnd.google-apps.folder"
+          mimeType: FOLDER_MIME
         });
-        return currentId;
+        return { id: currentId, fromCache: false };
       }
     } else {
       segments = normalized.split("/").filter(Boolean);
       currentId = await this._getRootId();
       currentPath = "/";
     }
+    let fromCache = false;
     for (const segment of segments) {
       const childPath = currentPath === "/" ? `/${segment}` : `${currentPath}/${segment}`;
       const cachedChild = this.pathCache.get(childPath);
       if (cachedChild) {
+        trace.hit();
+        trace(`resolve ${childPath}: cache hit -> ${cachedChild.id}`);
         currentId = cachedChild.id;
         currentPath = childPath;
+        fromCache = true;
         continue;
       }
+      fromCache = false;
+      trace.miss();
       const baseParams = await this._listParams();
       const queryParams = {
         ...baseParams,
         q: `'${currentId}' in parents and name = '${segment.replace(/'/g, "\\'")}' and trashed = false`,
         fields: "files(id, name, mimeType)",
-        pageSize: 1
+        orderBy: "createdTime",
+        pageSize: 2
       };
-      const res = await this._withAutoRefresh(
-        () => this.drive.files.list(queryParams)
-      );
-      let file2 = res.data.files && res.data.files[0];
+      const parentForQuery = currentId;
+      const res = await trace.timed(`resolve ${childPath}: files.list in ${parentForQuery}`, async () => {
+        const r = await this._withAutoRefresh(() => this.drive.files.list(queryParams));
+        trace.note(`-> ${r?.data?.files?.[0]?.id || "none"}`);
+        return r;
+      });
+      const found = res && res.data && res.data.files || [];
+      let file2 = found[0];
+      if (found.length > 1) {
+        try {
+          process.stderr.write(`aifs: warning: ${currentPath} holds more than one item named ${segment}; using the oldest (${file2.id})
+`);
+        } catch {
+        }
+      }
       if (!file2 && this.connection.drive_id && currentId === this.connection.drive_id) {
         const isMember = await this._detectDriveMembership();
         if (!isMember) {
+          const t0 = Date.now();
           const allFallback = [];
           let pageToken;
-          for (let page = 0; page < 5; page++) {
-            const fallbackRes = await this._withAutoRefresh(
+          let pages = 0;
+          for (let page2 = 0; page2 < 5; page2++) {
+            const fallbackRes = await this._trace.timed(`resolve ${segment}: global search page ${page2 + 1}`, () => this._withAutoRefresh(
               () => this.drive.files.list({
                 supportsAllDrives: true,
                 includeItemsFromAllDrives: true,
@@ -61562,23 +63425,25 @@ var GoogleDriveAdapter = class {
                 pageSize: 100,
                 ...pageToken ? { pageToken } : {}
               })
-            );
+            ));
+            pages++;
             allFallback.push(...fallbackRes.data.files || []);
             pageToken = fallbackRes.data.nextPageToken;
             if (!pageToken)
               break;
           }
           file2 = this._pickRootFallback(segment, allFallback, currentId);
+          trace(`resolve ${segment}: not a Shared Drive member, global name search, ${pages} page(s) (${Date.now() - t0} ms) -> ${file2?.id || "none"}`);
         }
       }
       if (!file2) {
-        return null;
+        return { id: null, fromCache: false };
       }
       this.pathCache.set(childPath, { id: file2.id, mimeType: file2.mimeType });
       currentId = file2.id;
       currentPath = childPath;
     }
-    return currentId;
+    return { id: currentId, fromCache };
   }
   /**
    * crossorgpath (2.11.3, Dev Two live test, finding 34): choose the drive-root
@@ -61804,18 +63669,36 @@ var GoogleDriveAdapter = class {
       const queryParams = {
         q: `'${currentId}' in parents and name = '${segment.replace(/'/g, "\\'")}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`,
         fields: "files(id, name, mimeType)",
-        pageSize: 1
+        orderBy: "createdTime",
+        pageSize: 2
       };
       if (this.connection.drive_id) {
         Object.assign(queryParams, await this._listParams());
       }
-      const res = await this._withAutoRefresh(
-        () => this.drive.files.list(queryParams)
-      );
+      let res;
+      try {
+        res = await this._trace.timed(
+          `ensure ${childPath}: files.list in ${currentId}`,
+          () => this._withAutoRefresh(() => this.drive.files.list(queryParams))
+        );
+      } catch (err) {
+        if (err instanceof AifsError)
+          throw err;
+        this._handleDriveError(err, childPath);
+      }
+      const t0 = Date.now();
       if (res.data.files && res.data.files.length > 0) {
         const folder = res.data.files[0];
+        if (res.data.files.length > 1) {
+          try {
+            process.stderr.write(`aifs: warning: ${currentPath} holds more than one item named ${segment}; using the oldest (${folder.id})
+`);
+          } catch {
+          }
+        }
         this.pathCache.set(childPath, { id: folder.id, mimeType: folder.mimeType });
         currentId = folder.id;
+        this._trace(`ensure ${childPath}: exists ${folder.id}`);
       } else {
         const createParams = {
           requestBody: {
@@ -61828,11 +63711,22 @@ var GoogleDriveAdapter = class {
         if (this.connection.drive_id) {
           createParams.supportsAllDrives = true;
         }
-        const created = await this._withAutoRefresh(
-          () => this.drive.files.create(createParams)
-        );
+        let created;
+        try {
+          created = await this._trace.timed(`ensure ${childPath}: files.create folder`, () => this._with403Retry(() => this._withAutoRefresh(
+            () => this.drive.files.create(createParams)
+          )));
+        } catch (err) {
+          if (err instanceof AifsError)
+            throw err;
+          const refusal2 = this._createRefusal(err, currentPath, normalized);
+          if (refusal2)
+            throw refusal2;
+          this._handleDriveError(err, childPath);
+        }
         this.pathCache.set(childPath, { id: created.data.id, mimeType: created.data.mimeType });
         currentId = created.data.id;
+        this._trace(`ensure ${childPath}: created folder ${created.data.id} (${Date.now() - t0} ms)`);
       }
       currentPath = childPath;
     }
@@ -61879,24 +63773,71 @@ var GoogleDriveAdapter = class {
    */
   async _refreshToken() {
     const fail = (reason, err) => {
-      const e = new NotAuthenticatedError(`Token refresh failed: ${err?.message || err}`);
+      const e = new NotAuthenticatedError(reason);
       e.details.refresh_reason = reason;
       e.details.refresh_detail = err?.message || String(err);
-      e.details.needs_auth = reason === "expired" || reason === "refresh_failed";
+      if (reason === "expired") {
+        e.message = EXPIRED_MESSAGE;
+        e.details.refresh_detail = `${e.message} (Google: ${err?.message || err})`;
+      } else {
+        e.message = `Token refresh failed (${reason}): ${err?.message || err}`;
+      }
+      e.details.needs_auth = refreshNeedsAuth(reason);
       return e;
     };
-    let credentials;
+    const heldAccessToken = this.tokens ? this.tokens.access_token : void 0;
+    await this._withCredentialLock(async () => {
+      if (this.credentialPath)
+        try {
+          const onDisk = JSON.parse(await readFile5(this.credentialPath, "utf-8"));
+          if (onDisk && onDisk.access_token && onDisk.access_token !== heldAccessToken && onDisk.expiry_date && onDisk.expiry_date - 3e5 >= Date.now()) {
+            this.tokens = { ...this.tokens, ...onDisk };
+            this.oauth2Client.setCredentials(this.tokens);
+            return;
+          }
+        } catch {
+        }
+      let credentials;
+      try {
+        ({ credentials } = await this.oauth2Client.refreshAccessToken());
+      } catch (err) {
+        throw fail(classifyRefreshError(err), err);
+      }
+      if (process.env.AIFS_VERBOSE === "1" || process.argv.includes("--verbose")) {
+        try {
+          process.stderr.write(`aifs: refresh: refresh_token returned: ${credentials && credentials.refresh_token ? "yes" : "no"}
+`);
+        } catch {
+        }
+      }
+      this.tokens = { ...this.tokens, ...credentials };
+      this.oauth2Client.setCredentials(this.tokens);
+      try {
+        await this._writeCredential(this.tokens);
+      } catch (err) {
+        throw fail("credential_write_failed", err);
+      }
+    });
+  }
+  /** Run fn holding the credential-store lock (a path lock on a reserved key; bug c1a2). */
+  async _withCredentialLock(fn) {
+    if (this._credLockHeld || !this._lockDir)
+      return fn();
+    let lockFile;
     try {
-      ({ credentials } = await this.oauth2Client.refreshAccessToken());
+      lockFile = await this._acquirePathLock("/.agent-index-credentials", this._credLockTimeoutMs);
     } catch (err) {
-      throw fail(classifyRefreshError(err), err);
+      if (err instanceof BackendError && /^Timed out waiting for folder lock/.test(err.message)) {
+        throw new CredentialLockBusyError(this._lockFilePath("/.agent-index-credentials"));
+      }
+      throw err;
     }
-    this.tokens = credentials;
-    this.oauth2Client.setCredentials(credentials);
+    this._credLockHeld = true;
     try {
-      await this._writeCredential(credentials);
-    } catch (err) {
-      throw fail("credential_write_failed", err);
+      return await fn();
+    } finally {
+      this._credLockHeld = false;
+      await this._releasePathLock(lockFile);
     }
   }
   // ─── Cross-process path locking ────────────────────────────────────────
@@ -61917,9 +63858,9 @@ var GoogleDriveAdapter = class {
    * Uses a hash to avoid filesystem issues with long/nested paths.
    */
   _lockFilePath(normalizedPath) {
-    const hash2 = createHash2("sha256").update(normalizedPath).digest("hex").slice(0, 16);
+    const hash2 = createHash3("sha256").update(normalizedPath).digest("hex").slice(0, 16);
     const safe = normalizedPath.replace(/[^a-zA-Z0-9]/g, "_").slice(0, 40);
-    return join3(this._lockDir, `${safe}-${hash2}.lock`);
+    return join5(this._lockDir, `${safe}-${hash2}.lock`);
   }
   /**
    * Acquire a cross-process lock for the given AIFS path.
@@ -61936,9 +63877,19 @@ var GoogleDriveAdapter = class {
    * delete-to-release. A lock file with `released: true` is treated
    * the same as no lock file.
    */
-  async _acquirePathLock(normalizedPath) {
+  async _acquirePathLock(normalizedPath, timeoutMs = LOCK_TIMEOUT_MS) {
+    return (await this._acquirePathLockEx(normalizedPath, timeoutMs)).lockFile;
+  }
+  /**
+   * _acquirePathLock returning { lockFile, previous } (2.13.0, part E §3.4): `previous` is the
+   * parsed released marker this acquisition broke (only when it was released: true), so a file
+   * create can read the created_id its previous holder left. A lock broken as stale or left by
+   * a dead holder, or taken by the atomic create, has previous: null.
+   */
+  async _acquirePathLockEx(normalizedPath, timeoutMs = LOCK_TIMEOUT_MS) {
     const lockFile = this._lockFilePath(normalizedPath);
-    const deadline = Date.now() + LOCK_TIMEOUT_MS;
+    const deadline = Date.now() + (timeoutMs || LOCK_TIMEOUT_MS);
+    let unreadableOnce = false;
     while (Date.now() < deadline) {
       const lockContent = JSON.stringify({ pid: process.pid, nonce: PROC_NONCE, ts: Date.now() });
       try {
@@ -61946,24 +63897,35 @@ var GoogleDriveAdapter = class {
         await fh.writeFile(lockContent);
         await fh.close();
         _heldLockFiles.add(lockFile);
-        return lockFile;
+        return { lockFile, previous: null };
       } catch (err) {
         if (err.code !== "EEXIST")
           throw err;
       }
       let breakable = false;
+      let previous = null;
       try {
-        const content = await readFile4(lockFile, "utf-8");
+        const content = await readFile5(lockFile, "utf-8");
         const info = JSON.parse(content);
         breakable = lockIsBreakable(info);
-      } catch {
+        if (info && info.released === true)
+          previous = info;
+      } catch (readErr) {
+        if (readErr && readErr.code === "ENOENT")
+          continue;
+        if (!unreadableOnce) {
+          unreadableOnce = true;
+          await new Promise((r) => setTimeout(r, LOCK_POLL_MS));
+          continue;
+        }
         breakable = true;
       }
+      unreadableOnce = false;
       if (breakable) {
         try {
-          await writeFile3(lockFile, lockContent);
+          await writeFile4(lockFile, lockContent);
           _heldLockFiles.add(lockFile);
-          return lockFile;
+          return { lockFile, previous };
         } catch {
           continue;
         }
@@ -61979,11 +63941,22 @@ var GoogleDriveAdapter = class {
    * marker. We overwrite instead of unlinking because sandbox
    * environments (Cowork) block unlink with EPERM.
    */
-  async _releasePathLock(lockFilePath) {
+  async _releasePathLock(lockFilePath, extra = {}) {
     _heldLockFiles.delete(lockFilePath);
-    const marker = JSON.stringify({ pid: process.pid, nonce: PROC_NONCE, ts: Date.now(), released: true });
+    const carried = extra && extra.created_id ? { created_id: extra.created_id, path: extra.path ?? null } : {};
+    const ts = extra && typeof extra.ts === "number" ? extra.ts : Date.now();
+    const marker = JSON.stringify({ pid: process.pid, nonce: PROC_NONCE, ts, released: true, ...carried });
     try {
-      await writeFile3(lockFilePath, marker);
+      await writeFile4(lockFilePath, marker);
+    } catch {
+    }
+  }
+  /** Heartbeat for a held path lock: rewrite it with a fresh ts (part E §3.4). Best effort. */
+  async _refreshPathLock(lockFilePath) {
+    if (!_heldLockFiles.has(lockFilePath))
+      return;
+    try {
+      await writeFile4(lockFilePath, JSON.stringify({ pid: process.pid, nonce: PROC_NONCE, ts: Date.now() }));
     } catch {
     }
   }
@@ -62023,19 +63996,44 @@ var GoogleDriveAdapter = class {
     }
   }
   async _writeCredential(tokens) {
-    const dir = dirname4(this.credentialPath);
-    await mkdir3(dir, { recursive: true });
-    await writeFile3(this.credentialPath, JSON.stringify(tokens, null, 2), "utf-8");
+    if (this._credLockHeld)
+      return this._writeCredentialUnlocked(tokens);
+    await this._withCredentialLock(async () => {
+      let merged = tokens;
+      try {
+        const onDisk = JSON.parse(await readFile5(this.credentialPath, "utf-8"));
+        if (onDisk && typeof onDisk === "object") {
+          merged = { ...tokens };
+          if (!merged.refresh_token && onDisk.refresh_token)
+            merged.refresh_token = onDisk.refresh_token;
+          if ((onDisk.expiry_date || 0) > (merged.expiry_date || 0) && onDisk.access_token) {
+            merged.access_token = onDisk.access_token;
+            merged.expiry_date = onDisk.expiry_date;
+          }
+        }
+      } catch {
+      }
+      await this._writeCredentialUnlocked(merged);
+    });
+  }
+  async _writeCredentialUnlocked(tokens) {
+    const dir = dirname5(this.credentialPath);
+    await mkdir4(dir, { recursive: true });
+    await writeFile4(this.credentialPath, JSON.stringify(tokens, null, 2), "utf-8");
   }
   /**
    * Translate Google Drive API errors to AIFS errors.
    */
   _handleDriveError(err, path) {
+    if (isRefreshRejection(err))
+      throw refreshRejectedError(err);
     const status = err.code || err.response?.status;
     switch (status) {
       case 401:
         throw new NotAuthenticatedError("expired");
       case 403:
+        if (classify403(err) !== "permission")
+          throw this._limit403Error(err);
         throw new AccessDeniedError(path);
       case 404:
         throw new FileNotFoundError(path);
@@ -62118,6 +64116,8 @@ var GoogleDriveAdapter = class {
       } catch (err) {
         const message = err?.errors?.[0]?.message || err?.message || "";
         const code = err?.code || err?.response?.status;
+        if (code === 403 && classify403(err) !== "permission")
+          throw this._limit403Error(err);
         if (code === 403 || /permission|forbidden|insufficient/i.test(message)) {
           throw new AccessDeniedError(
             path,
@@ -62194,7 +64194,7 @@ var GoogleDriveAdapter = class {
     }
     const listParams = {
       fileId,
-      fields: "permissions(id,emailAddress,type,role)",
+      fields: "permissions(id,emailAddress,domain,type,role)",
       pageSize: 100
     };
     if (this.connection.drive_id) {
@@ -62210,9 +64210,8 @@ var GoogleDriveAdapter = class {
       this._handlePermissionError(err, path, subject, null, "unshare");
     }
     const subjectLower = subject.toLowerCase();
-    const match = permissions.find(
-      (p) => (p.emailAddress || "").toLowerCase() === subjectLower
-    );
+    const domainMatch = /^domain:(.+)$/.exec(subjectLower);
+    const match = permissions.find((p) => domainMatch ? p.type === "domain" && (p.domain || "").toLowerCase() === domainMatch[1] : (p.emailAddress || "").toLowerCase() === subjectLower);
     if (!match) {
       return { unshared: false, path };
     }
@@ -62279,17 +64278,48 @@ var GoogleDriveAdapter = class {
     return anchored;
   }
   /**
-   * List current permissions at a path. Returns explicit grants and,
-   * optionally, inherited grants from ancestors (Shared Drives only —
-   * personal Drive doesn't surface inherited permissions in the API).
+   * List the permissions at a path: listing version 2 (2.13.0; core 4.3.0 part E §3.8, §6).
+   *
+   * visible: true  → every access source, one entry per source (a principal with an inherited
+   *                  reader grant and a direct writer grant appears twice, 2.11.2, intended)
+   * visible: false → the caller can't see the item's sharing (not_editor, backend_refused,
+   *                  incomplete_listing): the sharing is unknown, never "nobody has access"
+   * Visibility is decided on the unfiltered entries; include_inherited:false filters after.
    */
   async getPermissions(path, options = {}) {
     this._ensureAuth();
     const includeInherited = options.includeInherited !== false;
-    const fileId = await this._resolvePathToId(path);
+    let fileId;
+    try {
+      fileId = await this._resolvePathToId(path);
+    } catch (err) {
+      if (err instanceof AifsError)
+        throw err;
+      this._handlePermissionError(err, path, null, null, "read permissions of");
+    }
     if (!fileId) {
       throw new PathNotFoundError(path);
     }
+    let item = {};
+    try {
+      const r = await this._withAutoRefresh(
+        () => this.drive.files.get({
+          fileId,
+          fields: "id, driveId, mimeType, parents, capabilities(canEdit, canAddChildren, canShare)",
+          supportsAllDrives: true
+        })
+      );
+      item = r?.data || {};
+    } catch (err) {
+      this._handlePermissionError(err, path, null, null, "read permissions of");
+    }
+    const isFolder = item.mimeType === FOLDER_MIME;
+    const caps = item.capabilities || {};
+    const callerCanEdit = caps.canEdit === true || isFolder && caps.canAddChildren === true;
+    const itemDriveId = item.driveId || null;
+    const sharedDriveId = itemDriveId || this.connection.drive_id || null;
+    const parent = Array.isArray(item.parents) && item.parents.length ? { id: item.parents[0], drive_id: itemDriveId } : null;
+    const common = { path, itemId: fileId, driveId: itemDriveId, parent, callerCanEdit };
     const baseParams = {
       fileId,
       // bug getpermsownerwriter / getpermsinvalidownerfield: the Drive v3
@@ -62298,7 +64328,7 @@ var GoogleDriveAdapter = class {
       // here makes permissions.list reject the whole call with "Invalid field
       // selection owner" (2.11.0 regression). Select only real permission
       // fields; the owner is identified below via role === 'owner'.
-      fields: "nextPageToken,permissions(id,emailAddress,type,role,permissionDetails)",
+      fields: "nextPageToken,permissions(id,emailAddress,domain,type,role,displayName,permissionDetails)",
       pageSize: 100
     };
     if (this.connection.drive_id) {
@@ -62309,58 +64339,89 @@ var GoogleDriveAdapter = class {
     try {
       do {
         const params = pageToken ? { ...baseParams, pageToken } : baseParams;
-        const res = await this._withAutoRefresh(
+        const res = await this._with403Retry(() => this._withAutoRefresh(
           () => this.drive.permissions.list(params)
-        );
-        const page = res?.data?.permissions || [];
-        all.push(...page);
+        ));
+        const page2 = res?.data?.permissions || [];
+        all.push(...page2);
         pageToken = res?.data?.nextPageToken;
       } while (pageToken);
     } catch (err) {
+      if (httpStatus(err) === 403 && classify403(err) === "permission") {
+        return listingHidden({ ...common, reason: "backend_refused", partialEntries: [] });
+      }
       this._handlePermissionError(err, path, null, null, "read permissions of");
     }
-    const result = [];
+    const roleNames = itemDriveId ? { organizer: "Manager", fileOrganizer: "Content manager", writer: "Contributor", commenter: "Commenter", reader: "Viewer" } : { owner: "Owner", writer: "Editor", commenter: "Commenter", reader: "Viewer" };
+    const mapRole = (r) => r === "owner" ? "owner" : this._driveRoleToAifsRole(r);
+    const entries = [];
     for (const p of all) {
-      const subject = p.emailAddress || (p.type === "anyone" ? "*" : p.type);
-      const mapRole = (r) => r === "owner" ? "owner" : this._driveRoleToAifsRole(r);
+      let subject;
+      if (p.type === "domain")
+        subject = `domain:${p.domain || "unknown"}`;
+      else if (p.type === "anyone")
+        subject = "*";
+      else
+        subject = p.emailAddress || p.type;
       const details = Array.isArray(p.permissionDetails) ? p.permissionDetails : [];
       const sources = [];
       if (details.length === 0) {
-        sources.push({ role: mapRole(p.role), inheritedFrom: null, inherited: false });
+        sources.push({ backendRole: p.role, inherited: null, inheritedFrom: null, inheritedFromId: null, via: null });
       } else {
         for (const d of details) {
           const inherited = d?.inherited === true;
           let inheritedFrom = null;
+          let inheritedFromId = null;
+          let via = null;
           if (inherited) {
+            const isMember = d.permissionType === "member";
+            via = isMember ? "shared_drive" : "folder";
             if (d.inheritedFrom) {
-              const resolved = this._idToPath(d.inheritedFrom);
-              inheritedFrom = resolved !== null ? resolved : `gdrive-id:${d.inheritedFrom}`;
+              inheritedFromId = d.inheritedFrom;
+              if (sharedDriveId && d.inheritedFrom === sharedDriveId) {
+                inheritedFrom = "/";
+              } else {
+                const resolved = this._idToPath(d.inheritedFrom);
+                inheritedFrom = resolved !== null ? resolved : `gdrive-id:${d.inheritedFrom}`;
+              }
             } else {
               inheritedFrom = "gdrive-id:unknown";
+              inheritedFromId = isMember ? sharedDriveId : null;
             }
           }
-          sources.push({ role: mapRole(d?.role || p.role), inheritedFrom, inherited });
+          sources.push({ backendRole: d?.role || p.role, inherited, inheritedFrom, inheritedFromId, via });
         }
       }
       const seen = /* @__PURE__ */ new Set();
       for (const src of sources) {
-        if (!includeInherited && src.inherited)
-          continue;
-        const key = `${src.role}|${src.inheritedFrom}`;
+        const key = `${src.backendRole}|${src.inheritedFrom}|${src.inherited}`;
         if (seen.has(key))
           continue;
         seen.add(key);
-        result.push({
+        entries.push({
           subject,
-          role: src.role,
+          subject_type: p.type || null,
+          role: mapRole(src.backendRole),
+          backend_role: src.backendRole || null,
+          backend_role_name: roleNames[src.backendRole] || null,
           permission_id: p.id || null,
+          inherited: src.inherited,
           inherited_from: src.inheritedFrom,
+          inherited_from_id: src.inheritedFromId,
+          inherited_via: src.via,
           granted_date: null
           // Drive Permission resource has no creationTime
         });
       }
     }
-    return { permissions: result };
+    if (!callerCanEdit) {
+      return listingHidden({ ...common, reason: "not_editor", partialEntries: entries });
+    }
+    if (!hasOwnerOrEditor(entries)) {
+      return listingHidden({ ...common, reason: "incomplete_listing", partialEntries: entries });
+    }
+    const shown = includeInherited ? entries : entries.filter((e) => e.inherited !== true);
+    return listingVisible({ ...common, entries: shown });
   }
   // ─── Search (v2.0+) ────────────────────────────────────────────────────
   /**
@@ -62437,8 +64498,8 @@ var GoogleDriveAdapter = class {
     for (const f of files) {
       let path;
       if (parentId && !scope.startsWith("id:") && !String(f.name).includes("/")) {
-        const base = this._normalizePath(scope);
-        path = base === "/" ? `/${f.name}` : `${base}/${f.name}`;
+        const base2 = this._normalizePath(scope);
+        path = base2 === "/" ? `/${f.name}` : `${base2}/${f.name}`;
         if (!this.pathCache.has(path))
           this.pathCache.set(path, { id: f.id, mimeType: f.mimeType });
       } else {
@@ -62595,6 +64656,11 @@ var GoogleDriveAdapter = class {
    * errors have richer semantics than file ops so they get their own
    * mapper rather than reusing _handleDriveError.
    */
+  /** A rate-limit or quota 403 as BACKEND_ERROR naming Drive's reason (part E §3.7). */
+  _limit403Error(err) {
+    const reason = errorReason(err) || null;
+    return classify403(err) === "quota" ? new BackendError(`Google Drive refused the request: ${reason}`, err, { reason }) : new BackendError(`Google Drive is limiting requests right now (${reason}); try again in a moment.`, err, { reason });
+  }
   _handlePermissionError(err, path, subject, role, action = "share") {
     const status = err.code || err.response?.status;
     const message = err?.errors?.[0]?.message || err?.message || "";
@@ -62602,6 +64668,8 @@ var GoogleDriveAdapter = class {
       case 401:
         throw new NotAuthenticatedError("expired");
       case 403:
+        if (classify403(err) !== "permission")
+          throw this._limit403Error(err);
         throw new AccessDeniedError(path, action);
       case 404:
         throw new PathNotFoundError(path);
@@ -62624,27 +64692,66 @@ var GoogleDriveAdapter = class {
     }
   }
 };
+function isRefreshRejection(err) {
+  if (!err)
+    return false;
+  if (err instanceof AifsError) {
+    return err.code === "BACKEND_ERROR" && /\binvalid_grant\b/.test(String(err.details && err.details.originalMessage || ""));
+  }
+  const data = err.response && err.response.data;
+  if (data && typeof data === "object" && data.error === "invalid_grant")
+    return true;
+  return /\binvalid_grant\b/.test(String(err.message || ""));
+}
+function refreshRejectedError(err) {
+  const e = new NotAuthenticatedError("expired");
+  e.message = EXPIRED_MESSAGE;
+  e.details.refresh_reason = "expired";
+  e.details.refresh_detail = `${e.message} (Google: ${err && err.message ? err.message : String(err)})`;
+  e.details.needs_auth = true;
+  return e;
+}
+var DATA_OPERATIONS = [
+  "read",
+  "write",
+  "writeBatch",
+  "statBatch",
+  "list",
+  "exists",
+  "stat",
+  "delete",
+  "copy",
+  "share",
+  "unshare",
+  "getPermissions",
+  "search",
+  "transferOwnership"
+];
+for (const name of DATA_OPERATIONS) {
+  const original = GoogleDriveAdapter.prototype[name];
+  if (typeof original !== "function")
+    continue;
+  GoogleDriveAdapter.prototype[name] = async function(...args) {
+    try {
+      return await original.apply(this, args);
+    } catch (err) {
+      if (isRefreshRejection(err))
+        throw refreshRejectedError(err);
+      throw err;
+    }
+  };
+}
 
 // src/exec.mjs
-import { readFile as readFile5, writeFile as writeFile4, mkdir as mkdir4 } from "node:fs/promises";
-import { join as join4, dirname as dirname5 } from "node:path";
+import { readFile as readFile6 } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+var LISTENER_ENTRY = fileURLToPath(import.meta.url);
 var VERBOSE = process.env.AIFS_VERBOSE === "1" || process.argv.includes("--verbose");
-var DEBUG_FIELDS = /* @__PURE__ */ new Set(["debug", "raw_response", "_trace", "_timing"]);
-function stripDebugFields(value) {
-  if (VERBOSE || value === null || typeof value !== "object")
-    return value;
-  if (Array.isArray(value))
-    return value.map(stripDebugFields);
-  const out = {};
-  for (const [k, v] of Object.entries(value)) {
-    if (DEBUG_FIELDS.has(k))
-      continue;
-    out[k] = stripDebugFields(v);
-  }
-  return out;
+function stripDebugFields2(value) {
+  return stripDebugFields(value, { verbose: VERBOSE });
 }
 function normalizePathArgs(args) {
-  if (!args || typeof args !== "object")
+  if (!args || typeof args !== "object" || Array.isArray(args))
     return args;
   const out = { ...args };
   for (const key of ["path", "source", "destination", "scope"]) {
@@ -62659,50 +64766,6 @@ function normalizePathArgs(args) {
     out.paths = out.paths.map((p) => typeof p === "string" ? p.replace(/\\/g, "/") : p);
   }
   return out;
-}
-var PATH_CACHE_FILENAME = "path-cache.json";
-var PATH_CACHE_MAX_AGE_MS = 30 * 60 * 1e3;
-var PATH_CACHE_MAX_ENTRIES = 2e3;
-var PATH_CACHE_SCHEMA = 2;
-async function loadPathCache(credentialStore, driveId) {
-  const cachePath = join4(credentialStore, PATH_CACHE_FILENAME);
-  try {
-    const raw = await readFile5(cachePath, "utf-8");
-    const data = JSON.parse(raw);
-    if (data.timestamp && Date.now() - data.timestamp > PATH_CACHE_MAX_AGE_MS) {
-      return /* @__PURE__ */ new Map();
-    }
-    if (data.schema !== PATH_CACHE_SCHEMA || (data.drive_id || null) !== (driveId || null)) {
-      return /* @__PURE__ */ new Map();
-    }
-    const map2 = new Map(Object.entries(data.entries || {}));
-    map2._createdAt = typeof data.timestamp === "number" ? data.timestamp : Date.now();
-    return map2;
-  } catch {
-    return /* @__PURE__ */ new Map();
-  }
-}
-async function savePathCache(credentialStore, pathCache, driveId, createdAt = Date.now()) {
-  const cachePath = join4(credentialStore, PATH_CACHE_FILENAME);
-  const entries = {};
-  let count = 0;
-  for (const [key, value] of pathCache) {
-    if (count >= PATH_CACHE_MAX_ENTRIES)
-      break;
-    entries[key] = value;
-    count++;
-  }
-  const data = {
-    schema: PATH_CACHE_SCHEMA,
-    drive_id: driveId || null,
-    timestamp: createdAt,
-    entries
-  };
-  try {
-    await mkdir4(dirname5(cachePath), { recursive: true });
-    await writeFile4(cachePath, JSON.stringify(data), "utf-8");
-  } catch {
-  }
 }
 function requireArgs(toolName, args, required2) {
   const missing = [];
@@ -62735,7 +64798,7 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
       let content = args.content;
       if (content === void 0 || content === null) {
         if (typeof args.content_file === "string" && args.content_file.length > 0) {
-          const payload = await readFile5(args.content_file);
+          const payload = await readFile6(args.content_file);
           content = args.encoding === "base64" ? payload.toString("base64") : payload.toString("utf-8");
         } else if (args.content_stdin === true) {
           const chunks = [];
@@ -62755,7 +64818,14 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
         writeOptions.ifRevision = args.if_revision;
       }
       const res = await adapter.write(args.path, content, writeOptions);
-      return { success: true, path: args.path, revision: res?.revision ?? null };
+      return {
+        success: true,
+        path: args.path,
+        revision: res?.revision ?? null,
+        ...res?.superseded_by ? { superseded_by: res.superseded_by } : {},
+        ...res?.guard_check ? { guard_check: res.guard_check } : {},
+        ...res?.duplicates ? { duplicates: res.duplicates } : {}
+      };
     }
     case "aifs_list": {
       requireArgs(toolName, args, [["path", "path"]]);
@@ -62779,43 +64849,27 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
       return { success: true };
     }
     case "aifs_auth_status": {
-      const status = await adapter.getAuthStatus();
-      let email3 = status?.user_identity && status.user_identity !== "unknown" ? status.user_identity : null;
-      if (email3 && ctx.credentialStore)
-        await writeIdentity(ctx.credentialStore, email3);
-      if (!email3 && ctx.credentialStore)
-        email3 = await readIdentity(ctx.credentialStore);
-      const b = bootstrapState({ configPath: process.env.AIFS_CONFIG_PATH, authenticated: !!status?.authenticated, email: email3 });
-      return {
-        ...status,
-        bootstrap: b.bootstrap,
-        ...b.member_hash !== void 0 ? { member_hash: b.member_hash } : {},
-        ...b.reason ? { bootstrap_reason: b.reason } : {},
-        // finding 108: the signed-in account isn't always the agent-index email
-        ...b.identity_match === false ? { identity_match: false, signed_in_hash: b.signed_in_hash } : {},
-        ...b.local_member_hashes ? { local_member_hashes: b.local_member_hashes } : {}
-      };
+      return authStatusResponse({
+        status: await adapter.getAuthStatus(),
+        credentialStore: ctx.credentialStore,
+        configPath: process.env.AIFS_CONFIG_PATH
+      });
     }
     case "aifs_authenticate": {
       const action = args.action || (args.auth_code ? "complete" : "start");
       if (action === "start") {
-        if (!args.force && ctx.credentialStore) {
-          const pending = await readPendingAuth(ctx.credentialStore);
-          if (pending)
-            return reusedAuthResponse(pending);
-        }
-        const started = await adapter.startAuth();
-        if (ctx.credentialStore && started?.auth_url)
-          await writePendingAuth(ctx.credentialStore, started);
-        return started;
+        return startSignIn({
+          adapter,
+          credentialStore: ctx.credentialStore,
+          force: !!args.force,
+          listenerEntry: LISTENER_ENTRY
+        });
       } else if (action === "complete") {
-        const done = await adapter.completeAuth(args.auth_code);
-        if (ctx.credentialStore) {
-          await clearPendingAuth(ctx.credentialStore);
-          if (done?.user_identity)
-            await writeIdentity(ctx.credentialStore, done.user_identity);
-        }
-        return done;
+        return completeSignIn({
+          adapter,
+          credentialStore: ctx.credentialStore,
+          auth_code: args.auth_code
+        });
       }
       throw new AifsError("INVALID_ARGS", `Unknown auth action: ${action}`, {
         tool: toolName,
@@ -62869,7 +64923,7 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
         let content = e.content;
         if (content === void 0 || content === null) {
           if (typeof e.content_file === "string" && e.content_file.length > 0) {
-            const payload = await readFile5(e.content_file);
+            const payload = await readFile6(e.content_file);
             content = e.encoding === "base64" ? payload.toString("base64") : payload.toString("utf-8");
           } else {
             throw new AifsError("INVALID_ARGS", `${toolName}: entries[${i}] ('${e.path}') has neither 'content' nor 'content_file'`, { tool: toolName, index: i });
@@ -62893,71 +64947,96 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
       throw new AifsError("UNKNOWN_TOOL", `Unknown tool: ${toolName}`, { tool: toolName });
   }
 }
+async function runListenerMode() {
+  let code = 0;
+  try {
+    initEnvironment();
+    const config2 = await loadConfig();
+    if (config2.backend !== "gdrive")
+      process.exit(0);
+    const adapter = new GoogleDriveAdapter();
+    await adapter.initialize(config2.connection, config2.auth.credentialStore);
+    await runAuthListener({ adapter, credentialStore: config2.auth.credentialStore });
+  } catch {
+    code = 1;
+  }
+  process.exit(code);
+}
+function printHelp() {
+  console.log(JSON.stringify({
+    usage: "aifs-exec <tool_name> [json_args]",
+    tools: [
+      "aifs_read",
+      "aifs_write",
+      "aifs_list",
+      "aifs_exists",
+      "aifs_stat",
+      "aifs_delete",
+      "aifs_copy",
+      "aifs_auth_status",
+      "aifs_authenticate",
+      // v2.0 ops (incremental rollout)
+      "aifs_share",
+      "aifs_unshare",
+      "aifs_get_permissions",
+      "aifs_search",
+      "aifs_transfer_ownership",
+      // batch ops (bulkuploadserial)
+      "aifs_write_batch",
+      "aifs_stat_batch"
+    ],
+    // Argument signatures, kept in step with routeToolCall above and tool-args.mjs.
+    // "?" = optional. An argument the tool doesn't take is refused with INVALID_ARGS, naming it and the arguments the tool takes.
+    arguments: {
+      aifs_read: '{path, encoding?: "base64"}',
+      aifs_write: "{path, content | content_file | content_stdin, encoding?, if_revision?}",
+      aifs_list: "{path, recursive?}",
+      aifs_exists: "{path}",
+      aifs_stat: "{path}",
+      aifs_delete: "{path}",
+      aifs_copy: "{source, destination}",
+      aifs_auth_status: "{}",
+      aifs_authenticate: '{action?: "start"|"complete", auth_code?, force?}',
+      aifs_share: "{path, subject, role, inherit?}",
+      aifs_unshare: "{path, subject}",
+      aifs_get_permissions: "{path, include_inherited?}",
+      aifs_search: '{scope, name_contains?, type?: "file"|"folder"|"any", max_results?}',
+      aifs_transfer_ownership: "{path, new_owner}",
+      aifs_write_batch: "{entries: [{path, content | content_file, encoding?}]}",
+      aifs_stat_batch: "{paths: [...]}"
+    },
+    notes: [
+      "An argument a tool doesn't take is refused (INVALID_ARGS); the error names it, suggests the right one and lists the arguments the tool takes.",
+      "aifs_write: give exactly one of content, content_file, content_stdin. Inline content is bounded by the OS argument limit (~128 KiB); content_file and content_stdin have no size limit. If more than one is given, content wins, then content_file, then content_stdin (a warning on stderr names the ones ignored).",
+      `encoding "base64" on aifs_write: a content_file / content_stdin payload is the raw bytes themselves; the executor encodes them. Don't put base64 text in the file (it would be stored as that text). An inline content string must itself be base64.`,
+      'aifs_read encoding "base64": always returns base64: followed by the base64 of the bytes, printed as is (not JSON); without it, text files come back as text and binary files in the base64: form.',
+      `if_revision: revision from aifs_stat; the write fails with REVISION_CONFLICT if the file has changed since. On Google Drive the adapter also checks afterwards; if another write landed between its check and its upload, it puts that version back and reports REVISION_CONFLICT (stage after_write, restored true/false). guard_check: "unconfirmed" on a successful write means the after-check couldn't read the version history in time.`,
+      "aifs_get_permissions returns listing_version 2: visible false means you can't see the item's sharing (not that nobody has access); entries carry backend_role, inherited, inherited_from_id.",
+      "aifs_search: without name_contains nothing is filtered \u2014 an arbitrary, unordered page of up to max_results (default 100, max 1000) items under scope.",
+      "Org locations are addressed by plain path on every backend: /org-config.json, /members-registry.json, /shared/..., /{collection}/... The executor finds them from org-config (2.12.0). id: addresses still work and pass through unchanged.",
+      "aifs_authenticate start: in Cowork, returns a link and expects the whole redirected address back; elsewhere, also starts a sign-in listener on this computer (status awaiting_callback) so nothing needs pasting. A second start within 10 minutes returns the same link; force:true starts over. complete: auth_code must be the whole address from the browser's address bar (it carries code and state); a bare code is refused. With no auth_code it waits up to 20 s for the listener.",
+      "aifs_auth_status: includes bootstrap (ready | needs_auth | needs_setup) and member_hash, from local state, plus needs_auth, auth_reason (busy or unreachable sign-in: carry on, don't sign in) and saved_identity. needs_setup means no member workspace on this install; when the signed-in Google account is not the agent-index email, identity_match is false and member_hash is the only local workspace (null if there are several: resolve from the member's agent-index email).",
+      "aifs_delete refuses an org root itself (the shared root, a collection folder, org-config, the registry): PROTECTED_ORG_PATH.",
+      "AIFS_VERBOSE=1 prints each path-resolution step (cache hit or miss, org-map prefix, Drive list calls) with timings on stderr."
+    ],
+    examples: [
+      `aifs-exec aifs_read '{"path":"/projects/foo/project.md"}'`,
+      `aifs-exec aifs_list '{"path":"/shared/projects"}'`,
+      `aifs-exec aifs_write '{"path":"/shared/foo/big.json","content_file":"/tmp/big.json"}'`,
+      `aifs-exec aifs_search '{"scope":"/shared","name_contains":"proposal","type":"file"}'`,
+      "aifs-exec aifs_auth_status"
+    ]
+  }, null, 2));
+}
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args[0] === "--help" || args[0] === "-h") {
-    console.log(JSON.stringify({
-      usage: "aifs-exec <tool_name> [json_args]",
-      tools: [
-        "aifs_read",
-        "aifs_write",
-        "aifs_list",
-        "aifs_exists",
-        "aifs_stat",
-        "aifs_delete",
-        "aifs_copy",
-        "aifs_auth_status",
-        "aifs_authenticate",
-        // v2.0 ops (incremental rollout)
-        "aifs_share",
-        "aifs_unshare",
-        "aifs_get_permissions",
-        "aifs_search",
-        "aifs_transfer_ownership",
-        // batch ops (bulkuploadserial)
-        "aifs_write_batch",
-        "aifs_stat_batch"
-      ],
-      // Argument signatures, kept in step with routeToolCall above.
-      // "?" = optional. An unknown argument is ignored, with a warning on stderr.
-      arguments: {
-        aifs_read: '{path, encoding?: "base64"}',
-        aifs_write: "{path, content | content_file | content_stdin, encoding?, if_revision?}",
-        aifs_list: "{path, recursive?}",
-        aifs_exists: "{path}",
-        aifs_stat: "{path}",
-        aifs_delete: "{path}",
-        aifs_copy: "{source, destination}",
-        aifs_auth_status: "{}",
-        aifs_authenticate: '{action?: "start"|"complete", auth_code?, force?}',
-        aifs_share: "{path, subject, role, inherit?}",
-        aifs_unshare: "{path, subject}",
-        aifs_get_permissions: "{path, include_inherited?}",
-        aifs_search: '{scope, name_contains?, type?: "file"|"folder"|"any", max_results?}',
-        aifs_transfer_ownership: "{path, new_owner}",
-        aifs_write_batch: "{entries: [{path, content | content_file, encoding?}]}",
-        aifs_stat_batch: "{paths: [...]}"
-      },
-      notes: [
-        "aifs_write: give exactly one of content, content_file, content_stdin. Inline content is bounded by the OS argument limit (~128 KiB); content_file and content_stdin have no size limit. If more than one is given, content wins, then content_file, then content_stdin.",
-        'encoding "base64": a content_file/content_stdin payload is taken as raw bytes (use for binary files; otherwise it is read as UTF-8). An inline content string must itself be base64.',
-        'aifs_read encoding "base64": always return the base64: form, even for content that would decode as text (use it to read binary files byte-exact).',
-        "if_revision: revision from aifs_stat; the write fails with REVISION_CONFLICT if the file has changed since.",
-        "aifs_search: without name_contains nothing is filtered \u2014 an arbitrary, unordered page of up to max_results (default 100, max 1000) items under scope.",
-        "Org locations are addressed by plain path on every backend: /org-config.json, /members-registry.json, /shared/..., /{collection}/... The executor finds them from org-config (2.12.0). id: addresses still work and pass through unchanged.",
-        "aifs_authenticate start: returns the sign-in already in progress (under 10 minutes old) instead of a new link; pass force:true to start over.",
-        "aifs_auth_status: includes bootstrap (ready | needs_auth | needs_setup) and member_hash, from local state. needs_setup means no member workspace on this install; when the signed-in Google account is not the agent-index email, identity_match is false and member_hash is the only local workspace (null if there are several: resolve from the member's agent-index email).",
-        "aifs_delete refuses an org root itself (the shared root, a collection folder, org-config, the registry): PROTECTED_ORG_PATH."
-      ],
-      examples: [
-        `aifs-exec aifs_read '{"path":"/projects/foo/project.md"}'`,
-        `aifs-exec aifs_list '{"path":"/shared/projects"}'`,
-        `aifs-exec aifs_write '{"path":"/shared/foo/big.json","content_file":"/tmp/big.json"}'`,
-        `aifs-exec aifs_search '{"scope":"/shared","name_contains":"proposal","type":"file"}'`,
-        "aifs-exec aifs_auth_status"
-      ]
-    }, null, 2));
+    printHelp();
     process.exit(0);
+  }
+  if (args[0] === LISTENER_FLAG) {
+    await runListenerMode();
+    return;
   }
   const toolName = args[0];
   let toolArgs = {};
@@ -62973,14 +65052,31 @@ async function main() {
       process.exit(1);
     }
   }
-  toolArgs = normalizePathArgs(toolArgs);
-  try {
-    for (const w of argWarnings(toolName, toolArgs)) {
+  const chk = checkArgs(toolName, toolArgs, {
+    toolArgs: TOOL_ARGS,
+    batchEntryArgs: WRITE_BATCH_ENTRY_ARGS,
+    warnOnly: WARN_ONLY_ARGS,
+    nextRelease: NEXT_RELEASE
+  });
+  for (const w of chk.warnings || []) {
+    try {
       process.stderr.write(`aifs-exec: warning: ${w}
 `);
+    } catch {
     }
-  } catch {
   }
+  if (chk.skipped) {
+    try {
+      process.stderr.write(`aifs-exec: warning: argument check skipped (${chk.skipped})
+`);
+    } catch {
+    }
+  }
+  if (chk.error) {
+    console.log(JSON.stringify({ error: chk.error.code, message: chk.error.message, ...chk.error.details }, null, 2));
+    process.exit(1);
+  }
+  toolArgs = normalizePathArgs(toolArgs);
   initEnvironment();
   let config2;
   try {
@@ -63009,15 +65105,17 @@ async function main() {
     }));
     process.exit(1);
   }
+  const trace = createTrace({ enabled: VERBOSE });
+  adapter.setTrace(trace);
   const credentialStore = config2.auth.credentialStore;
   const driveId = config2.connection?.drive_id;
-  const cachedPaths = await loadPathCache(credentialStore, driveId);
-  const cacheCreatedAt = cachedPaths._createdAt || Date.now();
-  for (const [path, entry] of cachedPaths) {
-    if (!adapter.pathCache.has(path)) {
-      adapter.pathCache.set(path, entry);
-    }
+  const cacheScope = driveId || null;
+  const loadedCache = await loadPathCache(credentialStore, { scope: cacheScope });
+  for (const [path, entry] of adapter.pathCache) {
+    if (!loadedCache.has(path))
+      Map.prototype.set.call(loadedCache, path, entry);
   }
+  adapter.pathCache = loadedCache;
   const warn = (m) => {
     try {
       process.stderr.write(m + "\n");
@@ -63046,6 +65144,12 @@ async function main() {
         }
         toolArgs = canonicalizeArgs(orgMap, toolName, toolArgs);
         adapter.seedOrgPrefixes(orgMap.prefixes);
+        if (trace.enabled) {
+          for (const p of pathArgs(toolName, toolArgs)) {
+            const m = matchOrgPrefix(orgMap, p);
+            trace(m ? `org map: ${p} -> prefix ${m.prefix} (id ${m.id})` : `org map: ${p} -> no org prefix`);
+          }
+        }
       }
     } catch (err) {
       orgMap = null;
@@ -63076,7 +65180,7 @@ async function main() {
       adapter.seedOrgPrefixes(orgMap.prefixes);
       result = await routeToolCall(adapter, toolName, toolArgs, { credentialStore });
     }
-    const stripped = typeof result === "string" ? result : stripDebugFields(result);
+    const stripped = typeof result === "string" ? result : stripDebugFields2(result);
     if (typeof stripped === "string") {
       process.stdout.write(stripped);
     } else {
@@ -63085,20 +65189,17 @@ async function main() {
   } catch (err) {
     exitCode = 1;
     if (err instanceof AifsError) {
-      const resp = stripDebugFields(err.toResponse());
+      const resp = stripDebugFields2(err.toResponse());
       if (orgMapReason && resp && typeof resp === "object")
         resp.org_map = orgMapReason;
       console.log(JSON.stringify(resp, null, 2));
     } else {
       const attemptedPath = toolArgs?.path || toolArgs?.source || toolArgs?.destination;
-      console.log(JSON.stringify({
-        error: "BACKEND_ERROR",
-        message: err.message,
-        ...attemptedPath ? { path: attemptedPath } : {}
-      }, null, 2));
+      console.log(JSON.stringify(responseForUnknownError(err, attemptedPath), null, 2));
     }
   } finally {
-    await savePathCache(credentialStore, adapter.pathCache, driveId, cacheCreatedAt);
+    await savePathCache(credentialStore, adapter.pathCache, { scope: cacheScope });
+    trace.summary(toolName);
   }
   if (exitCode)
     process.exit(exitCode);
