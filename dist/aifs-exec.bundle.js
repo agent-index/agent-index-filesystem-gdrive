@@ -61756,13 +61756,14 @@ var NEXT_RELEASE = "gdrive 2.14.0";
 var import_google_auth_library = __toESM(require_src6(), 1);
 var import_drive = __toESM(require_build(), 1);
 var import_oauth2 = __toESM(require_build2(), 1);
-import { readFile as readFile5, writeFile as writeFile4, mkdir as mkdir4, open, readdir } from "node:fs/promises";
+import { readFile as readFile5, writeFile as writeFile4, mkdir as mkdir4, open, readdir, rename as rename3, stat, access, unlink as unlink2 } from "node:fs/promises";
 import {
   writeFileSync as fsWriteFileSync,
   readFileSync as fsReadFileSync,
-  readdirSync as fsReaddirSync
+  readdirSync as fsReaddirSync,
+  constants as fsConstants
 } from "node:fs";
-import { createHash as createHash3, randomUUID } from "node:crypto";
+import { createHash as createHash3, randomUUID, randomBytes as randomBytes2 } from "node:crypto";
 import { Readable } from "node:stream";
 import { dirname as dirname5, join as join5 } from "node:path";
 var LOCK_STALE_MS = 3e4;
@@ -61881,6 +61882,69 @@ var CredentialLockBusyError = class extends BackendError {
     this.details = { ...this.details || {}, reason: "credential_lock_busy", needs_auth: false };
   }
 };
+var ATOMIC_RENAME_RETRY_MS = [20, 40, 80, 160, 320];
+var ATOMIC_RENAME_RETRY_CODES = /* @__PURE__ */ new Set(["EPERM", "EBUSY", "EACCES"]);
+var ATOMIC_IGNORABLE_CODES = /* @__PURE__ */ new Set(["EINVAL", "ENOTSUP", "EPERM", "ENOSYS"]);
+async function writeFileAtomic(path, text, hooks = {}) {
+  const renameFn = hooks.rename || rename3;
+  const openFn = hooks.open || open;
+  const platform = hooks.platform || process.platform;
+  const retryDelays = hooks.retryDelaysMs || ATOMIC_RENAME_RETRY_MS;
+  await mkdir4(dirname5(path), { recursive: true });
+  let keptMode = null;
+  try {
+    keptMode = (await stat(path)).mode & 511;
+  } catch (err) {
+    if (err.code !== "ENOENT")
+      throw err;
+  }
+  if (keptMode !== null)
+    await access(path, fsConstants.W_OK);
+  const tmp = `${path}.${process.pid}.${randomBytes2(3).toString("hex")}.tmp`;
+  let tmpCreated = false;
+  try {
+    const fh = await openFn(tmp, "wx", 384);
+    tmpCreated = true;
+    try {
+      if (keptMode !== null) {
+        try {
+          await fh.chmod(keptMode);
+        } catch (err) {
+          if (!ATOMIC_IGNORABLE_CODES.has(err.code))
+            throw err;
+        }
+      }
+      await fh.writeFile(text, "utf-8");
+      try {
+        await fh.sync();
+      } catch (err) {
+        if (!ATOMIC_IGNORABLE_CODES.has(err.code))
+          throw err;
+      }
+    } finally {
+      await fh.close();
+    }
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await renameFn(tmp, path);
+        return;
+      } catch (err) {
+        const retry = platform === "win32" && ATOMIC_RENAME_RETRY_CODES.has(err.code) && attempt < retryDelays.length;
+        if (!retry)
+          throw err;
+        await new Promise((resolve3) => setTimeout(resolve3, retryDelays[attempt]));
+      }
+    }
+  } catch (err) {
+    if (tmpCreated) {
+      try {
+        await unlink2(tmp);
+      } catch {
+      }
+    }
+    throw err;
+  }
+}
 var GoogleDriveAdapter = class {
   constructor() {
     this.connection = null;
@@ -64017,9 +64081,7 @@ var GoogleDriveAdapter = class {
     });
   }
   async _writeCredentialUnlocked(tokens) {
-    const dir = dirname5(this.credentialPath);
-    await mkdir4(dir, { recursive: true });
-    await writeFile4(this.credentialPath, JSON.stringify(tokens, null, 2), "utf-8");
+    await writeFileAtomic(this.credentialPath, JSON.stringify(tokens, null, 2));
   }
   /**
    * Translate Google Drive API errors to AIFS errors.
