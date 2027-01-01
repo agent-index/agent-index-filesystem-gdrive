@@ -14,6 +14,7 @@ Bundles shared library `@agent-index/filesystem` 2.4.0. Pairs with core 4.3.0; w
 - **Permission listing version 2** (`aifs_get_permissions`): `visible`, `reason`, `subject_type`, `backend_role`, `backend_role_name`, `inherited` (true, false or null), `inherited_from_id`, `inherited_via`, `item_id`, `drive_id`, `parent`, `caller_can_edit`.
 - **`AIFS_VERBOSE`** traces path resolution (cache hits, Drive list calls with timings), folders, the after-write check, lock waits, org-map prefixes and a summary line; with it a renewal prints whether Google returned a new refresh token (never the token).
 - `adapter.json` feature flags: `permissions_listing_version`, `rejects_unknown_args`, `write_if_revision_after_check`, `read_supports_encoding_base64`.
+- **`aifs_stat` returns `modified_by`:** the email of whoever last saved the item (Drive `lastModifyingUser`), never a display name; `null` when Drive gives none. publish-updates uses it to trust a member's move report only when the member saved it (core 4.3.0 batch, finding 178).
 
 ### Changed
 - **Refresh failures are classified by the shared library**: a 5xx or 429 from the token endpoint is `network_error`; `NOT_AUTHENTICATED` from a failed refresh carries the classified `reason` (it used to carry the message text).
@@ -30,6 +31,7 @@ Bundles shared library `@agent-index/filesystem` 2.4.0. Pairs with core 4.3.0; w
 - **Overwriting a file with 0 bytes** now sends an empty upload (finding 144; it was a metadata-only request and the file kept its bytes).
 - **A refused create** of a file or folder is `ACCESS_DENIED` "You don't have permission to create files in {folder}." (`action: "create"`); a rate-limit or quota 403 is `BACKEND_ERROR` with its reason, everywhere; `aifs_write_batch` failure entries carry the error's fields (C2 #18).
 - **The saved sign-in is replaced atomically** (temporary file, then rename), so another process never reads a half-written credential file and a write cut off part-way leaves the old one usable; a read-only credential file still reports `credential_write_failed`. New: a credential folder the adapter can't create files in now fails too (a refresh with `credential_write_failed`, a sign-in with an error naming the file) (cp-05, found by CodePath's build review; bug `20261229-8d20ea22-233425-bd56`). In 2.12.0 too.
+- **Listing a folder by id that you can't see** (for example another member's My Drive folder) is `FILE_NOT_FOUND` instead of an empty list; a trashed folder is `FILE_NOT_FOUND` and a file is `NOT_A_DIRECTORY`. One extra Drive call per `aifs_list` of an id (core 4.3.0 batch, finding 175).
 
 ### Known limitations
 - Between a guarded write's upload and the restore (a second or two) readers see our version; a process killed in that gap doesn't report the overwrite (the other version stays in the history).
