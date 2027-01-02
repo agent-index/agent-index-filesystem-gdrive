@@ -68,6 +68,6 @@
   "node_min_version": "18.0.0",
   "exec_bundle_entry": "dist/aifs-exec.bundle.js",
   "exec_shell_wrapper": "dist/aifs-exec.sh",
-  "bundle_built_at": "2026-12-30T11:15:21.756Z",
-  "exec_bundle_checksum": "sha256:64c38fe967aad18c6ae55218343260782819b415044a9d3dbb4e96a8aa799172"
+  "bundle_built_at": "2027-01-01T20:51:54.573Z",
+  "exec_bundle_checksum": "sha256:4c728ee047a5faec085e4f6e435783ddc1a8ca13e820fb8cac05e6a50b07f5d1"
 }

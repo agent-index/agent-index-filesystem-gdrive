@@ -63070,11 +63070,25 @@ var GoogleDriveAdapter = class {
     }
     return { total: results.length, results };
   }
-  async list(path, recursive = false) {
+  async list(path, recursive = false, _inner = false) {
     this._ensureAuth();
     const folderId = await this._resolvePathToId(path);
     if (!folderId) {
       throw new PathNotFoundError(path);
+    }
+    if (!_inner && typeof path === "string" && path.startsWith("id:")) {
+      let meta3;
+      try {
+        const res = await this._withAutoRefresh(() => this.drive.files.get({ fileId: folderId, fields: "id, mimeType, trashed", supportsAllDrives: true }));
+        meta3 = res.data || {};
+      } catch (err) {
+        this._handleDriveError(err, path);
+      }
+      if (meta3.trashed)
+        throw new FileNotFoundError(path);
+      if (meta3.mimeType && meta3.mimeType !== "application/vnd.google-apps.folder") {
+        throw new AifsError("NOT_A_DIRECTORY", `Not a folder: ${path}`, { path });
+      }
     }
     try {
       const entries = [];
@@ -63109,7 +63123,7 @@ var GoogleDriveAdapter = class {
           this.pathCache.set(entryPath, { id: file2.id, mimeType: file2.mimeType });
           entries.push(entry);
           if (recursive && isDir) {
-            const subEntries = await this.list(entryPath, true);
+            const subEntries = await this.list(entryPath, true, true);
             for (const sub of subEntries) {
               entries.push({
                 ...sub,
@@ -63191,7 +63205,7 @@ var GoogleDriveAdapter = class {
     try {
       const params = {
         fileId,
-        fields: "size, modifiedTime, createdTime, headRevisionId, webViewLink, driveId"
+        fields: "size, modifiedTime, createdTime, headRevisionId, webViewLink, driveId, lastModifyingUser(emailAddress)"
       };
       if (this.connection.drive_id) {
         params.supportsAllDrives = true;
@@ -63212,7 +63226,10 @@ var GoogleDriveAdapter = class {
         // statdriveid (2.11.4, finding 39): the Shared Drive the item lives in, or
         // null for My Drive. Pointers record it as item_drive_id, and member-bootstrap
         // uses it to tell a member's own space from a Shared-Drive folder.
-        drive_id: res.data.driveId || null
+        drive_id: res.data.driveId || null,
+        // Who last saved the item (core 4.3.0, 03h D2 / finding 178): the email only, never a
+        // display name; null when Drive gives none.
+        modified_by: res.data.lastModifyingUser && res.data.lastModifyingUser.emailAddress ? String(res.data.lastModifyingUser.emailAddress).toLowerCase() : null
       };
     } catch (err) {
       this._handleDriveError(err, path);
