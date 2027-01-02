@@ -215,7 +215,7 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
 
     case 'aifs_stat':
       requireArgs(toolName, args, [['path', 'path']]);
-      return adapter.stat(args.path);
+      return adapter.stat(args.path, { resolveSaver: args.resolve_modified_by === true });
 
     case 'aifs_delete': {
       requireArgs(toolName, args, [['path', 'path']]);
@@ -400,7 +400,7 @@ function printHelp() {
       aifs_write: '{path, content | content_file | content_stdin, encoding?, if_revision?}',
       aifs_list: '{path, recursive?}',
       aifs_exists: '{path}',
-      aifs_stat: '{path}',
+      aifs_stat: '{path, resolve_modified_by?}',
       aifs_delete: '{path}',
       aifs_copy: '{source, destination}',
       aifs_auth_status: '{}',

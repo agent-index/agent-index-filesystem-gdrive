@@ -1782,7 +1782,7 @@ export class GoogleDriveAdapter {
     }
   }
 
-  async stat(path) {
+  async stat(path, options = {}) {
     this._ensureAuth();
     const fileId = await this._resolvePathToId(path);
 
@@ -1790,10 +1790,12 @@ export class GoogleDriveAdapter {
       throw new FileNotFoundError(path);
     }
 
+    let result;
+    let saverId = null;
     try {
       const params = {
         fileId,
-        fields: 'size, modifiedTime, createdTime, headRevisionId, webViewLink, driveId, lastModifyingUser(emailAddress)',
+        fields: 'size, modifiedTime, createdTime, headRevisionId, webViewLink, driveId, lastModifyingUser(emailAddress,permissionId)',
       };
       if (this.connection.drive_id) {
         params.supportsAllDrives = true;
@@ -1803,7 +1805,8 @@ export class GoogleDriveAdapter {
         this.drive.files.get(params)
       );
 
-      return {
+      saverId = (res.data.lastModifyingUser && res.data.lastModifyingUser.permissionId) || null;
+      result = {
         id: fileId,
         size: parseInt(res.data.size || '0', 10),
         modified: res.data.modifiedTime,
@@ -1824,6 +1827,41 @@ export class GoogleDriveAdapter {
       };
     } catch (err) {
       this._handleDriveError(err, path);
+    }
+    // 03j J1 (finding 182): Drive hides the saver's address when it isn't visible to the caller,
+    // but still gives their permission id. On request only (publish-updates 6d), match that id
+    // against the item's sharing list. Its own try/catch: a failed lookup leaves modified_by null
+    // and never fails the stat. Only a user entry counts; never a display name.
+    if (options.resolveSaver === true && result.modified_by === null && saverId) {
+      result.modified_by = await this._saverAddress(fileId, saverId);
+    }
+    return result;
+  }
+
+  /** The address of the user entry with permission id `permissionId` on item `fileId`, or null (03j J1). */
+  async _saverAddress(fileId, permissionId) {
+    try {
+      let pageToken;
+      do {
+        const params = {
+          fileId,
+          supportsAllDrives: true,
+          fields: 'nextPageToken,permissions(id,type,emailAddress)',
+          pageSize: 100,
+        };
+        if (pageToken) params.pageToken = pageToken;
+        const res = await this._with403Retry(() => this._withAutoRefresh(() =>
+          this.drive.permissions.list(params)
+        ));
+        const hit = (res?.data?.permissions || []).find((p) => p && p.id === permissionId);
+        if (hit) {
+          return hit.type === 'user' && hit.emailAddress ? String(hit.emailAddress).toLowerCase() : null;
+        }
+        pageToken = res?.data?.nextPageToken;
+      } while (pageToken);
+      return null;
+    } catch {
+      return null;
     }
   }
 

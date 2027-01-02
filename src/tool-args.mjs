@@ -11,7 +11,7 @@ export const TOOL_ARGS = Object.freeze({
   aifs_write: ['path', 'content', 'content_file', 'content_stdin', 'encoding', 'if_revision'],
   aifs_list: ['path', 'recursive'],
   aifs_exists: ['path'],
-  aifs_stat: ['path'],
+  aifs_stat: ['path', 'resolve_modified_by'],
   aifs_delete: ['path'],
   aifs_copy: ['source', 'destination'],
   aifs_auth_status: [],
