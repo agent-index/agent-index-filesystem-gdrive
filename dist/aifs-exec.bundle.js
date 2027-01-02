@@ -61734,7 +61734,7 @@ var TOOL_ARGS = Object.freeze({
   aifs_write: ["path", "content", "content_file", "content_stdin", "encoding", "if_revision"],
   aifs_list: ["path", "recursive"],
   aifs_exists: ["path"],
-  aifs_stat: ["path"],
+  aifs_stat: ["path", "resolve_modified_by"],
   aifs_delete: ["path"],
   aifs_copy: ["source", "destination"],
   aifs_auth_status: [],
@@ -63196,16 +63196,18 @@ var GoogleDriveAdapter = class {
       throw err;
     }
   }
-  async stat(path) {
+  async stat(path, options = {}) {
     this._ensureAuth();
     const fileId = await this._resolvePathToId(path);
     if (!fileId) {
       throw new FileNotFoundError(path);
     }
+    let result;
+    let saverId = null;
     try {
       const params = {
         fileId,
-        fields: "size, modifiedTime, createdTime, headRevisionId, webViewLink, driveId, lastModifyingUser(emailAddress)"
+        fields: "size, modifiedTime, createdTime, headRevisionId, webViewLink, driveId, lastModifyingUser(emailAddress,permissionId)"
       };
       if (this.connection.drive_id) {
         params.supportsAllDrives = true;
@@ -63213,7 +63215,8 @@ var GoogleDriveAdapter = class {
       const res = await this._withAutoRefresh(
         () => this.drive.files.get(params)
       );
-      return {
+      saverId = res.data.lastModifyingUser && res.data.lastModifyingUser.permissionId || null;
+      result = {
         id: fileId,
         size: parseInt(res.data.size || "0", 10),
         modified: res.data.modifiedTime,
@@ -63233,6 +63236,37 @@ var GoogleDriveAdapter = class {
       };
     } catch (err) {
       this._handleDriveError(err, path);
+    }
+    if (options.resolveSaver === true && result.modified_by === null && saverId) {
+      result.modified_by = await this._saverAddress(fileId, saverId);
+    }
+    return result;
+  }
+  /** The address of the user entry with permission id `permissionId` on item `fileId`, or null (03j J1). */
+  async _saverAddress(fileId, permissionId) {
+    try {
+      let pageToken;
+      do {
+        const params = {
+          fileId,
+          supportsAllDrives: true,
+          fields: "nextPageToken,permissions(id,type,emailAddress)",
+          pageSize: 100
+        };
+        if (pageToken)
+          params.pageToken = pageToken;
+        const res = await this._with403Retry(() => this._withAutoRefresh(
+          () => this.drive.permissions.list(params)
+        ));
+        const hit = (res?.data?.permissions || []).find((p) => p && p.id === permissionId);
+        if (hit) {
+          return hit.type === "user" && hit.emailAddress ? String(hit.emailAddress).toLowerCase() : null;
+        }
+        pageToken = res?.data?.nextPageToken;
+      } while (pageToken);
+      return null;
+    } catch {
+      return null;
     }
   }
   async delete(path) {
@@ -64916,7 +64950,7 @@ async function routeToolCall(adapter, toolName, args, ctx = {}) {
       return adapter.exists(args.path);
     case "aifs_stat":
       requireArgs(toolName, args, [["path", "path"]]);
-      return adapter.stat(args.path);
+      return adapter.stat(args.path, { resolveSaver: args.resolve_modified_by === true });
     case "aifs_delete": {
       requireArgs(toolName, args, [["path", "path"]]);
       await adapter.delete(args.path);
@@ -65071,7 +65105,7 @@ function printHelp() {
       aifs_write: "{path, content | content_file | content_stdin, encoding?, if_revision?}",
       aifs_list: "{path, recursive?}",
       aifs_exists: "{path}",
-      aifs_stat: "{path}",
+      aifs_stat: "{path, resolve_modified_by?}",
       aifs_delete: "{path}",
       aifs_copy: "{source, destination}",
       aifs_auth_status: "{}",

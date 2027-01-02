@@ -90,7 +90,7 @@ take is refused (INVALID_ARGS); the error names it and suggests the right one.
   aifs_exists              Check path existence
                              {path}
   aifs_stat                Get file metadata
-                             {path}
+                             {path, resolve_modified_by?}
   aifs_delete              Delete file or empty directory
                              {path}
   aifs_copy                Copy file
@@ -132,6 +132,8 @@ aifs_write content — give exactly one:
                    landed in between (README "Guarded writes").
 
 aifs_read encoding "base64": always the base64: form, printed as is.
+aifs_stat resolve_modified_by true: when Drive hides who last saved the item,
+match the saver through the item's sharing list (one extra call per page of the sharing list; user entries only).
 aifs_get_permissions returns listing_version 2: visible false means you can't
 see the item's sharing, not that nobody has access.
 AIFS_VERBOSE=1: path-resolution steps and timings on stderr.
